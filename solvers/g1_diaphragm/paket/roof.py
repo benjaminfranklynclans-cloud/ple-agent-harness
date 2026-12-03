@@ -315,27 +315,66 @@ def pilih_kombinasi(T, rects):
                                         z["ns"], n)
         return tot
 
-    def _turun_biaya(state, ev, maks_putaran=6, maks_coba=14):
-        """Tahap 3 (gelombang 8): turunkan biaya per zona dari desain layak.
+    def _biaya_benar(state, ev):
+        """Biaya sesuai rumus grader (deck.py): biaya sel + setup per gage
+        berbeda + setup per tupel (pattern, sidelap, ns) berbeda + setup
+        zona/rect. _biaya_state lama mengabaikan setup, sehingga langkah
+        yang menambah tupel baru tampak hemat padahal totalnya naik —
+        gelombang 9: penerimaan Tahap 3 memakai biaya benar ini."""
+        tot = _biaya_state(state, ev)
+        assign, zones = ev[2], ev[3]
+        gages, tuples = set(), set()
+        n_zones = n_rects = 0
+        for zi, z in enumerate(zones):
+            if not (assign == zi).any():
+                continue
+            n_zones += 1
+            n_rects += len(z.get("rects", [])) or 1
+            gages.add(int(z["gage"]))
+            tuples.add((z["pattern"], z["sidelap"], int(z["ns"])))
+        c = T["cost"]
+        return (tot + c["gage_setup"] * len(gages) + c["pattern_setup"] * len(tuples)
+                + c["zone_setup"] * n_zones + c["rect_setup"] * n_rects)
 
-        Satu zona diganti ke kombinasi yang lebih murah (urut biaya kandidat)
-        dan diterima hanya bila evaluasi penuh tetap layak (rasio <= 1,
-        termasuk aturan tepi & batas pola/gage di _tahap_awam)."""
+    def _turun_biaya(state, ev, maks_putaran=10, maks_coba=48):
+        """Tahap 3 (gelombang 8; diperluas gelombang 9): turunkan biaya per
+        zona dari desain layak.
+
+        Satu zona diganti ke kombinasi yang lebih murah (urut biaya
+        kandidat) dan diterima hanya bila evaluasi penuh tetap layak
+        (rasio <= 1, termasuk aturan tepi & batas pola/gage di
+        _tahap_awam). Gelombang 9: batas coba per zona dinaikkan (14 -> 48)
+        dan yang diterima adalah kandidat TERBAIK dari yang dicoba
+        (best-improvement), bukan yang pertama lolos; biaya yang
+        dibandingkan adalah biaya benar grader (_biaya_benar, termasuk
+        setup per gage/tupel berbeda)."""
         state, ev = dict(state), ev
-        biaya_now = _biaya_state(state, ev)
+        biaya_now = _biaya_benar(state, ev)
         for _ in range(maks_putaran):
             turun = False
             for z in zona_ids:
                 cur_combo = state[z]
                 cur_cell = _biaya_kombinasi(T, cur_combo[0], cur_combo[1],
                                             cur_combo[2], cur_combo[3], 1)
-                coba = 0
+                # Gelombang 9 (koreksi urutan): kandidat yang lebih murah
+                # dicoba dari yang biayanya PALING DEKAT ke kombinasi kini
+                # (turun paling kecil dulu). Urutan termurah-dulu + batas
+                # coba memotong persis kandidat yang lolos (kombinasi
+                # sedikit lebih lemah), karena yang paling murah hampir
+                # selalu gagal kapasitas.
+                lebih_murah = []
                 for _, g, p, s, n in kandidat:
                     combo = (g, p, s, n)
                     if combo == cur_combo:
                         continue
-                    if _biaya_kombinasi(T, g, p, s, n, 1) >= cur_cell - 1e-9:
-                        continue
+                    cc = _biaya_kombinasi(T, g, p, s, n, 1)
+                    if cc < cur_cell - 1e-9:
+                        lebih_murah.append((cc, combo))
+                lebih_murah.sort(reverse=True)
+                coba = 0
+                terbaik_z = None
+                for _, combo in lebih_murah:
+                    g, p, s, n = combo
                     coba += 1
                     if coba > maks_coba:
                         break
@@ -344,11 +383,12 @@ def pilih_kombinasi(T, rects):
                     evc = _evaluasi(T, D, m, zr_dari(cand), tepi=tepi)
                     if evc is None or evc[0] > 1.0 + 1e-9:
                         continue
-                    b = _biaya_state(cand, evc)
-                    if b < biaya_now - 1e-6:
-                        state, ev, biaya_now = cand, evc, b
-                        turun = True
-                        break
+                    b = _biaya_benar(cand, evc)
+                    if b < biaya_now - 1e-6 and (terbaik_z is None or b < terbaik_z[0]):
+                        terbaik_z = (b, cand, evc)
+                if terbaik_z is not None:
+                    biaya_now, state, ev = terbaik_z
+                    turun = True
             if not turun:
                 break
         return state, ev

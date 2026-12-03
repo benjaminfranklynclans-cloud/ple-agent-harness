@@ -226,40 +226,94 @@ def pilih_desain(T):
     # Gelombang 8: penurunan biaya PER GARIS / PER ZONA. Langkah lama hanya
     # menurunkan seragam semua garis, padahal demand tiap garis berbeda —
     # garis ringan menanggung angkur/konektor/kolektor di atas demand-nya.
+    # Gelombang 9: (a) joint_connector ikut diturunkan PER GARIS — termasuk
+    # JC0 (tanpa konektor struktural, keluarga ANY) yang mengubah kekakuan
+    # garis dan membuka penurunan lanjutan di garis itu; (b) kolektor C0
+    # dicoba juga; (c) seluruh putaran diulang sampai titik tetap, karena
+    # penurunan satu komponen mengubah demand komponen lain. Penerimaan
+    # kini juga dipagar pagar geometri grader yang tidak dimodelkan
+    # gagal_gaya: G6 chord CH-* wajib A>0, G8 framing OP-* wajib A>0,
+    # G7 drag strut DR-* wajib membentang bukaan dinding >= 12 ft.
+    def gagal_geo(design):
+        coll = T["collectors"]
+        def luas(lid):
+            return coll.get(design["collector_lines"].get(lid, "C0"), {}).get("A_in2", 0.0)
+        for lid in ("CH-S", "CH-N", "CH-W", "CH-E"):
+            if luas(lid) <= 0:
+                return True
+        for lid in design["collector_lines"]:
+            if lid.startswith("OP-") and luas(lid) <= 0:
+                return True
+        for line, ops in T.get("openings_asbuilt", {}).items():
+            wide = [o for o in ops if o["width"] >= 12.0]
+            if not wide:
+                continue
+            spans = []
+            for lid in T["collector_lines"]:
+                if lid.startswith("DR-") and lid[3] == line and luas(lid) > 0:
+                    _, _, c0, c1 = T["collector_lines"][lid]
+                    spans.append((c0, c1))
+            spans.sort()
+            merged = []
+            for x, y in spans:
+                if merged and x <= merged[-1][1] + 1e-6:
+                    merged[-1] = (merged[-1][0], max(merged[-1][1], y))
+                else:
+                    merged.append((x, y))
+            for o in wide:
+                lo, hi = o["start"], o["start"] + o["width"]
+                if not any(x - 1e-6 <= lo and hi <= y + 1e-6 for x, y in merged):
+                    return True
+        return False
+
     def coba2(cand):
         nonlocal cur, ana
         if biaya(T, cand)["total"] >= biaya(T, cur)["total"]:
+            return False
+        if gagal_geo(cand):
             return False
         a = S.analyse(T, cand)
         if gagal_gaya(T, cand, a):
             return False
         cur, ana = cand, a
         return True
-    for line in T["wall_lines"]:
-        for key, opsi in (("base_anchor", ("BA1", "BA2")),
-                          ("wall_anchor", ("WA1", "WA2")),
-                          ("connectors_per_joint", (1, 2, 3)),
-                          ("wall_anchor_spacing_ft", (10.0, 8.0, 6.0))):
-            for v in opsi:
-                if cur["wall_lines"][line][key] == v:
+
+    def satu_putaran():
+        berubah = False
+        for line in T["wall_lines"]:
+            for key, opsi in (("joint_connector", ("JC0", "JC1", "JC2", "JC3")),
+                              ("base_anchor", ("BA1", "BA2", "BA3")),
+                              ("wall_anchor", ("WA1", "WA2", "WA3")),
+                              ("connectors_per_joint", (1, 2, 3, 4)),
+                              ("wall_anchor_spacing_ft", (12.0, 10.0, 8.0, 6.0, 4.0))):
+                for v in opsi:
+                    if cur["wall_lines"][line][key] == v:
+                        continue
+                    cand = copy.deepcopy(cur)
+                    cand["wall_lines"][line][key] = v
+                    if coba2(cand):
+                        berubah = True
+        for lid in T["collector_lines"]:
+            for v in ("C0", "C1", "C2", "C3", "C4"):
+                if cur["collector_lines"][lid] == v:
                     continue
                 cand = copy.deepcopy(cur)
-                cand["wall_lines"][line][key] = v
-                coba2(cand)
-    for lid in T["collector_lines"]:
-        for v in ("C1", "C2", "C3"):
-            if cur["collector_lines"][lid] == v:
-                continue
-            cand = copy.deepcopy(cur)
-            cand["collector_lines"][lid] = v
-            coba2(cand)
-    for z in T["deck_zones"]:
-        i = pola.index(cur["deck_zones"][z])
-        for j in range(i + 1, len(pola)):
-            cand = copy.deepcopy(cur)
-            cand["deck_zones"][z] = pola[j]
-            if coba2(cand):
-                break
+                cand["collector_lines"][lid] = v
+                if coba2(cand):
+                    berubah = True
+        for z in T["deck_zones"]:
+            i = pola.index(cur["deck_zones"][z])
+            for j in range(i + 1, len(pola)):
+                cand = copy.deepcopy(cur)
+                cand["deck_zones"][z] = pola[j]
+                if coba2(cand):
+                    berubah = True
+                    break
+        return berubah
+
+    for _ in range(12):
+        if not satu_putaran():
+            break
     return cur, ana
 
 

@@ -237,38 +237,144 @@ def _perbaiki_f4(T, deck_map, chord_map):
                 or (kb[1] <= k_now[1] + 1e-9 and kb[2] < k_now[2] - 500)):
             break
         deck_map, chord_map, ev = terbaik[1], terbaik[2], terbaik[3]
-    # penurunan biaya: hanya komponen yang lebih murah yang dicoba
-    dkost = {d["code"]: d["cost_per_sf"] for d in T["deck_catalogue"]}
-    ckg = {c["code"]: c["weight_plf"] for c in T["chord_catalogue"]}
-    for _ in range(12):
-        if float(ev["f4_worst"][1]) > 1.0 or ev["gagal"]:
-            break
-        terbaik = None
+    # Penurunan biaya gelombang 9: SEMUA kode dicoba (bukan hanya yang
+    # lebih murah per satuan) — komponen yang per-satuannya lebih mahal bisa
+    # menurunkan TOTAL karena jumlah embed/tiedown diturunkan dari demand
+    # panel yang berubah dengan kekakuan. Terima langkah termurah dengan
+    # pagar rasio F4 <= 0,998 dan tanpa keluarga gagal, sampai titik tetap.
+    # Sesudah titik tetap tunggal, coba langkah PASANGAN tertarget (langkah
+    # dek yang mentah turun tetapi melanggar pagar x penguatan dek zona
+    # lain / chord garis lain), lalu turun tunggal lagi; maks 3 siklus.
+    # Anggaran evaluasi fase penurunan+pasangan (gelombang 9): menjaga
+    # waktu bangun total di bawah pagu dispatch; bila anggaran habis,
+    # desain layak terbaik sejauh ini yang dipakai.
+    anggaran = [900]
+
+    def _ev9(dm, cm):
+        if anggaran[0] <= 0:
+            return None
+        anggaran[0] -= 1
+        return _eval_f4(T, dm, cm)
+
+    def _turun_tunggal(deck_map, chord_map, ev):
+        # Kandidat diurutkan menurut prediksi hemat komponen (selisih harga
+        # satuan x luas/panjang) terbesar dulu; terima perbaikan PERTAMA
+        # yang lolos pagar — mutu mendekati best-improvement dengan
+        # evaluasi jauh lebih sedikit (waktu bangun terjaga).
+        dkost = {d["code"]: d["cost_per_sf"] for d in T["deck_catalogue"]}
+        ckg = {c["code"]: c["weight_plf"] for c in T["chord_catalogue"]}
+        zarea = {z["id"]: z["area_sf"] for z in T["zones"]}
+        clen = {c["id"]: c["s1"] - c["s0"] for c in T["chord_lines"]}
+        for _ in range(30):
+            if float(ev["f4_worst"][1]) > 1.0 or ev["gagal"]:
+                break
+            kandidat = []
+            for z in zones:
+                for code in decks:
+                    if code != deck_map[z]:
+                        kandidat.append(((dkost[code] - dkost[deck_map[z]]) * zarea[z], "d", z, code))
+            for c in clines:
+                for code in chords:
+                    if code != chord_map[c]:
+                        kandidat.append(((ckg[code] - ckg[chord_map[c]]) * clen[c]
+                                         * T["costs"]["chord_per_lb"], "c", c, code))
+            kandidat.sort(key=lambda x: x[0])
+            terbaik = None
+            for _, jenis, kunci_z, code in kandidat:
+                if jenis == "d":
+                    nd = dict(deck_map); nd[kunci_z] = code
+                    if len(set(nd.values())) > T["deck"]["max_types"]:
+                        continue
+                    e2 = _ev9(nd, chord_map)
+                    if e2 is None:
+                        return deck_map, chord_map, ev
+                    if e2["gagal"] or float(e2["f4_worst"][1]) > 0.998:
+                        continue
+                    if e2["biaya"] < ev["biaya"] - 200:
+                        terbaik = (e2, nd, chord_map)
+                        break
+                else:
+                    nc = dict(chord_map); nc[kunci_z] = code
+                    e2 = _ev9(deck_map, nc)
+                    if e2 is None:
+                        return deck_map, chord_map, ev
+                    if e2["gagal"] or float(e2["f4_worst"][1]) > 0.998:
+                        continue
+                    if e2["biaya"] < ev["biaya"] - 200:
+                        terbaik = (e2, deck_map, nc)
+                        break
+            if terbaik is None:
+                break
+            ev, deck_map, chord_map = terbaik
+        return deck_map, chord_map, ev
+
+    def _pasangan(deck_map, chord_map, ev):
+        # kumpulkan langkah dek tunggal yang mentah turun tetapi melanggar pagar
+        pelanggar = []
         for z in zones:
             for code in decks:
-                if code == deck_map[z] or dkost[code] > dkost[deck_map[z]] + 1e-9:
+                if code == deck_map[z]:
                     continue
                 nd = dict(deck_map); nd[z] = code
                 if len(set(nd.values())) > T["deck"]["max_types"]:
                     continue
-                e2 = _eval_f4(T, nd, chord_map)
-                if e2["gagal"] or float(e2["f4_worst"][1]) > 0.998:
+                e2 = _ev9(nd, chord_map)
+                if e2 is None:
+                    break
+                if e2["biaya"] < ev["biaya"] - 200 and (e2["gagal"] or float(e2["f4_worst"][1]) > 0.998):
+                    pelanggar.append((e2["biaya"], z, code, nd))
+        pelanggar = [(z, code, nd) for _, z, code, nd in sorted(pelanggar)]
+        # batasi anggaran pasangan demi waktu bangun: 6 pelanggar dengan
+        # biaya mentah termurah, penguatan +1..+2, maks 300 evaluasi
+        pelanggar = pelanggar[:6]
+        terbaik = None
+        anggaran = [300]
+        for z, code, nd in pelanggar:
+            for z2 in zones:
+                if z2 == z or anggaran[0] <= 0:
                     continue
-                if e2["biaya"] < ev["biaya"] - 200 and (terbaik is None or e2["biaya"] < terbaik[0]["biaya"]):
-                    terbaik = (e2, nd, chord_map)
-        for c in clines:
-            for code in chords:
-                if code == chord_map[c] or ckg[code] > ckg[chord_map[c]] + 1e-9:
-                    continue
-                nc = dict(chord_map); nc[c] = code
-                e2 = _eval_f4(T, deck_map, nc)
-                if e2["gagal"] or float(e2["f4_worst"][1]) > 0.998:
-                    continue
-                if e2["biaya"] < ev["biaya"] - 200 and (terbaik is None or e2["biaya"] < terbaik[0]["biaya"]):
-                    terbaik = (e2, deck_map, nc)
+                i = decks.index(deck_map[z2])
+                for code2 in decks[i + 1:i + 3]:
+                    if anggaran[0] <= 0:
+                        break
+                    nd2 = dict(nd); nd2[z2] = code2
+                    if len(set(nd2.values())) > T["deck"]["max_types"]:
+                        continue
+                    anggaran[0] -= 1
+                    e2 = _ev9(nd2, chord_map)
+                    if e2 is None:
+                        break
+                    if e2["gagal"] or float(e2["f4_worst"][1]) > 0.998:
+                        continue
+                    if e2["biaya"] < ev["biaya"] - 200 and (terbaik is None or e2["biaya"] < terbaik[0]["biaya"]):
+                        terbaik = (e2, nd2, chord_map)
+            for c in clines:
+                if anggaran[0] <= 0:
+                    break
+                i = chords.index(chord_map[c])
+                for code2 in chords[i + 1:i + 3]:
+                    if anggaran[0] <= 0:
+                        break
+                    nc = dict(chord_map); nc[c] = code2
+                    anggaran[0] -= 1
+                    e2 = _ev9(nd, nc)
+                    if e2 is None:
+                        break
+                    if e2["gagal"] or float(e2["f4_worst"][1]) > 0.998:
+                        continue
+                    if e2["biaya"] < ev["biaya"] - 200 and (terbaik is None or e2["biaya"] < terbaik[0]["biaya"]):
+                        terbaik = (e2, nd, nc)
         if terbaik is None:
-            break
+            return deck_map, chord_map, ev, False
         ev, deck_map, chord_map = terbaik
+        return deck_map, chord_map, ev, True
+
+    if not (float(ev["f4_worst"][1]) > 1.0 or ev["gagal"]):
+        for _ in range(2):
+            deck_map, chord_map, ev = _turun_tunggal(deck_map, chord_map, ev)
+            deck_map, chord_map, ev, dapat = _pasangan(deck_map, chord_map, ev)
+            if not dapat:
+                break
     return deck_map, chord_map
 
 
