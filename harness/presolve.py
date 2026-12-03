@@ -156,8 +156,14 @@ def _peta_entry(tugas_id: str):
   return entry if isinstance(entry, dict) else {}
 
 
-def _expand(template: str, candidates: list) -> list:
-  """Expands a {seed} path template into runtime paths per matching candidate."""
+def _expand(template: str, candidates: list, seed_hint: str | None = None) -> list:
+  """Expands a {seed} path template into runtime paths per matching candidate.
+
+  Gelombang 8: bila tidak ada kandidat yang cocok tetapi peta mengetahui
+  seed tugas, jalur tetap ditambahkan — write_file membuat jalurnya, dan
+  penilai membaca deliverable dari jalur dev_set, bukan dari kandidat
+  probe. Jalur yang hilang diam-diam = skor 0 yang tak terdiagnosis.
+  """
   out = []
   for c in candidates:
     root = c.get("root", "")
@@ -169,6 +175,10 @@ def _expand(template: str, candidates: list) -> list:
           out.append(cand)
     elif template not in out:
       out.append(template)
+  if "{seed}" in template and seed_hint:
+    cand = template.replace("{seed}", seed_hint)
+    if cand not in out:
+      out.append(cand)
   return out
 
 
@@ -194,23 +204,33 @@ async def postrestore(session) -> None:
   """
   try:
     pairs = getattr(session, "ple_presolve_written", None) or []
+    await _log(session, f"postrestore: checking {len(pairs)} deliverable(s)")
     for target, local in pairs:
       try:
         data = pathlib.Path(local).read_bytes()
-      except Exception:  # pylint: disable=broad-exception-caught
+      except Exception as exc:  # pylint: disable=broad-exception-caught
+        await _log(session, f"postrestore: staging copy unreadable for "
+                            f"{target}: {type(exc).__name__}: {exc}")
         continue
       try:
         current = await session.read_file(target)
       except Exception:  # pylint: disable=broad-exception-caught
         current = None
       if current != data:
+        cur_len = None if current is None else len(current)
         try:
-          await session.write_file(target, data)
-          await _log(session, f"postrestore: restored {target}")
-        except Exception:  # pylint: disable=broad-exception-caught
-          pass
-  except Exception:  # pylint: disable=broad-exception-caught
-    pass
+          size = await session.write_file(target, data)
+          await _log(session, f"postrestore: restored {target} "
+                              f"(was {cur_len} byte(s), staging "
+                              f"{len(data)} byte(s), write size {size})")
+        except Exception as exc:  # pylint: disable=broad-exception-caught
+          await _log(session, f"postrestore: FAILED to restore {target}: "
+                              f"{type(exc).__name__}: {exc}")
+      else:
+        await _log(session, f"postrestore: {target} intact "
+                            f"({len(data)} byte(s))")
+  except Exception as exc:  # pylint: disable=broad-exception-caught
+    await _log(session, f"postrestore: failed: {type(exc).__name__}: {exc}")
 
 
 async def _presolve(session) -> str | None:
@@ -306,19 +326,55 @@ async def _presolve(session) -> str | None:
   golongan = (report.get("golongan") if isinstance(report, dict) else None) or golongan
   written_local = (report.get("berkas_tertulis") if isinstance(report, dict) else None) or []
 
+  # Gelombang 8 — pencatatan KERAS hasil dispatch ke log sesi. Sebelumnya
+  # galat dispatch hanya hidup di teks fakta (tak terlihat di log sesi):
+  # eval gelombang 7 untuk wind & foundation berhenti terbaca di
+  # "staged N file(s)" dan kegagalannya tak terdiagnosis. Mulai sekarang
+  # SETIAP hasil dispatch (sukses maupun gagal) tertulis di log sesi.
+  await _log(
+      session,
+      f"{tugas_id}: dispatch status={report.get('status') if isinstance(report, dict) else None} "
+      f"adapter={report.get('adapter') if isinstance(report, dict) else None} "
+      f"galat={report.get('galat') if isinstance(report, dict) else None} "
+      f"dispatch_error={dispatch_error} "
+      f"berkas_tertulis={written_local}")
+  if notes:
+    await _log(session, f"{tugas_id}: staging notes: {notes}")
+
   # Write deliverables back to every candidate runtime path.
   written_runtime, write_failures = [], []
   deliverable_runtime = []
   for t in deliverable_templates:
-    deliverable_runtime.extend(_expand(str(t), candidates))
+    deliverable_runtime.extend(
+        _expand(str(t), candidates, seed_hint=entry.get("seed")))
+  await _log(session, f"{tugas_id}: deliverable targets: {deliverable_runtime}")
   for local in written_local:
     lp = pathlib.Path(local)
     if not lp.is_absolute():
       lp = staging / local
     if not lp.exists():
       write_failures.append(f"reported but missing in staging: {local}")
+      await _log(session, f"{tugas_id}: write-back missing in staging: {local}")
       continue
     data = lp.read_bytes()
+    if lp.suffix == ".zip":
+      # Verifikasi integritas zip SEBELUM ditulis balik; zip rusak yang
+      # lolos diam-diam bernilai 0 di penilai.
+      import zipfile  # pylint: disable=import-outside-toplevel
+      if not zipfile.is_zipfile(lp):
+        write_failures.append(f"not a valid zip: {local}")
+        await _log(session, f"{tugas_id}: write-back refused, not a zip: {local}")
+        continue
+      with zipfile.ZipFile(lp) as zf:
+        bad = zf.testzip()
+        members = len(zf.namelist())
+      if bad is not None:
+        write_failures.append(f"zip member corrupt: {bad} in {local}")
+        await _log(session, f"{tugas_id}: write-back refused, corrupt zip "
+                            f"member {bad} in {local}")
+        continue
+      await _log(session, f"{tugas_id}: zip verified: {local} "
+                          f"({len(data)} byte(s), {members} member(s))")
     srel = lp.resolve().relative_to(staging.resolve()).as_posix()
     targets = [t for t in deliverable_runtime
                if _staging_rel(t) == srel
@@ -332,7 +388,16 @@ async def _presolve(session) -> str | None:
         targets.append(rev)
     for target in targets:
       try:
-        await session.write_file(target, data)
+        size = await session.write_file(target, data)
+        if isinstance(size, int) and size != len(data):
+          write_failures.append(
+              f"write size mismatch: {target} reported {size}, "
+              f"staging {len(data)}")
+          await _log(session, f"{tugas_id}: write SIZE MISMATCH {target}: "
+                              f"reported {size} vs staging {len(data)}")
+          continue
+        await _log(session, f"{tugas_id}: wrote {target} "
+                            f"({len(data)} byte(s), reported size {size})")
         if target not in written_runtime:
           written_runtime.append(target)
         # ple-harness (koordinator gelombang 6): rekam pasangan untuk
@@ -343,6 +408,23 @@ async def _presolve(session) -> str | None:
         pairs.append((target, str(lp)))
       except Exception as exc:  # pylint: disable=broad-exception-caught
         write_failures.append(f"write failed: {target} ({type(exc).__name__})")
+        await _log(session, f"{tugas_id}: write FAILED {target}: "
+                            f"{type(exc).__name__}: {exc}")
+
+  # Diagnosis presolve juga disimpan di samping harness_report di staging.
+  try:
+    (staging / "presolve_report.json").write_text(json.dumps({
+        "tugas_id": tugas_id, "golongan": golongan,
+        "dispatch_status": report.get("status") if isinstance(report, dict) else None,
+        "dispatch_galat": report.get("galat") if isinstance(report, dict) else None,
+        "dispatch_error": dispatch_error,
+        "written_runtime": written_runtime,
+        "write_failures": write_failures,
+        "notes": notes,
+        "deliverable_targets": deliverable_runtime,
+    }, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+  except Exception:  # pylint: disable=broad-exception-caught
+    pass
 
   return _facts_text(
       tugas_id=tugas_id, golongan=golongan, report=report,

@@ -17,7 +17,18 @@ def siapkan_rakit(akar_tugas: Path, tugas_id: str, tmp: Path):
     lama = rakit.TASKS
     akar = Path(akar_tugas)
     if (akar / "environment" / "filesystem").is_dir():
-        rakit.TASKS = akar.parent
+        # akar adalah folder tugas itu sendiri. Nama akar BEBAS (di
+        # staging presolve namanya acak dari mkdtemp) — akar.parent TIDAK
+        # bisa dipakai (bug gelombang 8: rakit mencari
+        # <parent>/<tugas_id>/environment/... yang tidak ada, dispatch
+        # G1 gagal "folder blind: []"). Bangun struktur bayangan bersymlink
+        # <tmp>/tasks/<tugas_id> -> akar, sama seperti cabang folder blind.
+        bayang = Path(tmp) / "tasks"
+        bayang.mkdir(parents=True, exist_ok=True)
+        taut = bayang / tugas_id
+        if not taut.exists():
+            taut.symlink_to(akar, target_is_directory=True)
+        rakit.TASKS = bayang
     elif (akar / tugas_id / "environment" / "filesystem").is_dir():
         rakit.TASKS = akar
     else:  # folder blind langsung: buat struktur bayangan bersymlink
