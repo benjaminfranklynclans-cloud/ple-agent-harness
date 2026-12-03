@@ -375,11 +375,15 @@ def adapter_div26(ctx) -> dict:
         f"angka cerna: {angka}")
 
 
+from .adapters_g1 import adapter_g1_baru
+from .adapters_g12 import adapter_g12_baru
 from .adapters_g3 import adapter_g3
 from .adapters_g8 import adapter_g8
 from .adapters_g9 import adapter_div26_baru, adapter_g9
 
 ADAPTERS = {
+    "adapter_g1_baru": adapter_g1_baru,
+    "adapter_g12_baru": adapter_g12_baru,
     "adapter_g3": adapter_g3,
     "adapter_g8": adapter_g8,
     "adapter_g9": adapter_g9,

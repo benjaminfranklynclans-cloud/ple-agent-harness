@@ -1,0 +1,13 @@
+{
+ "cocok": 89,
+ "total": 89,
+ "gagal": [],
+ "catatan_ct": [
+  "cfr_table5: pola tabel tidak terparse (kelas b, dict kosong)"
+ ],
+ "catatan_pcw": [
+  "SW-03: PDF gambar, OCR tidak tersedia di VM -> batas sewer lokal kelas (c) kecuali cap (RFI-031) & tarif angkut",
+  "SW-02: PDF gambar, OCR tidak tersedia -> project.makeup kelas (c); rinse_min_passes tidak dihitung",
+  "admissible_programs: saringan nitrit butuh makeup SW-02 (OCR absen) -> tidak disaring (kelas c)"
+ ]
+}
