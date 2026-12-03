@@ -1,0 +1,239 @@
+{
+ "SE-1": {
+  "size": "600 kcmil",
+  "material": "CU",
+  "sets": 5,
+  "ducts": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D9"
+  ],
+  "egc": "4/0"
+ },
+ "F-01": {
+  "size": "500 kcmil",
+  "material": "AL",
+  "sets": 2,
+  "ducts": [],
+  "egc": "1"
+ },
+ "F-02": {
+  "size": "500 kcmil",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "3"
+ },
+ "F-03": {
+  "size": "2",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "F-04": {
+  "size": "4/0",
+  "material": "AL",
+  "sets": 2,
+  "ducts": [],
+  "egc": "3"
+ },
+ "F-05": {
+  "size": "600 kcmil",
+  "material": "AL",
+  "sets": 3,
+  "ducts": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "egc": "250 kcmil"
+ },
+ "F-10": {
+  "size": "400 kcmil",
+  "material": "CU",
+  "sets": 2,
+  "ducts": [
+   "D6",
+   "D10"
+  ],
+  "egc": "1"
+ },
+ "F-11": {
+  "size": "3",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "F-12": {
+  "size": "4/0",
+  "material": "AL",
+  "sets": 2,
+  "ducts": [],
+  "egc": "3"
+ },
+ "B-11": {
+  "size": "4",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "B-12": {
+  "size": "4",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "B-13": {
+  "size": "6",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "B-14": {
+  "size": "6",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "B-15": {
+  "size": "3",
+  "material": "AL",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "B-16": {
+  "size": "2",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "B-17": {
+  "size": "6",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "10"
+ },
+ "B-18": {
+  "size": "8",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "F-06": {
+  "size": "400 kcmil",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "3"
+ },
+ "F-08": {
+  "size": "4/0",
+  "material": "AL",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "F-09": {
+  "size": "300 kcmil",
+  "material": "AL",
+  "sets": 1,
+  "ducts": [],
+  "egc": "4"
+ },
+ "F-13": {
+  "size": "4/0",
+  "material": "AL",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "F-07": {
+  "size": "500 kcmil",
+  "material": "AL",
+  "sets": 3,
+  "ducts": [],
+  "egc": "1/0"
+ },
+ "B-01": {
+  "size": "8",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "B-02": {
+  "size": "6",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "B-03": {
+  "size": "8",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "B-04": {
+  "size": "8",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "B-05": {
+  "size": "8",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "8"
+ },
+ "B-06": {
+  "size": "6",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "B-07": {
+  "size": "6",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "10"
+ },
+ "B-08": {
+  "size": "8",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "6"
+ },
+ "B-09": {
+  "size": "4",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "10"
+ },
+ "B-10": {
+  "size": "12",
+  "material": "CU",
+  "sets": 1,
+  "ducts": [],
+  "egc": "12"
+ }
+}
