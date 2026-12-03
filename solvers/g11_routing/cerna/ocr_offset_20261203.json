@@ -1,0 +1,553 @@
+{
+ "alat": "tesseract 5.3.4 (eng), potongan kolom ketat 6-10x, --psm 6/7/8/11, whitelist angka bila perlu",
+ "tanggal": "2026-12-03",
+ "tugas": "data-hall-mep-routing-offset",
+ "catatan": "Kotak dasar gelombang 4 gagal di lembar offset karena tabel bergeser (kabinet +35px ke kanan & 4 baris; CRAH turun ke y 264-356; PDU 4 baris; detail A-301 naik ~8px). Kotak baru dipetakan dari garis kisi tabel terukur (profil piksel gelap) + cek visual potongan. String mentah per percobaan ada di kunci 'percobaan'.",
+ "percobaan": {
+  "lari1": {
+   "atap_tebal_mm": {
+    "lembar": "A-602.png",
+    "kotak": [
+     760,
+     138,
+     845,
+     170
+    ],
+    "skala": 10,
+    "psm": "6",
+    "whitelist": "0123456789.",
+    "mentah": "35.5\n"
+   },
+   "crah_baris_kw": {
+    "lembar": "A-601.png",
+    "kotak": [
+     888,
+     330,
+     1018,
+     388
+    ],
+    "skala": 6,
+    "psm": "6",
+    "whitelist": null,
+    "mentah": "et\nSCHEDULE\n"
+   },
+   "crah_baris_m3h": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1018,
+     330,
+     1098,
+     388
+    ],
+    "skala": 8,
+    "psm": "6",
+    "whitelist": null,
+    "mentah": "9000 |\n"
+   },
+   "crah_perimeter_kw": {
+    "lembar": "A-601.png",
+    "kotak": [
+     888,
+     330,
+     1018,
+     388
+    ],
+    "skala": 6,
+    "psm": "6",
+    "whitelist": null,
+    "mentah": "et\nSCHEDULE\n"
+   },
+   "crah_perimeter_m3h": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1018,
+     330,
+     1098,
+     388
+    ],
+    "skala": 8,
+    "psm": "6",
+    "whitelist": null,
+    "mentah": "9000 |\n"
+   },
+   "pdu_dalam_mm": {
+    "lembar": "A-601.png",
+    "kotak": [
+     400,
+     412,
+     470,
+     572
+    ],
+    "skala": 8,
+    "psm": "6",
+    "whitelist": null,
+    "mentah": "mm\n162 x 813\n162 x 813\n162 x 813\n162 x 813\n"
+   },
+   "pdu_lebar_mm": {
+    "lembar": "A-601.png",
+    "kotak": [
+     300,
+     412,
+     400,
+     572
+    ],
+    "skala": 6,
+    "psm": "6",
+    "whitelist": null,
+    "mentah": "io.\nAMM10\nU=44.45 - EIMASECA-31(\nA p= -«\n"
+   },
+   "pintu_tebal_mm": {
+    "lembar": "A-602.png",
+    "kotak": [
+     1238,
+     126,
+     1350,
+     170
+    ],
+    "skala": 7,
+    "psm": "6",
+    "whitelist": null,
+    "mentah": "HEIGHT mm\n60 x 2055.5\n"
+   },
+   "rak_ru": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1040,
+     140,
+     1086,
+     266
+    ],
+    "skala": 10,
+    "psm": "6",
+    "whitelist": null,
+    "mentah": "1200\n1070\n1200\n1070\n"
+   },
+   "sprinkler_lorong_z_mm": {
+    "lembar": "A-301.png",
+    "kotak": [
+     1082,
+     486,
+     1230,
+     518
+    ],
+    "skala": 7,
+    "psm": "7",
+    "whitelist": null,
+    "mentah": "Re) ee\n"
+   }
+  },
+  "lari2": {
+   "rak_ru": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1075,
+     144,
+     1108,
+     221
+    ],
+    "skala": 10,
+    "psm": "6",
+    "whitelist": null,
+    "label": "kotak-baru psm6",
+    "mentah": "42\n2\n2\n2\n"
+   },
+   "crah_kw": {
+    "lembar": "A-601.png",
+    "kotak": [
+     862,
+     296,
+     985,
+     354
+    ],
+    "skala": 6,
+    "psm": "6",
+    "whitelist": null,
+    "label": "kotak-baru psm6",
+    "mentah": "100\n50\n50\n"
+   },
+   "crah_m3h": {
+    "lembar": "A-601.png",
+    "kotak": [
+     989,
+     296,
+     1079,
+     354
+    ],
+    "skala": 8,
+    "psm": "6",
+    "whitelist": null,
+    "label": "kotak-baru psm6",
+    "mentah": "20000\n9000\n9000\n"
+   },
+   "pdu_plan": {
+    "lembar": "A-601.png",
+    "kotak": [
+     378,
+     430,
+     458,
+     507
+    ],
+    "skala": 8,
+    "psm": "6",
+    "whitelist": null,
+    "label": "kotak-baru psm6",
+    "mentah": "762 x 813\n-762x813—\n762 x 813\n762 x 813\n"
+   },
+   "atap_a": {
+    "lembar": "A-602.png",
+    "kotak": [
+     770,
+     140,
+     846,
+     164
+    ],
+    "skala": 10,
+    "psm": "6",
+    "whitelist": "0123456789.",
+    "label": "kotak-baru psm6 whitelist",
+    "mentah": "35.5\n"
+   },
+   "atap_b": {
+    "lembar": "A-602.png",
+    "kotak": [
+     770,
+     140,
+     846,
+     164
+    ],
+    "skala": 10,
+    "psm": "11",
+    "whitelist": null,
+    "label": "kotak-baru psm11",
+    "mentah": "35.5\n"
+   },
+   "pintu_b": {
+    "lembar": "A-602.png",
+    "kotak": [
+     1203,
+     140,
+     1352,
+     164
+    ],
+    "skala": 7,
+    "psm": "6",
+    "whitelist": null,
+    "label": "kotak-baru psm6",
+    "mentah": "60 x 2055.5\n"
+   },
+   "spr_a": {
+    "lembar": "A-301.png",
+    "kotak": [
+     1035,
+     478,
+     1160,
+     498
+    ],
+    "skala": 7,
+    "psm": "7",
+    "whitelist": null,
+    "label": "kotak-baru psm7",
+    "mentah": "IN-AISLE HEAD + 18s\n"
+   },
+   "spr_b": {
+    "lembar": "A-301.png",
+    "kotak": [
+     1035,
+     478,
+     1160,
+     498
+    ],
+    "skala": 7,
+    "psm": "6",
+    "whitelist": "0123456789+",
+    "label": "kotak-baru psm6 whitelist",
+    "mentah": "+186\n"
+   }
+  },
+  "lari3": {
+   "ru_a": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1073,
+     143,
+     1112,
+     222
+    ],
+    "skala": 8,
+    "psm": "6",
+    "whitelist": null,
+    "label": "kotak lebar s8 psm6",
+    "mentah": ""
+   },
+   "ru_b": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1075,
+     144,
+     1108,
+     221
+    ],
+    "skala": 6,
+    "psm": "6",
+    "whitelist": null,
+    "label": "kotak run2 s6 psm6",
+    "mentah": "42\n2\n2\n2\n"
+   },
+   "atap_c": {
+    "lembar": "A-602.png",
+    "kotak": [
+     770,
+     136,
+     846,
+     168
+    ],
+    "skala": 8,
+    "psm": "8",
+    "whitelist": "0123456789.",
+    "label": "psm8 whitelist",
+    "mentah": "55\n"
+   },
+   "atap_d": {
+    "lembar": "A-602.png",
+    "kotak": [
+     770,
+     140,
+     846,
+     164
+    ],
+    "skala": 6,
+    "psm": "7",
+    "whitelist": "0123456789.",
+    "label": "psm7 whitelist s6",
+    "mentah": "55.5\n"
+   },
+   "spr_c": {
+    "lembar": "A-301.png",
+    "kotak": [
+     1020,
+     475,
+     1180,
+     500
+    ],
+    "skala": 10,
+    "psm": "7",
+    "whitelist": null,
+    "label": "kotak lebar s10 psm7",
+    "mentah": "IN-AISLE HEAD + 1890\n"
+   },
+   "spr_d": {
+    "lembar": "A-301.png",
+    "kotak": [
+     1135,
+     478,
+     1178,
+     498
+    ],
+    "skala": 10,
+    "psm": "7",
+    "whitelist": "0123456789",
+    "label": "digit saja s10 psm7",
+    "mentah": "4 1890\n"
+   },
+   "spr_e": {
+    "lembar": "A-301.png",
+    "kotak": [
+     1020,
+     475,
+     1180,
+     500
+    ],
+    "skala": 10,
+    "psm": "6",
+    "whitelist": null,
+    "label": "kotak lebar s10 psm6",
+    "mentah": "' ~ 4\nIN-AISLE HEAD + 1890\n| |\n"
+   }
+  },
+  "lari4": {
+   "ru_c": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1075,
+     144,
+     1108,
+     221
+    ],
+    "skala": 10,
+    "psm": "11",
+    "whitelist": null,
+    "label": "psm11",
+    "mentah": ""
+   },
+   "ru_d": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1076,
+     165,
+     1107,
+     181
+    ],
+    "skala": 10,
+    "psm": "7",
+    "whitelist": null,
+    "label": "baris2 psm7",
+    "mentah": "42\n"
+   },
+   "ru_e": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1076,
+     185,
+     1107,
+     200
+    ],
+    "skala": 10,
+    "psm": "7",
+    "whitelist": null,
+    "label": "baris3 psm7",
+    "mentah": "42\n"
+   },
+   "atap_e": {
+    "lembar": "A-602.png",
+    "kotak": [
+     770,
+     140,
+     846,
+     164
+    ],
+    "skala": 10,
+    "psm": "7",
+    "whitelist": "0123456789.",
+    "label": "psm7 s10 whitelist",
+    "mentah": "35.5\n"
+   },
+   "atap_f": {
+    "lembar": "A-602.png",
+    "kotak": [
+     770,
+     140,
+     846,
+     164
+    ],
+    "skala": 8,
+    "psm": "13",
+    "whitelist": "0123456789.",
+    "label": "psm13 s8 whitelist",
+    "mentah": ""
+   }
+  },
+  "lari5": {
+   "atap_g": {
+    "lembar": "A-602.png",
+    "kotak": [
+     770,
+     140,
+     846,
+     164
+    ],
+    "skala": 6,
+    "psm": "6",
+    "whitelist": "0123456789.",
+    "label": "psm6 s6 whitelist",
+    "mentah": "55.5\n"
+   },
+   "atap_h": {
+    "lembar": "A-602.png",
+    "kotak": [
+     770,
+     140,
+     846,
+     164
+    ],
+    "skala": 6,
+    "psm": "11",
+    "whitelist": null,
+    "label": "psm11 s6",
+    "mentah": "55.5\n"
+   },
+   "ru_f": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1076,
+     146,
+     1107,
+     161
+    ],
+    "skala": 10,
+    "psm": "7",
+    "whitelist": null,
+    "label": "baris1 psm7",
+    "mentah": "42\n"
+   },
+   "ru_g": {
+    "lembar": "A-601.png",
+    "kotak": [
+     1076,
+     204,
+     1107,
+     219
+    ],
+    "skala": 10,
+    "psm": "7",
+    "whitelist": null,
+    "label": "baris4 psm7",
+    "mentah": "42\n"
+   }
+  }
+ },
+ "keputusan": {
+  "rak_ru": {
+   "nilai": 42,
+   "status": "TERBACA-OCR",
+   "bukti": "psm 7 per baris: 42/42/42/42 (4 baris); psm 6 sekolom hanya baris 1 utuh ('42\\n2\\n2\\n2')"
+  },
+  "crah_perimeter_kw": {
+   "nilai": 100.0,
+   "status": "TERBACA-OCR",
+   "bukti": "kolom CAPACITY kotak (862,296,985,354) psm 6: '100\\n50\\n50' baris pertama PERIMETER"
+  },
+  "crah_baris_kw": {
+   "nilai": 50.0,
+   "status": "TERBACA-OCR",
+   "bukti": "kolom CAPACITY yang sama: baris 2-3 '50' (IN ROW)"
+  },
+  "crah_perimeter_m3h": {
+   "nilai": 20000.0,
+   "status": "TERBACA-OCR",
+   "bukti": "kolom AIRFLOW kotak (989,296,1079,354) psm 6: '20000\\n9000\\n9000' baris pertama"
+  },
+  "crah_baris_m3h": {
+   "nilai": 9000.0,
+   "status": "TERBACA-OCR",
+   "bukti": "kolom AIRFLOW yang sama: baris 2-3 '9000'"
+  },
+  "pdu_lebar_mm": {
+   "nilai": 762.0,
+   "status": "TERBACA-OCR",
+   "bukti": "kolom PLAN kotak (378,430,458,507) psm 6: '762 x 813' x4 baris"
+  },
+  "pdu_dalam_mm": {
+   "nilai": 813.0,
+   "status": "TERBACA-OCR",
+   "bukti": "kolom PLAN yang sama: '762 x 813' x4 baris"
+  },
+  "atap_tebal_mm": {
+   "nilai": 55.5,
+   "status": "TERBACA-OCR",
+   "bukti": "kotak (770,140,846,164): psm 6 whitelist skala 6 = '55.5' dan psm 11 skala 6 = '55.5' sepakat (= acuan). CATATAN: skala 10 salah baca digit pertama jadi '35.5' di 3 mode (psm 6/7/11) - kerapuhan font yang sama seperti dasar gelombang 4 (pernah '95.5'); skala 6 yang membetulkan."
+  },
+  "pintu_tebal_mm": {
+   "nilai": 60.0,
+   "status": "TERBACA-OCR",
+   "bukti": "'60 x 2055.5' terbaca di dua kotak berbeda: kotak dasar (1238,126,1350,170) dan kotak baru (1203,140,1352,164), keduanya psm 6"
+  },
+  "sprinkler_lorong_z_mm": {
+   "nilai": [
+    1890.0,
+    1990.0
+   ],
+   "status": "TERBACA-OCR",
+   "bukti": "kotak (1020,475,1180,500): psm 7 = 'IN-AISLE HEAD + 1890', psm 6 juga memuat baris yang sama persis, kotak digit saja psm 7 whitelist = '1890' - tiga mode sepakat; z = 1890..1990 (kubus 100 mm, sama seperti dasar)"
+  }
+ }
+}

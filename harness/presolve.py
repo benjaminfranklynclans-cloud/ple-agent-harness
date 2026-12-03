@@ -121,7 +121,18 @@ def _classify(instruction: str, candidates: list):
     seed_names.append(c.get("seed", ""))
     for f in c.get("files") or []:
       all_files.append(c.get("root", "") + "/" + f.get("rel", ""))
-  result = klasifikasikan(instruction, all_files, seed_names)
+  # ple-harness (koordinator gelombang 6): klasifikasikan() mengharapkan
+  # `folder` sebagai SATU string nama folder, bukan daftar — panggil per
+  # seed, berhenti pada hasil pertama yang memberi tugas_id; panggilan
+  # terakhir dengan folder kosong menjalankan lapis kata-kunci isi.
+  result = None
+  try:
+    for seed in seed_names + [""]:
+      result = klasifikasikan(instruction, all_files, seed)
+      if isinstance(result, dict) and result.get("tugas_id"):
+        break
+  except Exception:  # pylint: disable=broad-exception-caught
+    return None, None
   tugas_id = golongan = None
   if isinstance(result, dict):
     tugas_id = result.get("tugas_id") or result.get("id")
