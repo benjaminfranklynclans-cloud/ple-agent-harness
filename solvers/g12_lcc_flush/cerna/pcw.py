@@ -198,7 +198,12 @@ def _sirkuit(seed: Path) -> tuple[dict, dict]:
                           "GALV": "galvanized steel"}[x["material"]] for x in s})
         has_cu_pipe = any(x["material"] == "CU" for x in s)
         has_galv = any(x["material"] == "GALV" for x in s)
-        has_alu = any("aluminium" in m for m in metals)
+        # Aluminium yang menempel kering (mis. "aluminium fin (dry)" pada
+        # koil fan-wall) TIDAK berkontak air, jadi tidak dihitung sebagai
+        # aluminium basah untuk pilihan cleaner/program (gelombang 9:
+        # koreksi terukur C7 — sirip kering membuatnya terpilih CL-210
+        # padahal metalurgi basahnya baja karbon + tembaga).
+        has_alu = any("aluminium" in m and "(dry)" not in m for m in metals)
         has_hx = any(("heat exchanger" in eq["description"].lower() or
                       "cold-plate" in eq["description"].lower()) for eq in e)
         manifold = any(("cold-plate manifold" in eq["description"].lower() or
