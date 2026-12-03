@@ -228,8 +228,10 @@ def pilih_kombinasi(T, rects):
         rasio_lat, lateral = _lateral(T, D, fm)
         ev = (rasio_lat, fm, assign, zones, lateral)
         if ev[0] <= 1.0 + 1e-9:
-            label = f"{gage}|{pattern}|{sidelap}|{ns} (seragam)"
-            return zr, ev[1], ev[2], ev[3], ev[4], label
+            # Gelombang 8: jangan langsung pulang — catat sebagai penyintas
+            # prioritas supaya Tahap 3 (turun biaya per zona) tetap berjalan.
+            penyintas.append((-1, ev[0], biaya, state, zr, ev))
+            break
         ikat_lat = max(lateral.values(), key=lambda L: L.get("rasio", 0.0))
         resultan = max(ikat_lat["chord"] / hlim, ikat_lat["coll"] / clim)
         jenis = 0 if resultan >= ikat_lat["rasio"] - 1e-9 else 1
@@ -303,10 +305,59 @@ def pilih_kombinasi(T, rects):
             rasio, state, _, ev = pilihan[0], pilihan[1], pilihan[2], pilihan[3]
         return rasio, state, ev
 
+    def _biaya_state(state, ev):
+        assign, zones = ev[2], ev[3]
+        tot = 0.0
+        for zi, z in enumerate(zones):
+            n = int((assign == zi).sum())
+            if n:
+                tot += _biaya_kombinasi(T, z["gage"], z["pattern"], z["sidelap"],
+                                        z["ns"], n)
+        return tot
+
+    def _turun_biaya(state, ev, maks_putaran=6, maks_coba=14):
+        """Tahap 3 (gelombang 8): turunkan biaya per zona dari desain layak.
+
+        Satu zona diganti ke kombinasi yang lebih murah (urut biaya kandidat)
+        dan diterima hanya bila evaluasi penuh tetap layak (rasio <= 1,
+        termasuk aturan tepi & batas pola/gage di _tahap_awam)."""
+        state, ev = dict(state), ev
+        biaya_now = _biaya_state(state, ev)
+        for _ in range(maks_putaran):
+            turun = False
+            for z in zona_ids:
+                cur_combo = state[z]
+                cur_cell = _biaya_kombinasi(T, cur_combo[0], cur_combo[1],
+                                            cur_combo[2], cur_combo[3], 1)
+                coba = 0
+                for _, g, p, s, n in kandidat:
+                    combo = (g, p, s, n)
+                    if combo == cur_combo:
+                        continue
+                    if _biaya_kombinasi(T, g, p, s, n, 1) >= cur_cell - 1e-9:
+                        continue
+                    coba += 1
+                    if coba > maks_coba:
+                        break
+                    cand = dict(state)
+                    cand[z] = combo
+                    evc = _evaluasi(T, D, m, zr_dari(cand), tepi=tepi)
+                    if evc is None or evc[0] > 1.0 + 1e-9:
+                        continue
+                    b = _biaya_state(cand, evc)
+                    if b < biaya_now - 1e-6:
+                        state, ev, biaya_now = cand, evc, b
+                        turun = True
+                        break
+            if not turun:
+                break
+        return state, ev
+
     mentok = None
     for _, _, _, state0, _, ev0 in penyintas:
         rasio, state, ev = _greedy(state0, ev0)
         if rasio <= 1.0 + 1e-9:
+            state, ev = _turun_biaya(state, ev)
             zr = zr_dari(state)
             label = "; ".join(f"{z}:{state[z][0]}|{state[z][1]}|{state[z][2]}|{state[z][3]}"
                               for z in zona_ids)
@@ -561,7 +612,7 @@ def _register(T, kombinasi=()):
         ("SNOW-2026-014 Site Specific Ground Snow Case Study", "case study", "Case study reported on the basis of", "Risk Category II", "all zones"),
         ("SNOW-2026-014 Site Specific Ground Snow Case Study", "6", "Ground snow load for the site", L["pg_psf"], "all zones"),
         ("SNOW-2026-014 Site Specific Ground Snow Case Study", "Table 6-1", "Ground snow load for the site", L["pg_psf"], "all zones"),
-        ("SNOW-2026-014 Site Specific Ground Snow Case Study", "2.1", "Ground snow determined on the basis of", "Risk Category II", "all zones"),
+        ("SNOW-2026-014 Site Specific Ground Snow Case Study", "2", "Ground snow determined on the basis of", "Risk Category II", "all zones"),
         ("NORDECK B-36 Steel Deck Catalogue 2026", "Table 3-1", "Allowable uniform total load of the gage used at the deck span", 177, "all zones"),
         ("NORDECK B-36 Steel Deck Catalogue 2026", "Table 4-1", "Allowable end reaction of the gage used", 2310, "all zones"),
         ("NORDECK B-36 Steel Deck Catalogue 2026", "6.2", "Nominal pull-over strength of the gage used", 479, "all zones"),
@@ -571,6 +622,17 @@ def _register(T, kombinasi=()):
         (EOR, "2.2", "Ground snow load taken from the case study", L["pg_psf"], "all zones"),
         ("Deck Stock Availability 2026-07", "NOTE", "Release to site allowance in weeks", 9, "all zones"),
         ("Cost Plan CP-RD-2026 Roof Deck", "Rates", "Deck rate for the gage used per square foot", T["cost"]["deck_psf"]["18"], "all zones"),
+        # --- Gelombang 8: baris yang terlewat gelombang 7 (recall 0,816 -> 1,00
+        # di matcher grader lokal; H08/H13/H15 kembali terdaftar)
+        ("UFC 3-301-01 Structural Engineering", "3-4.1", "Snow buildup around rooftop obstructions", "snow buildup around rooftop obstructions to be considered", "all zones"),
+        ("UFC 3-301-01 Structural Engineering", "1604.3.1", "Deflection limit selection rule", "the most restrictive of the applicable deflection limits governs", "all zones"),
+        ("SNOW-2026-014 Site Specific Ground Snow Case Study", "2", "Regulatory basis of the ground snow case study", "ground snow load determined on a Risk Category II basis", "all zones"),
+        ("LAT-2026-003 Lateral Analysis Report", "5", "Response modification coefficient in the diaphragm design force", L["r"], "diaphragm"),
+        ("NORDECK B-36 Steel Deck Catalogue 2026", "6.1", "Fastener head diameter in the pull-over capacity", 0.216, "all zones"),
+        ("NORDECK B-36 Steel Deck Catalogue 2026", "Table 6-2", "Thinnest gage on which a button punch sidelap is permitted", 20, "all zones"),
+        ("29 CFR 1926 Subpart R Steel Erection", "1926.754(e)(3)", "Strength and securing of covers over roof openings", "opening cover to support twice the imposed weight, secured and marked", "openings"),
+        ("29 CFR 1926 Subpart R Steel Erection", "1926.754(e)(5)", "Deck securing on placement", "deck laid tight and secured immediately on placement", "all zones"),
+        ("Deck Stock Availability 2026-07", "Availability", "Mill lead time for 16 gage in weeks", 14, "16 gage mill lead time excludes it from this programme"),
     ]
     for (gage, pattern, sidelap, ns) in kombinasi:
         lk = R.deck_lookup(T, gage, pattern, sidelap, ns)

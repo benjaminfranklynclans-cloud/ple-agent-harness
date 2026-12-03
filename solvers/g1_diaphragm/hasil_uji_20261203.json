@@ -1,0 +1,8489 @@
+[
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "orbit_q_h_m_ke_ft",
+  "mine": 28.7457943394811,
+  "ref": 28.7458,
+  "diff_pct": 1.969163807601138e-05,
+  "tol_rel": 0.005,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "Ke",
+  "mine": 0.8670765613890029,
+  "ref": 0.867077,
+  "diff_pct": 5.058501114408059e-05,
+  "tol_rel": 0.005,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "q_h_psf",
+  "mine": 28.7457943394811,
+  "ref": 28.7458,
+  "diff_pct": 1.969163807601138e-05,
+  "tol_rel": 0.005,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "jumlah_pier",
+  "mine": 73.0,
+  "ref": 73.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "elemen_mesh_L1",
+  "mine": 396.0,
+  "ref": 396.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "elemen_mesh_L2",
+  "mine": 1584.0,
+  "ref": 1584.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "elemen_mesh_L3",
+  "mine": 6336.0,
+  "ref": 6336.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[S@0.25]",
+  "mine": 141.904001545051,
+  "ref": 141.904001545051,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[S@0.50]",
+  "mine": 56.60381819166471,
+  "ref": 56.60381819166471,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[S@0.75]",
+  "mine": 132.70586837630353,
+  "ref": 132.70586837630353,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[E@0.25]",
+  "mine": 147.34502511811405,
+  "ref": 147.34502511811405,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[E@0.50]",
+  "mine": 127.13480003151787,
+  "ref": 127.13480003151787,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[E@0.75]",
+  "mine": 158.4883930165104,
+  "ref": 158.4883930165104,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[N2@0.25]",
+  "mine": 42.105207742628664,
+  "ref": 42.105207742628664,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[N2@0.50]",
+  "mine": 7.669618657807441,
+  "ref": 7.669618657807441,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[N2@0.75]",
+  "mine": 34.22452614330045,
+  "ref": 34.22452614330045,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[E2@0.25]",
+  "mine": 444.53342685655133,
+  "ref": 444.53342685655133,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[E2@0.50]",
+  "mine": 528.6576720543469,
+  "ref": 528.6576720543469,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[E2@0.75]",
+  "mine": 562.7788780998351,
+  "ref": 562.7788780998351,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[N1@0.25]",
+  "mine": 87.39870592129945,
+  "ref": 87.39870592129945,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[N1@0.50]",
+  "mine": 9.559477927755621,
+  "ref": 9.559477927755621,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[N1@0.75]",
+  "mine": 203.4978736879683,
+  "ref": 203.4978736879683,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[W@0.25]",
+  "mine": 244.24065108946354,
+  "ref": 244.24065108946354,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[W@0.50]",
+  "mine": 252.512396464897,
+  "ref": 252.512396464897,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.station[W@0.75]",
+  "mine": 220.0508227016694,
+  "ref": 220.0508227016694,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_load[S]",
+  "mine": 170.91525395315466,
+  "ref": 170.91525395315466,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_load[E]",
+  "mine": 162.6816377373,
+  "ref": 162.6816377373,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_load[N2]",
+  "mine": 265.68127042800705,
+  "ref": 265.68127042800705,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_load[E2]",
+  "mine": 188.95331188387496,
+  "ref": 188.95331188387496,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_load[N1]",
+  "mine": 321.77560881937285,
+  "ref": 321.77560881937285,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_load[W]",
+  "mine": 162.7262943376,
+  "ref": 162.7262943376,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_reac[S]",
+  "mine": 1.7910714415508742,
+  "ref": 1.7910714415508742,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_reac[E]",
+  "mine": 21.306195564332782,
+  "ref": 21.306195564332782,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_reac[N2]",
+  "mine": 0.8396486370760915,
+  "ref": 0.8396486370760915,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_reac[E2]",
+  "mine": 48.44455628076418,
+  "ref": 48.44455628076418,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_reac[N1]",
+  "mine": 11.44271609427365,
+  "ref": 11.44271609427365,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.line_reac[W]",
+  "mine": 45.1293949168214,
+  "ref": 45.1293949168214,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[C-S]",
+  "mine": 1.4252518929726725,
+  "ref": 1.4252518929726725,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[C-N1]",
+  "mine": 2.6193932154621513,
+  "ref": 2.6193932154621513,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[C-N2]",
+  "mine": 1.4606604889631114,
+  "ref": 1.4606604889631114,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[C-E]",
+  "mine": 0.9224089372006996,
+  "ref": 0.9224089372006996,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[C-E2]",
+  "mine": 16.3108984364514,
+  "ref": 16.3108984364514,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[C-W]",
+  "mine": 1.3994156549657786,
+  "ref": 1.3994156549657786,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[K-N2]",
+  "mine": 1.7910711334532186,
+  "ref": 1.7910711334532186,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[K-E2]",
+  "mine": 10.367083173477981,
+  "ref": 10.367083173477981,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[O-S]",
+  "mine": 2.0806593755884686,
+  "ref": 2.0806593755884686,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[O-N]",
+  "mine": 2.593131328576722,
+  "ref": 2.593131328576722,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[O-W]",
+  "mine": 1.8998662919288516,
+  "ref": 1.8998662919288516,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.chord[O-E]",
+  "mine": 2.5400919880147677,
+  "ref": 2.5400919880147677,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.defl[X]",
+  "mine": 0.11654634657636667,
+  "ref": 0.11654634657636667,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.defl[Y]",
+  "mine": 0.8203659448389518,
+  "ref": 0.8203659448389518,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S01]",
+  "mine": 3.8194943782993276,
+  "ref": 3.8194943782993276,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S02]",
+  "mine": 3.183694864229776,
+  "ref": 3.183694864229776,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S03]",
+  "mine": 2.582029272782925,
+  "ref": 2.582029272782925,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S04]",
+  "mine": 2.497336158019116,
+  "ref": 2.497336158019116,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S05]",
+  "mine": 2.6149611524130245,
+  "ref": 2.6149611524130245,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S06-1]",
+  "mine": 0.18503998764424032,
+  "ref": 0.18503998764424032,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S06-2]",
+  "mine": 0.1542930576181028,
+  "ref": 0.1542930576181028,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S07]",
+  "mine": 0.884533248312516,
+  "ref": 0.884533248312516,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S08-1]",
+  "mine": 0.015216496708214821,
+  "ref": 0.015216496708214821,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S08-2]",
+  "mine": 0.10094162029882209,
+  "ref": 0.10094162029882209,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S09]",
+  "mine": 1.8844086883300197,
+  "ref": 1.8844086883300197,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S10-1]",
+  "mine": 0.2144614254557186,
+  "ref": 0.2144614254557186,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S10-2]",
+  "mine": 0.2155752272346762,
+  "ref": 0.2155752272346762,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S11]",
+  "mine": 2.830540661825341,
+  "ref": 2.830540661825341,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S12]",
+  "mine": 1.8816896817535234,
+  "ref": 1.8816896817535234,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S13]",
+  "mine": 1.348767768802072,
+  "ref": 1.348767768802072,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S14-1]",
+  "mine": 0.02108760725725413,
+  "ref": 0.02108760725725413,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S15]",
+  "mine": 1.466713808322128,
+  "ref": 1.466713808322128,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S16]",
+  "mine": 1.7761536593069105,
+  "ref": 1.7761536593069105,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[S17]",
+  "mine": 2.3747540324734753,
+  "ref": 2.3747540324734753,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E01]",
+  "mine": 2.46244866638492,
+  "ref": 2.46244866638492,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E02]",
+  "mine": 2.071735025637156,
+  "ref": 2.071735025637156,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E03]",
+  "mine": 1.8378672724461156,
+  "ref": 1.8378672724461156,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E04]",
+  "mine": 1.9905146037615546,
+  "ref": 1.9905146037615546,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E05]",
+  "mine": 2.5738514068516025,
+  "ref": 2.5738514068516025,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E06-1]",
+  "mine": 0.1460862675828238,
+  "ref": 0.1460862675828238,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E06-2]",
+  "mine": 0.14826039668293292,
+  "ref": 0.14826039668293292,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E07]",
+  "mine": 2.642040079310124,
+  "ref": 2.642040079310124,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E08]",
+  "mine": 2.06482903562999,
+  "ref": 2.06482903562999,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E09]",
+  "mine": 1.8061254586628266,
+  "ref": 1.8061254586628266,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E10]",
+  "mine": 1.8088486570502669,
+  "ref": 1.8088486570502669,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E11]",
+  "mine": 1.7535886943324726,
+  "ref": 1.7535886943324726,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N201]",
+  "mine": 0.2898703968723311,
+  "ref": 0.2898703968723311,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N202]",
+  "mine": 0.10238291782213275,
+  "ref": 0.10238291782213275,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N203-1]",
+  "mine": 0.017131269921802392,
+  "ref": 0.017131269921802392,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N203-2]",
+  "mine": 0.04314068933569044,
+  "ref": 0.04314068933569044,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N204]",
+  "mine": 0.38712336312413476,
+  "ref": 0.38712336312413476,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E201]",
+  "mine": 19.632287357752308,
+  "ref": 19.632287357752308,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E202]",
+  "mine": 11.86742663528596,
+  "ref": 11.86742663528596,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E203]",
+  "mine": 8.886171630090173,
+  "ref": 8.886171630090173,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[E204]",
+  "mine": 8.058670657635737,
+  "ref": 8.058670657635737,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N101]",
+  "mine": 1.1711013943682678,
+  "ref": 1.1711013943682678,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N102]",
+  "mine": 1.2613868510422421,
+  "ref": 1.2613868510422421,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N103]",
+  "mine": 1.0893404925159336,
+  "ref": 1.0893404925159336,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N104]",
+  "mine": 1.0143905423468695,
+  "ref": 1.0143905423468695,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N105]",
+  "mine": 0.7080867946302861,
+  "ref": 0.7080867946302861,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N106]",
+  "mine": 0.2971416521257798,
+  "ref": 0.2971416521257798,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N107-1]",
+  "mine": 0.017214764041904158,
+  "ref": 0.017214764041904158,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N107-2]",
+  "mine": 0.13968687520119166,
+  "ref": 0.13968687520119166,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N108-1]",
+  "mine": 0.18659018604135338,
+  "ref": 0.18659018604135338,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N108-2]",
+  "mine": 0.4304923634334862,
+  "ref": 0.4304923634334862,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N109-1]",
+  "mine": 0.4304923634334862,
+  "ref": 0.4304923634334862,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N109-2]",
+  "mine": 0.4700770171720352,
+  "ref": 0.4700770171720352,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N110]",
+  "mine": 4.6947440657185435,
+  "ref": 4.6947440657185435,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N111]",
+  "mine": 4.516667171737948,
+  "ref": 4.516667171737948,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[N112]",
+  "mine": 6.098199014523078,
+  "ref": 6.098199014523078,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W01]",
+  "mine": 4.001550003242765,
+  "ref": 4.001550003242765,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W02]",
+  "mine": 3.7837021689219625,
+  "ref": 3.7837021689219625,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W03]",
+  "mine": 4.004213465333875,
+  "ref": 4.004213465333875,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W04-1]",
+  "mine": 0.2471916046806812,
+  "ref": 0.2471916046806812,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W04-2]",
+  "mine": 0.2453835584705336,
+  "ref": 0.2453835584705336,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W05]",
+  "mine": 3.821983247683102,
+  "ref": 3.821983247683102,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W06]",
+  "mine": 3.381230004309038,
+  "ref": 3.381230004309038,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W07]",
+  "mine": 3.1158881868903845,
+  "ref": 3.1158881868903845,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W08]",
+  "mine": 2.8764688468638644,
+  "ref": 2.8764688468638644,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W09]",
+  "mine": 3.052790737544253,
+  "ref": 3.052790737544253,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W10]",
+  "mine": 3.2043735706921113,
+  "ref": 3.2043735706921113,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W11]",
+  "mine": 3.52678191959803,
+  "ref": 3.52678191959803,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W12-1]",
+  "mine": 0.2225579568642412,
+  "ref": 0.2225579568642412,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W12-2]",
+  "mine": 0.22470379915673866,
+  "ref": 0.22470379915673866,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W13]",
+  "mine": 3.554671619116327,
+  "ref": 3.554671619116327,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W14]",
+  "mine": 3.0761753444551387,
+  "ref": 3.0761753444551387,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.pier[W15]",
+  "mine": 2.789728882998354,
+  "ref": 2.789728882998354,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W01.max_shear_plf",
+  "mine": 648.6677278202343,
+  "ref": 648.6677278202343,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[S@0.25]",
+  "mine": 16.791131985837964,
+  "ref": 16.791131985837964,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[S@0.50]",
+  "mine": 142.12517567904894,
+  "ref": 142.12517567904894,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[S@0.75]",
+  "mine": 230.20720622900353,
+  "ref": 230.20720622900353,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[E@0.25]",
+  "mine": 209.87536969841756,
+  "ref": 209.87536969841756,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[E@0.50]",
+  "mine": 130.93901624800563,
+  "ref": 130.93901624800563,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[E@0.75]",
+  "mine": 78.76007298980669,
+  "ref": 78.76007298980669,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[N2@0.25]",
+  "mine": 203.60439047398202,
+  "ref": 203.60439047398202,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[N2@0.50]",
+  "mine": 139.4899743362205,
+  "ref": 139.4899743362205,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[N2@0.75]",
+  "mine": 102.93582236415227,
+  "ref": 102.93582236415227,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[E2@0.25]",
+  "mine": 470.4729741962333,
+  "ref": 470.4729741962333,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[E2@0.50]",
+  "mine": 452.77148560168445,
+  "ref": 452.77148560168445,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[E2@0.75]",
+  "mine": 427.51092234086866,
+  "ref": 427.51092234086866,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[N1@0.25]",
+  "mine": 221.9224079896014,
+  "ref": 221.9224079896014,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[N1@0.50]",
+  "mine": 92.2829087302434,
+  "ref": 92.2829087302434,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[N1@0.75]",
+  "mine": 38.33952964026831,
+  "ref": 38.33952964026831,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[W@0.25]",
+  "mine": 155.67311481247143,
+  "ref": 155.67311481247143,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[W@0.50]",
+  "mine": 222.63898213948391,
+  "ref": 222.63898213948391,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.station[W@0.75]",
+  "mine": 264.64280273583097,
+  "ref": 264.64280273583097,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_load[S]",
+  "mine": 226.70486536058203,
+  "ref": 226.70486536058203,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_load[E]",
+  "mine": 225.63891719820705,
+  "ref": 225.63891719820705,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_load[N2]",
+  "mine": 180.60146028050465,
+  "ref": 180.60146028050465,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_load[E2]",
+  "mine": 180.79267015565466,
+  "ref": 180.79267015565466,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_load[N1]",
+  "mine": 206.69908211121523,
+  "ref": 206.69908211121523,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_load[W]",
+  "mine": 160.97410112560468,
+  "ref": 160.97410112560468,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_reac[S]",
+  "mine": 29.732494097985796,
+  "ref": 29.732494097985796,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_reac[E]",
+  "mine": 19.64718508903836,
+  "ref": 19.64718508903836,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_reac[N2]",
+  "mine": 21.016764885721027,
+  "ref": 21.016764885721027,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_reac[E2]",
+  "mine": 43.154852689976565,
+  "ref": 43.154852689976565,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_reac[N1]",
+  "mine": 17.047234432876124,
+  "ref": 17.047234432876124,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.line_reac[W]",
+  "mine": 39.649052304368425,
+  "ref": 39.649052304368425,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[C-S]",
+  "mine": 2.3814232254889247,
+  "ref": 2.3814232254889247,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[C-N1]",
+  "mine": 1.8873435723597516,
+  "ref": 1.8873435723597516,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[C-N2]",
+  "mine": 9.930079922011805,
+  "ref": 9.930079922011805,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[C-E]",
+  "mine": 1.0044237262365177,
+  "ref": 1.0044237262365177,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[C-E2]",
+  "mine": 15.272192999724819,
+  "ref": 15.272192999724819,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[C-W]",
+  "mine": 1.4938583309340407,
+  "ref": 1.4938583309340407,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[K-N2]",
+  "mine": 6.863938122218328,
+  "ref": 6.863938122218328,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[K-E2]",
+  "mine": 9.444377238260591,
+  "ref": 9.444377238260591,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[O-S]",
+  "mine": 0.5336319719117812,
+  "ref": 0.5336319719117812,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[O-N]",
+  "mine": 0.9599164675059708,
+  "ref": 0.9599164675059708,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[O-W]",
+  "mine": 0.9725031379372099,
+  "ref": 0.9725031379372099,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.chord[O-E]",
+  "mine": 0.9914862170239758,
+  "ref": 0.9914862170239758,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.defl[X]",
+  "mine": 0.31888775874399095,
+  "ref": 0.31888775874399095,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.defl[Y]",
+  "mine": 0.6716021336363441,
+  "ref": 0.6716021336363441,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S01]",
+  "mine": 0.43118428049166274,
+  "ref": 0.43118428049166274,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S02]",
+  "mine": 0.40447700579761364,
+  "ref": 0.40447700579761364,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S03]",
+  "mine": 0.23533355562708458,
+  "ref": 0.23533355562708458,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S04]",
+  "mine": 0.014840528102402347,
+  "ref": 0.014840528102402347,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S05]",
+  "mine": 0.5916580941706561,
+  "ref": 0.5916580941706561,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S06-1]",
+  "mine": 0.06541774599492634,
+  "ref": 0.06541774599492634,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S06-2]",
+  "mine": 0.14708153290664186,
+  "ref": 0.14708153290664186,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S07]",
+  "mine": 2.4907426658069625,
+  "ref": 2.4907426658069625,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S08-1]",
+  "mine": 0.2671655943152014,
+  "ref": 0.2671655943152014,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S08-2]",
+  "mine": 0.2965757602010672,
+  "ref": 0.2965757602010672,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S09]",
+  "mine": 4.592676627093579,
+  "ref": 4.592676627093579,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S10-1]",
+  "mine": 0.4316978794190645,
+  "ref": 0.4316978794190645,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S10-2]",
+  "mine": 0.3749381948138755,
+  "ref": 0.3749381948138755,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S11]",
+  "mine": 4.784792423735841,
+  "ref": 4.784792423735841,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S12]",
+  "mine": 3.349539157429681,
+  "ref": 3.349539157429681,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S13]",
+  "mine": 3.0142175415464263,
+  "ref": 3.0142175415464263,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S14-1]",
+  "mine": 0.05209193430873235,
+  "ref": 0.05209193430873235,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S15]",
+  "mine": 3.176995111389722,
+  "ref": 3.176995111389722,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S16]",
+  "mine": 3.277626456889321,
+  "ref": 3.277626456889321,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[S17]",
+  "mine": 3.905112747982863,
+  "ref": 3.905112747982863,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E01]",
+  "mine": 3.6697942912520882,
+  "ref": 3.6697942912520882,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E02]",
+  "mine": 3.029974072638406,
+  "ref": 3.029974072638406,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E03]",
+  "mine": 2.5618037506663103,
+  "ref": 2.5618037506663103,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E04]",
+  "mine": 2.568085786623867,
+  "ref": 2.568085786623867,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E05]",
+  "mine": 2.8791340831039682,
+  "ref": 2.8791340831039682,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E06-1]",
+  "mine": 0.15465773751012354,
+  "ref": 0.15465773751012354,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E06-2]",
+  "mine": 0.13091392774056504,
+  "ref": 0.13091392774056504,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E07]",
+  "mine": 2.1495758243097978,
+  "ref": 2.1495758243097978,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E08]",
+  "mine": 1.2309153010223792,
+  "ref": 1.2309153010223792,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E09]",
+  "mine": 0.7713242569227873,
+  "ref": 0.7713242569227873,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E10]",
+  "mine": 0.4484555546882504,
+  "ref": 0.4484555546882504,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E11]",
+  "mine": 0.05255050255981376,
+  "ref": 0.05255050255981376,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N201]",
+  "mine": 11.886445241642285,
+  "ref": 11.886445241642285,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N202]",
+  "mine": 5.509430216508393,
+  "ref": 5.509430216508393,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N203-1]",
+  "mine": 0.34172469046650744,
+  "ref": 0.34172469046650744,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N203-2]",
+  "mine": 0.3035701406220232,
+  "ref": 0.3035701406220232,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N204]",
+  "mine": 2.975594596481821,
+  "ref": 2.975594596481821,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E201]",
+  "mine": 18.592846448102783,
+  "ref": 18.592846448102783,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E202]",
+  "mine": 10.836654783351642,
+  "ref": 10.836654783351642,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E203]",
+  "mine": 7.501372190423592,
+  "ref": 7.501372190423592,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[E204]",
+  "mine": 6.223979268098545,
+  "ref": 6.223979268098545,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N101]",
+  "mine": 4.165281767353301,
+  "ref": 4.165281767353301,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N102]",
+  "mine": 3.518685127129961,
+  "ref": 3.518685127129961,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N103]",
+  "mine": 2.896698790651105,
+  "ref": 2.896698790651105,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N104]",
+  "mine": 2.825428433949886,
+  "ref": 2.825428433949886,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N105]",
+  "mine": 2.727974481649665,
+  "ref": 2.727974481649665,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N106]",
+  "mine": 3.168696967123439,
+  "ref": 3.168696967123439,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N107-1]",
+  "mine": 0.3313748210789224,
+  "ref": 0.3313748210789224,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N107-2]",
+  "mine": 0.4022555963212647,
+  "ref": 0.4022555963212647,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N108-1]",
+  "mine": 0.3841932041307827,
+  "ref": 0.3841932041307827,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N108-2]",
+  "mine": 0.1979833766702088,
+  "ref": 0.1979833766702088,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N109-1]",
+  "mine": 0.1979833766702088,
+  "ref": 0.1979833766702088,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N109-2]",
+  "mine": 0.012235113112502832,
+  "ref": 0.012235113112502832,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N110]",
+  "mine": 0.4777436375785337,
+  "ref": 0.4777436375785337,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N111]",
+  "mine": 1.1264591340650645,
+  "ref": 1.1264591340650645,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[N112]",
+  "mine": 2.177353851321519,
+  "ref": 2.177353851321519,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W01]",
+  "mine": 1.7159603003497061,
+  "ref": 1.7159603003497061,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W02]",
+  "mine": 1.9060441907231511,
+  "ref": 1.9060441907231511,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W03]",
+  "mine": 2.3021819292580674,
+  "ref": 2.3021819292580674,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W04-1]",
+  "mine": 0.1547027230205489,
+  "ref": 0.1547027230205489,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W04-2]",
+  "mine": 0.158309074797138,
+  "ref": 0.158309074797138,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W05]",
+  "mine": 2.645536166634411,
+  "ref": 2.645536166634411,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W06]",
+  "mine": 2.5519066994541277,
+  "ref": 2.5519066994541277,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W07]",
+  "mine": 2.599687003525511,
+  "ref": 2.599687003525511,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W08]",
+  "mine": 2.578937608585131,
+  "ref": 2.578937608585131,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W09]",
+  "mine": 2.935991123491813,
+  "ref": 2.935991123491813,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W10]",
+  "mine": 3.373673437275795,
+  "ref": 3.373673437275795,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W11]",
+  "mine": 3.946237314017682,
+  "ref": 3.946237314017682,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W12-1]",
+  "mine": 0.2563274157965224,
+  "ref": 0.2563274157965224,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W12-2]",
+  "mine": 0.25632795696699656,
+  "ref": 0.25632795696699656,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W13]",
+  "mine": 4.120693264690513,
+  "ref": 4.120693264690513,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W14]",
+  "mine": 3.935920061014519,
+  "ref": 3.935920061014519,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.pier[W15]",
+  "mine": 4.210616034766791,
+  "ref": 4.210616034766791,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W04.max_shear_plf",
+  "mine": 561.9538794850853,
+  "ref": 561.9538794850853,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[S@0.25]",
+  "mine": 144.57875292986333,
+  "ref": 144.57875292986333,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[S@0.50]",
+  "mine": 101.0817214380293,
+  "ref": 101.0817214380293,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[S@0.75]",
+  "mine": 139.47641466879423,
+  "ref": 139.47641466879423,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[E@0.25]",
+  "mine": 85.25991099197913,
+  "ref": 85.25991099197913,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[E@0.50]",
+  "mine": 13.519306682263753,
+  "ref": 13.519306682263753,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[E@0.75]",
+  "mine": 73.60361003308488,
+  "ref": 73.60361003308488,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[N2@0.25]",
+  "mine": 198.98042005780738,
+  "ref": 198.98042005780738,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[N2@0.50]",
+  "mine": 187.38202055632377,
+  "ref": 187.38202055632377,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[N2@0.75]",
+  "mine": 187.25053926555427,
+  "ref": 187.25053926555427,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[E2@0.25]",
+  "mine": 52.32516097757742,
+  "ref": 52.32516097757742,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[E2@0.50]",
+  "mine": 30.012717627170552,
+  "ref": 30.012717627170552,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[E2@0.75]",
+  "mine": 88.80711296720341,
+  "ref": 88.80711296720341,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[N1@0.25]",
+  "mine": 121.68886123458093,
+  "ref": 121.68886123458093,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[N1@0.50]",
+  "mine": 69.36988613548112,
+  "ref": 69.36988613548112,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[N1@0.75]",
+  "mine": 136.57874675915338,
+  "ref": 136.57874675915338,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[W@0.25]",
+  "mine": 52.54097221888189,
+  "ref": 52.54097221888189,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[W@0.50]",
+  "mine": 6.6446940561014864,
+  "ref": 6.6446940561014864,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.station[W@0.75]",
+  "mine": 71.8687413263705,
+  "ref": 71.8687413263705,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_load[S]",
+  "mine": 162.26308451640003,
+  "ref": 162.26308451640003,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_load[E]",
+  "mine": 171.82370028410466,
+  "ref": 171.82370028410466,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_load[N2]",
+  "mine": 190.13384799149998,
+  "ref": 190.13384799149998,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_load[E2]",
+  "mine": 263.98430165048205,
+  "ref": 263.98430165048205,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_load[N1]",
+  "mine": 164.9241263411,
+  "ref": 164.9241263411,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_load[W]",
+  "mine": 252.33873488320705,
+  "ref": 252.33873488320705,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_reac[S]",
+  "mine": 33.99905707711795,
+  "ref": 33.99905707711795,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_reac[E]",
+  "mine": 0.493505480973476,
+  "ref": 0.493505480973476,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_reac[N2]",
+  "mine": 24.163192472860757,
+  "ref": 24.163192472860757,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_reac[E2]",
+  "mine": 1.7164184507806517,
+  "ref": 1.7164184507806517,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_reac[N1]",
+  "mine": 21.87341283479111,
+  "ref": 21.87341283479111,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.line_reac[W]",
+  "mine": 0.058690594801845575,
+  "ref": 0.058690594801845575,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[C-S]",
+  "mine": 1.526166232944017,
+  "ref": 1.526166232944017,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[C-N1]",
+  "mine": 2.2696876033584226,
+  "ref": 2.2696876033584226,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[C-N2]",
+  "mine": 10.591847940825618,
+  "ref": 10.591847940825618,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[C-E]",
+  "mine": 0.7127183811578275,
+  "ref": 0.7127183811578275,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[C-E2]",
+  "mine": 0.5188828688210927,
+  "ref": 0.5188828688210927,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[C-W]",
+  "mine": 0.3570859848604502,
+  "ref": 0.3570859848604502,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[K-N2]",
+  "mine": 8.038766848030264,
+  "ref": 8.038766848030264,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[K-E2]",
+  "mine": 0.2653961920887691,
+  "ref": 0.2653961920887691,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[O-S]",
+  "mine": 1.4025964750046263,
+  "ref": 1.4025964750046263,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[O-N]",
+  "mine": 2.515872092675069,
+  "ref": 2.515872092675069,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[O-W]",
+  "mine": 1.6965091787560345,
+  "ref": 1.6965091787560345,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.chord[O-E]",
+  "mine": 1.6467002625685105,
+  "ref": 1.6467002625685105,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.defl[X]",
+  "mine": 0.3941483516453539,
+  "ref": 0.3941483516453539,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.defl[Y]",
+  "mine": 0.06641598511389632,
+  "ref": 0.06641598511389632,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S01]",
+  "mine": 2.5883093493071674,
+  "ref": 2.5883093493071674,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S02]",
+  "mine": 2.2494680324215284,
+  "ref": 2.2494680324215284,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S03]",
+  "mine": 1.9750818089651505,
+  "ref": 1.9750818089651505,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S04]",
+  "mine": 2.1710827708086176,
+  "ref": 2.1710827708086176,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S05]",
+  "mine": 2.948105041444149,
+  "ref": 2.948105041444149,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S06-1]",
+  "mine": 0.23414709721901444,
+  "ref": 0.23414709721901444,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S06-2]",
+  "mine": 0.2941141010567007,
+  "ref": 0.2941141010567007,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S07]",
+  "mine": 3.429258299752711,
+  "ref": 3.429258299752711,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S08-1]",
+  "mine": 0.26875866660065584,
+  "ref": 0.26875866660065584,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S08-2]",
+  "mine": 0.2275483987133097,
+  "ref": 0.2275483987133097,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S09]",
+  "mine": 3.2718357667701086,
+  "ref": 3.2718357667701086,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S10-1]",
+  "mine": 0.27756443363278177,
+  "ref": 0.27756443363278177,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S10-2]",
+  "mine": 0.21471204377990957,
+  "ref": 0.21471204377990957,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S11]",
+  "mine": 2.6770181895628933,
+  "ref": 2.6770181895628933,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S12]",
+  "mine": 2.0338222989254366,
+  "ref": 2.0338222989254366,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S13]",
+  "mine": 2.225932831562968,
+  "ref": 2.225932831562968,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S14-1]",
+  "mine": 0.040915246732554034,
+  "ref": 0.040915246732554034,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S15]",
+  "mine": 2.3099601219247696,
+  "ref": 2.3099601219247696,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S16]",
+  "mine": 2.1493823054910743,
+  "ref": 2.1493823054910743,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[S17]",
+  "mine": 2.4120402724464505,
+  "ref": 2.4120402724464505,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E01]",
+  "mine": 1.941374102671912,
+  "ref": 1.941374102671912,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E02]",
+  "mine": 1.426831502873453,
+  "ref": 1.426831502873453,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E03]",
+  "mine": 1.048135467944268,
+  "ref": 1.048135467944268,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E04]",
+  "mine": 0.8455748894763223,
+  "ref": 0.8455748894763223,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E05]",
+  "mine": 0.5518155010410215,
+  "ref": 0.5518155010410215,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E06-1]",
+  "mine": 0.021104911761226836,
+  "ref": 0.021104911761226836,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E06-2]",
+  "mine": 0.00795099548439948,
+  "ref": 0.00795099548439948,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E07]",
+  "mine": 0.34674438933217655,
+  "ref": 0.34674438933217655,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E08]",
+  "mine": 0.8015644727898339,
+  "ref": 0.8015644727898339,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E09]",
+  "mine": 1.1262680007813397,
+  "ref": 1.1262680007813397,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E10]",
+  "mine": 1.6535726828096817,
+  "ref": 1.6535726828096817,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E11]",
+  "mine": 2.3922413155442483,
+  "ref": 2.3922413155442483,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N201]",
+  "mine": 11.949550683542766,
+  "ref": 11.949550683542766,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N202]",
+  "mine": 6.353269017756657,
+  "ref": 6.353269017756657,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N203-1]",
+  "mine": 0.4312335910880529,
+  "ref": 0.4312335910880529,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N203-2]",
+  "mine": 0.4688188657556605,
+  "ref": 0.4688188657556605,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N204]",
+  "mine": 4.960320314717622,
+  "ref": 4.960320314717622,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E201]",
+  "mine": 0.2583824318753471,
+  "ref": 0.2583824318753471,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E202]",
+  "mine": 0.1818661726783388,
+  "ref": 0.1818661726783388,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E203]",
+  "mine": 0.6760740315856539,
+  "ref": 0.6760740315856539,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[E204]",
+  "mine": 1.116860678392006,
+  "ref": 1.116860678392006,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N101]",
+  "mine": 2.198667542252867,
+  "ref": 2.198667542252867,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N102]",
+  "mine": 1.847308568112384,
+  "ref": 1.847308568112384,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N103]",
+  "mine": 1.5586402264814583,
+  "ref": 1.5586402264814583,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N104]",
+  "mine": 1.6014222548028427,
+  "ref": 1.6014222548028427,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N105]",
+  "mine": 1.7655421138160723,
+  "ref": 1.7655421138160723,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N106]",
+  "mine": 2.4255740175366713,
+  "ref": 2.4255740175366713,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N107-1]",
+  "mine": 0.2871861715632523,
+  "ref": 0.2871861715632523,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N107-2]",
+  "mine": 0.4303279812947976,
+  "ref": 0.4303279812947976,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N108-1]",
+  "mine": 0.4492876916750206,
+  "ref": 0.4492876916750206,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N108-2]",
+  "mine": 0.4910282141698234,
+  "ref": 0.4910282141698234,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N109-1]",
+  "mine": 0.4910282141698234,
+  "ref": 0.4910282141698234,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N109-2]",
+  "mine": 0.3730829588209067,
+  "ref": 0.3730829588209067,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N110]",
+  "mine": 3.1257402549837603,
+  "ref": 3.1257402549837603,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N111]",
+  "mine": 2.3246060339197903,
+  "ref": 2.3246060339197903,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[N112]",
+  "mine": 2.503970591191639,
+  "ref": 2.503970591191639,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W01]",
+  "mine": 1.248707297947945,
+  "ref": 1.248707297947945,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W02]",
+  "mine": 1.1147268558325427,
+  "ref": 1.1147268558325427,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W03]",
+  "mine": 1.0057981896380068,
+  "ref": 1.0057981896380068,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W04-1]",
+  "mine": 0.052924813114452234,
+  "ref": 0.052924813114452234,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W04-2]",
+  "mine": 0.048692768155752436,
+  "ref": 0.048692768155752436,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W05]",
+  "mine": 0.6008392652674436,
+  "ref": 0.6008392652674436,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W06]",
+  "mine": 0.33561083068293535,
+  "ref": 0.33561083068293535,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W07]",
+  "mine": 0.06781256689161706,
+  "ref": 0.06781256689161706,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W08]",
+  "mine": 0.11484269485171669,
+  "ref": 0.11484269485171669,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W09]",
+  "mine": 0.3178030649407793,
+  "ref": 0.3178030649407793,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W10]",
+  "mine": 0.5991987497593265,
+  "ref": 0.5991987497593265,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W11]",
+  "mine": 0.8356381271805186,
+  "ref": 0.8356381271805186,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W12-1]",
+  "mine": 0.05633138306961012,
+  "ref": 0.05633138306961012,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W12-2]",
+  "mine": 0.05318224989415404,
+  "ref": 0.05318224989415404,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W13]",
+  "mine": 0.8006793330878328,
+  "ref": 0.8006793330878328,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W14]",
+  "mine": 0.8282363366577237,
+  "ref": 0.8282363366577237,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.pier[W15]",
+  "mine": 0.9278912428908793,
+  "ref": 0.9278912428908793,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W07.max_shear_plf",
+  "mine": 247.98218382585506,
+  "ref": 247.98218382585506,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[S@0.25]",
+  "mine": 80.37030525685165,
+  "ref": 80.37030525685165,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[S@0.50]",
+  "mine": 86.18722395763008,
+  "ref": 86.18722395763008,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[S@0.75]",
+  "mine": 134.90833286551137,
+  "ref": 134.90833286551137,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[E@0.25]",
+  "mine": 75.58160459102093,
+  "ref": 75.58160459102093,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[E@0.50]",
+  "mine": 52.91467396502214,
+  "ref": 52.91467396502214,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[E@0.75]",
+  "mine": 74.38343875718803,
+  "ref": 74.38343875718803,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[N2@0.25]",
+  "mine": 3.779337136012823,
+  "ref": 3.779337136012823,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[N2@0.50]",
+  "mine": 17.388855353333952,
+  "ref": 17.388855353333952,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[N2@0.75]",
+  "mine": 20.872022300361078,
+  "ref": 20.872022300361078,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[E2@0.25]",
+  "mine": 295.8871866775509,
+  "ref": 295.8871866775509,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[E2@0.50]",
+  "mine": 365.78349670069787,
+  "ref": 365.78349670069787,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[E2@0.75]",
+  "mine": 400.6237614932063,
+  "ref": 400.6237614932063,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[N1@0.25]",
+  "mine": 49.48891106102817,
+  "ref": 49.48891106102817,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[N1@0.50]",
+  "mine": 22.897193379077244,
+  "ref": 22.897193379077244,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[N1@0.75]",
+  "mine": 188.890251421819,
+  "ref": 188.890251421819,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[W@0.25]",
+  "mine": 232.73929044140257,
+  "ref": 232.73929044140257,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[W@0.50]",
+  "mine": 251.9564863722365,
+  "ref": 251.9564863722365,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.station[W@0.75]",
+  "mine": 215.817588305373,
+  "ref": 215.817588305373,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_load[S]",
+  "mine": 128.186440464866,
+  "ref": 128.186440464866,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_load[E]",
+  "mine": 122.01122830297501,
+  "ref": 122.01122830297501,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_load[N2]",
+  "mine": 199.26095282100528,
+  "ref": 199.26095282100528,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_load[E2]",
+  "mine": 141.71498391290623,
+  "ref": 141.71498391290623,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_load[N1]",
+  "mine": 241.33170661452965,
+  "ref": 241.33170661452965,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_load[W]",
+  "mine": 122.0447207532,
+  "ref": 122.0447207532,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_reac[S]",
+  "mine": 5.073325344916743,
+  "ref": 5.073325344916743,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_reac[E]",
+  "mine": 10.417502566843071,
+  "ref": 10.417502566843071,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_reac[N2]",
+  "mine": 2.662538670420633,
+  "ref": 2.662538670420633,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_reac[E2]",
+  "mine": 32.482482443657574,
+  "ref": 32.482482443657574,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_reac[N1]",
+  "mine": 12.965863804171473,
+  "ref": 12.965863804171473,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.line_reac[W]",
+  "mine": 43.2601250609368,
+  "ref": 43.2601250609368,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[C-S]",
+  "mine": 1.462092197635846,
+  "ref": 1.462092197635846,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[C-N1]",
+  "mine": 2.78569494642107,
+  "ref": 2.78569494642107,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[C-N2]",
+  "mine": 2.360007490741033,
+  "ref": 2.360007490741033,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[C-E]",
+  "mine": 0.43614550631385307,
+  "ref": 0.43614550631385307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[C-E2]",
+  "mine": 10.61144520124044,
+  "ref": 10.61144520124044,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[C-W]",
+  "mine": 1.3248847609880334,
+  "ref": 1.3248847609880334,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[K-N2]",
+  "mine": 2.2513506586508014,
+  "ref": 2.2513506586508014,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[K-E2]",
+  "mine": 6.750555536848261,
+  "ref": 6.750555536848261,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[O-S]",
+  "mine": 1.7225766819563166,
+  "ref": 1.7225766819563166,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[O-N]",
+  "mine": 2.159733001316058,
+  "ref": 2.159733001316058,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[O-W]",
+  "mine": 1.438914010241448,
+  "ref": 1.438914010241448,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.chord[O-E]",
+  "mine": 1.9713662633885614,
+  "ref": 1.9713662633885614,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.defl[X]",
+  "mine": 0.10270652093450615,
+  "ref": 0.10270652093450615,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.defl[Y]",
+  "mine": 0.6516333874504089,
+  "ref": 0.6516333874504089,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S01]",
+  "mine": 3.00780824903224,
+  "ref": 3.00780824903224,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S02]",
+  "mine": 2.400678160596742,
+  "ref": 2.400678160596742,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S03]",
+  "mine": 1.8289217495822976,
+  "ref": 1.8289217495822976,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S04]",
+  "mine": 1.6063771525869772,
+  "ref": 1.6063771525869772,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S05]",
+  "mine": 1.3477184993388542,
+  "ref": 1.3477184993388542,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S06-1]",
+  "mine": 0.0839543705596394,
+  "ref": 0.0839543705596394,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S06-2]",
+  "mine": 0.0294051356271816,
+  "ref": 0.0294051356271816,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S07]",
+  "mine": 0.5060467699609437,
+  "ref": 0.5060467699609437,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S08-1]",
+  "mine": 0.11606053039276401,
+  "ref": 0.11606053039276401,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S08-2]",
+  "mine": 0.16699423942921968,
+  "ref": 0.16699423942921968,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S09]",
+  "mine": 2.6795502559807587,
+  "ref": 2.6795502559807587,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S10-1]",
+  "mine": 0.26037901586824136,
+  "ref": 0.26037901586824136,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S10-2]",
+  "mine": 0.2311110688977524,
+  "ref": 0.2311110688977524,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S11]",
+  "mine": 2.955295668892781,
+  "ref": 2.955295668892781,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S12]",
+  "mine": 1.9841776150898798,
+  "ref": 1.9841776150898798,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S13]",
+  "mine": 1.6031336330741128,
+  "ref": 1.6031336330741128,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S14-1]",
+  "mine": 0.025607439277603432,
+  "ref": 0.025607439277603432,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S15]",
+  "mine": 1.5021911186213044,
+  "ref": 1.5021911186213044,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S16]",
+  "mine": 1.531918452610774,
+  "ref": 1.531918452610774,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[S17]",
+  "mine": 1.8157228541445378,
+  "ref": 1.8157228541445378,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E01]",
+  "mine": 1.5561038952799418,
+  "ref": 1.5561038952799418,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E02]",
+  "mine": 1.1826307980837572,
+  "ref": 1.1826307980837572,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E03]",
+  "mine": 0.9480208332397552,
+  "ref": 0.9480208332397552,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E04]",
+  "mine": 0.9288437518728339,
+  "ref": 0.9288437518728339,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E05]",
+  "mine": 1.0948505876043648,
+  "ref": 1.0948505876043648,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E06-1]",
+  "mine": 0.060975406430656874,
+  "ref": 0.060975406430656874,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E06-2]",
+  "mine": 0.061150095179809606,
+  "ref": 0.061150095179809606,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E07]",
+  "mine": 1.1018007731147161,
+  "ref": 1.1018007731147161,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E08]",
+  "mine": 0.908466857265518,
+  "ref": 0.908466857265518,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E09]",
+  "mine": 0.8296159630772942,
+  "ref": 0.8296159630772942,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E10]",
+  "mine": 0.8627535871971831,
+  "ref": 0.8627535871971831,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E11]",
+  "mine": 0.8822900184972399,
+  "ref": 0.8822900184972399,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N201]",
+  "mine": 1.722116438099741,
+  "ref": 1.722116438099741,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N202]",
+  "mine": 0.6551540748057377,
+  "ref": 0.6551540748057377,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N203-1]",
+  "mine": 0.041791506112762465,
+  "ref": 0.041791506112762465,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N203-2]",
+  "mine": 0.0368056128847705,
+  "ref": 0.0368056128847705,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N204]",
+  "mine": 0.20667103851762128,
+  "ref": 0.20667103851762128,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E201]",
+  "mine": 12.875104900530756,
+  "ref": 12.875104900530756,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E202]",
+  "mine": 7.909017733049037,
+  "ref": 7.909017733049037,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E203]",
+  "mine": 6.071217559649525,
+  "ref": 6.071217559649525,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[E204]",
+  "mine": 5.627142250428254,
+  "ref": 5.627142250428254,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N101]",
+  "mine": 1.0272645877512656,
+  "ref": 1.0272645877512656,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N102]",
+  "mine": 0.9660929154656861,
+  "ref": 0.9660929154656861,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N103]",
+  "mine": 0.7206252837234027,
+  "ref": 0.7206252837234027,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N104]",
+  "mine": 0.522989807551928,
+  "ref": 0.522989807551928,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N105]",
+  "mine": 0.050769324451091814,
+  "ref": 0.050769324451091814,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N106]",
+  "mine": 0.6703191724753349,
+  "ref": 0.6703191724753349,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N107-1]",
+  "mine": 0.1329762558611375,
+  "ref": 0.1329762558611375,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N107-2]",
+  "mine": 0.3033104264934573,
+  "ref": 0.3033104264934573,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N108-1]",
+  "mine": 0.34831961069649336,
+  "ref": 0.34831961069649336,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N108-2]",
+  "mine": 0.5248630005321262,
+  "ref": 0.5248630005321262,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N109-1]",
+  "mine": 0.5248630005321262,
+  "ref": 0.5248630005321262,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N109-2]",
+  "mine": 0.4817782371851156,
+  "ref": 0.4817782371851156,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N110]",
+  "mine": 4.504222774299727,
+  "ref": 4.504222774299727,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N111]",
+  "mine": 3.9329128330604037,
+  "ref": 3.9329128330604037,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[N112]",
+  "mine": 4.830040411978925,
+  "ref": 4.830040411978925,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W01]",
+  "mine": 3.46534398887234,
+  "ref": 3.46534398887234,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W02]",
+  "mine": 3.418106755635082,
+  "ref": 3.418106755635082,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W03]",
+  "mine": 3.7395044784674325,
+  "ref": 3.7395044784674325,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W04-1]",
+  "mine": 0.2357958773115984,
+  "ref": 0.2357958773115984,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W04-2]",
+  "mine": 0.235731367788826,
+  "ref": 0.235731367788826,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W05]",
+  "mine": 3.725406055891364,
+  "ref": 3.725406055891364,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W06]",
+  "mine": 3.345863124973858,
+  "ref": 3.345863124973858,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W07]",
+  "mine": 3.119405226482495,
+  "ref": 3.119405226482495,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W08]",
+  "mine": 2.8878418545095266,
+  "ref": 2.8878418545095266,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W09]",
+  "mine": 3.0621238499241983,
+  "ref": 3.0621238499241983,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W10]",
+  "mine": 3.196255396228654,
+  "ref": 3.196255396228654,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W11]",
+  "mine": 3.4905800732677745,
+  "ref": 3.4905800732677745,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W12-1]",
+  "mine": 0.21844972883589128,
+  "ref": 0.21844972883589128,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W12-2]",
+  "mine": 0.21919998515081943,
+  "ref": 0.21919998515081943,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W13]",
+  "mine": 3.419575424984817,
+  "ref": 3.419575424984817,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W14]",
+  "mine": 2.908094517068489,
+  "ref": 2.908094517068489,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.pier[W15]",
+  "mine": 2.5728473555436278,
+  "ref": 2.5728473555436278,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W09.max_shear_plf",
+  "mine": 479.1818166606549,
+  "ref": 479.1818166606549,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[S@0.25]",
+  "mine": 107.38493259670547,
+  "ref": 107.38493259670547,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[S@0.50]",
+  "mine": 97.31191020346442,
+  "ref": 97.31191020346442,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[S@0.75]",
+  "mine": 124.43484122675765,
+  "ref": 124.43484122675765,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[E@0.25]",
+  "mine": 33.263176324475594,
+  "ref": 33.263176324475594,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[E@0.50]",
+  "mine": 11.619024484099638,
+  "ref": 11.619024484099638,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[E@0.75]",
+  "mine": 64.91224659201583,
+  "ref": 64.91224659201583,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[N2@0.25]",
+  "mine": 140.93294574377705,
+  "ref": 140.93294574377705,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[N2@0.50]",
+  "mine": 143.51497901480616,
+  "ref": 143.51497901480616,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[N2@0.75]",
+  "mine": 158.75784247552187,
+  "ref": 158.75784247552187,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[E2@0.25]",
+  "mine": 35.29564008340162,
+  "ref": 35.29564008340162,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[E2@0.50]",
+  "mine": 0.5115585095734323,
+  "ref": 0.5115585095734323,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[E2@0.75]",
+  "mine": 19.703027859311586,
+  "ref": 19.703027859311586,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[N1@0.25]",
+  "mine": 63.60852856758996,
+  "ref": 63.60852856758996,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[N1@0.50]",
+  "mine": 32.23573831445095,
+  "ref": 32.23573831445095,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[N1@0.75]",
+  "mine": 17.366564173311602,
+  "ref": 17.366564173311602,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[W@0.25]",
+  "mine": 27.12647766865327,
+  "ref": 27.12647766865327,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[W@0.50]",
+  "mine": 37.97388751723147,
+  "ref": 37.97388751723147,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.station[W@0.75]",
+  "mine": 81.05327477247376,
+  "ref": 81.05327477247376,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_load[S]",
+  "mine": 122.06488683020625,
+  "ref": 122.06488683020625,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_load[E]",
+  "mine": 190.06512468908028,
+  "ref": 190.06512468908028,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_load[N2]",
+  "mine": 141.31979294265,
+  "ref": 141.31979294265,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_load[E2]",
+  "mine": 144.20517226080352,
+  "ref": 144.20517226080352,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_load[N1]",
+  "mine": 124.23925776937499,
+  "ref": 124.23925776937499,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_load[W]",
+  "mine": 127.76542408822851,
+  "ref": 127.76542408822851,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_reac[S]",
+  "mine": 28.196346858630566,
+  "ref": 28.196346858630566,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_reac[E]",
+  "mine": 2.921919476114246,
+  "ref": 2.921919476114246,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_reac[N2]",
+  "mine": 16.634634022069186,
+  "ref": 16.634634022069186,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_reac[E2]",
+  "mine": 0.041021157779195835,
+  "ref": 0.041021157779195835,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_reac[N1]",
+  "mine": 10.544119802083939,
+  "ref": 10.544119802083939,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.line_reac[W]",
+  "mine": 4.427579454132342,
+  "ref": 4.427579454132342,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[C-S]",
+  "mine": 1.2638409489563809,
+  "ref": 1.2638409489563809,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[C-N1]",
+  "mine": 0.8889302644642867,
+  "ref": 0.8889302644642867,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[C-N2]",
+  "mine": 6.316764885093033,
+  "ref": 6.316764885093033,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[C-E]",
+  "mine": 0.4120877791297439,
+  "ref": 0.4120877791297439,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[C-E2]",
+  "mine": 0.13371633164451469,
+  "ref": 0.13371633164451469,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[C-W]",
+  "mine": 0.45697049286281205,
+  "ref": 0.45697049286281205,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[K-N2]",
+  "mine": 4.718501777947213,
+  "ref": 4.718501777947213,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[K-E2]",
+  "mine": 0.36407711221380284,
+  "ref": 0.36407711221380284,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[O-S]",
+  "mine": 0.31806663836627685,
+  "ref": 0.31806663836627685,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[O-N]",
+  "mine": 1.1012858357299091,
+  "ref": 1.1012858357299091,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[O-W]",
+  "mine": 1.0949535761008495,
+  "ref": 1.0949535761008495,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.chord[O-E]",
+  "mine": 1.2604020494213497,
+  "ref": 1.2604020494213497,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.defl[X]",
+  "mine": 0.28146770852032504,
+  "ref": 0.28146770852032504,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.defl[Y]",
+  "mine": 0.06470053169264879,
+  "ref": 0.06470053169264879,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S01]",
+  "mine": 1.7173991499716685,
+  "ref": 1.7173991499716685,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S02]",
+  "mine": 1.4757165724055785,
+  "ref": 1.4757165724055785,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S03]",
+  "mine": 1.3365963776387164,
+  "ref": 1.3365963776387164,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S04]",
+  "mine": 1.546410360450117,
+  "ref": 1.546410360450117,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S05]",
+  "mine": 2.2691230674359337,
+  "ref": 2.2691230674359337,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S06-1]",
+  "mine": 0.18496458127577617,
+  "ref": 0.18496458127577617,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S06-2]",
+  "mine": 0.24936578268932463,
+  "ref": 0.24936578268932463,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S07]",
+  "mine": 3.1158658904366683,
+  "ref": 3.1158658904366683,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S08-1]",
+  "mine": 0.26032706861376376,
+  "ref": 0.26032706861376376,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S08-2]",
+  "mine": 0.2114118961773022,
+  "ref": 0.2114118961773022,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S09]",
+  "mine": 2.90416106834777,
+  "ref": 2.90416106834777,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S10-1]",
+  "mine": 0.23336461847289422,
+  "ref": 0.23336461847289422,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S10-2]",
+  "mine": 0.18816643586460183,
+  "ref": 0.18816643586460183,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S11]",
+  "mine": 2.403065496447755,
+  "ref": 2.403065496447755,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S12]",
+  "mine": 1.9029064110387415,
+  "ref": 1.9029064110387415,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S13]",
+  "mine": 2.123756631961008,
+  "ref": 2.123756631961008,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S14-1]",
+  "mine": 0.03882225872045511,
+  "ref": 0.03882225872045511,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S15]",
+  "mine": 2.1415585935570327,
+  "ref": 2.1415585935570327,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S16]",
+  "mine": 1.9089835838703355,
+  "ref": 1.9089835838703355,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[S17]",
+  "mine": 1.9843810132551232,
+  "ref": 1.9843810132551232,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E01]",
+  "mine": 0.7622287976222637,
+  "ref": 0.7622287976222637,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E02]",
+  "mine": 0.5806205030714496,
+  "ref": 0.5806205030714496,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E03]",
+  "mine": 0.3707321567198922,
+  "ref": 0.3707321567198922,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E04]",
+  "mine": 0.20640012697982155,
+  "ref": 0.20640012697982155,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E05]",
+  "mine": 0.07464288861664281,
+  "ref": 0.07464288861664281,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E06-1]",
+  "mine": 0.010350486362411824,
+  "ref": 0.010350486362411824,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E06-2]",
+  "mine": 0.02715137705856278,
+  "ref": 0.02715137705856278,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E07]",
+  "mine": 0.5925982723306558,
+  "ref": 0.5925982723306558,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E08]",
+  "mine": 0.7441924209183891,
+  "ref": 0.7441924209183891,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E09]",
+  "mine": 0.8752252416053081,
+  "ref": 0.8752252416053081,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E10]",
+  "mine": 1.139392998195347,
+  "ref": 1.139392998195347,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E11]",
+  "mine": 1.378347375420356,
+  "ref": 1.378347375420356,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N201]",
+  "mine": 7.496044694352116,
+  "ref": 7.496044694352116,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N202]",
+  "mine": 4.468929081908381,
+  "ref": 4.468929081908381,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N203-1]",
+  "mine": 0.31765276173329754,
+  "ref": 0.31765276173329754,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N203-2]",
+  "mine": 0.3730087630242546,
+  "ref": 0.3730087630242546,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N204]",
+  "mine": 3.9789987210511373,
+  "ref": 3.9789987210511373,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E201]",
+  "mine": 0.14629856032625999,
+  "ref": 0.14629856032625999,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E202]",
+  "mine": 0.05590643418564022,
+  "ref": 0.05590643418564022,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E203]",
+  "mine": 0.05523478311529092,
+  "ref": 0.05523478311529092,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[E204]",
+  "mine": 0.10594905361741346,
+  "ref": 0.10594905361741346,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N101]",
+  "mine": 1.4880396439977552,
+  "ref": 1.4880396439977552,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N102]",
+  "mine": 1.1160567803312027,
+  "ref": 1.1160567803312027,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N103]",
+  "mine": 0.8702872354204877,
+  "ref": 0.8702872354204877,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N104]",
+  "mine": 0.8372516824648684,
+  "ref": 0.8372516824648684,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N105]",
+  "mine": 0.8739613219336172,
+  "ref": 0.8739613219336172,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N106]",
+  "mine": 1.202860519592197,
+  "ref": 1.202860519592197,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N107-1]",
+  "mine": 0.14688004272089267,
+  "ref": 0.14688004272089267,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N107-2]",
+  "mine": 0.24266028381158472,
+  "ref": 0.24266028381158472,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N108-1]",
+  "mine": 0.2570740854711716,
+  "ref": 0.2570740854711716,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N108-2]",
+  "mine": 0.22480509014871164,
+  "ref": 0.22480509014871164,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N109-1]",
+  "mine": 0.22480509014871164,
+  "ref": 0.22480509014871164,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N109-2]",
+  "mine": 0.1234141046833582,
+  "ref": 0.1234141046833582,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N110]",
+  "mine": 1.0514373799449217,
+  "ref": 1.0514373799449217,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N111]",
+  "mine": 0.8726473137013163,
+  "ref": 0.8726473137013163,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[N112]",
+  "mine": 1.011939227713143,
+  "ref": 1.011939227713143,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W01]",
+  "mine": 1.3019935947257106,
+  "ref": 1.3019935947257106,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W02]",
+  "mine": 0.9162941952452404,
+  "ref": 0.9162941952452404,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W03]",
+  "mine": 0.6864369466491858,
+  "ref": 0.6864369466491858,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W04-1]",
+  "mine": 0.02961450677280975,
+  "ref": 0.02961450677280975,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W04-2]",
+  "mine": 0.0244755536208885,
+  "ref": 0.0244755536208885,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W05]",
+  "mine": 0.18971241039534023,
+  "ref": 0.18971241039534023,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W06]",
+  "mine": 0.06044565334980912,
+  "ref": 0.06044565334980912,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W07]",
+  "mine": 0.31733549543634754,
+  "ref": 0.31733549543634754,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W08]",
+  "mine": 0.46849852468887626,
+  "ref": 0.46849852468887626,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W09]",
+  "mine": 0.6743565180623433,
+  "ref": 0.6743565180623433,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W10]",
+  "mine": 0.9190075936271402,
+  "ref": 0.9190075936271402,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W11]",
+  "mine": 1.1458499546999263,
+  "ref": 1.1458499546999263,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W12-1]",
+  "mine": 0.07582639515878627,
+  "ref": 0.07582639515878627,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W12-2]",
+  "mine": 0.0749231385091334,
+  "ref": 0.0749231385091334,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W13]",
+  "mine": 1.196997233237148,
+  "ref": 1.196997233237148,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W14]",
+  "mine": 1.2032945923223954,
+  "ref": 1.2032945923223954,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.pier[W15]",
+  "mine": 1.4395715624496126,
+  "ref": 1.4395715624496126,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "wind-diaphragm-shear",
+  "item": "W12.max_shear_plf",
+  "mine": 189.34343104901617,
+  "ref": 189.34343104901617,
+  "diff_pct": 0.0,
+  "tol_rel": 0.075,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "Cs",
+  "mine": 0.11,
+  "ref": 0.11,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "c_dia",
+  "mine": 0.11000000000000001,
+  "ref": 0.11000000000000001,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "V_kips",
+  "mine": 238.8115714285714,
+  "ref": 238.8115714285714,
+  "diff_pct": 0.0,
+  "tol_rel": 0.07,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wall_trib_height_ft",
+  "mine": 17.160714285714285,
+  "ref": 17.160714285714285,
+  "diff_pct": 0.0,
+  "tol_rel": 0.005,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "parapet_transfer[E]",
+  "mine": 316.07142857142856,
+  "ref": 316.07142857142856,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wall_anchor_plf[E]",
+  "mine": 816.3690476190477,
+  "ref": 816.3690476190477,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "parapet_transfer[N]",
+  "mine": 316.07142857142856,
+  "ref": 316.07142857142856,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wall_anchor_plf[N]",
+  "mine": 817.5000000000001,
+  "ref": 817.5000000000001,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "parapet_transfer[S]",
+  "mine": 316.07142857142856,
+  "ref": 316.07142857142856,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wall_anchor_plf[S]",
+  "mine": 788.9880952380955,
+  "ref": 788.9880952380955,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "parapet_transfer[W]",
+  "mine": 316.07142857142856,
+  "ref": 316.07142857142856,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wall_anchor_plf[W]",
+  "mine": 769.4642857142857,
+  "ref": 769.4642857142857,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wpx_kips[X]",
+  "mine": 1399.9,
+  "ref": 1399.9,
+  "diff_pct": 0.0,
+  "tol_rel": 0.07,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "fpx_kips[X]",
+  "mine": 153.98900000000003,
+  "ref": 153.98900000000003,
+  "diff_pct": 0.0,
+  "tol_rel": 0.07,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wpx_plf[X]",
+  "mine": 641.6208333333334,
+  "ref": 641.6208333333334,
+  "diff_pct": 0.0,
+  "tol_rel": 0.07,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wpx_kips[Y]",
+  "mine": 1600.1142857142859,
+  "ref": 1600.1142857142859,
+  "diff_pct": 0.0,
+  "tol_rel": 0.07,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "fpx_kips[Y]",
+  "mine": 176.01257142857148,
+  "ref": 176.01257142857148,
+  "diff_pct": 0.0,
+  "tol_rel": 0.07,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "wpx_plf[Y]",
+  "mine": 977.8476190476193,
+  "ref": 977.8476190476193,
+  "diff_pct": 0.0,
+  "tol_rel": 0.07,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.line_force[S]",
+  "mine": 120.78323958016722,
+  "ref": 120.78323958016722,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.line_force[N]",
+  "mine": 131.59907071958514,
+  "ref": 131.59907071958514,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.max_zone_q_plf",
+  "mine": 403.0348788917697,
+  "ref": 403.0348788917697,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.Ax",
+  "mine": 1.0,
+  "ref": 1.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z1]",
+  "mine": 315.77899884259267,
+  "ref": 315.77899884259267,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z10]",
+  "mine": 397.6365611096673,
+  "ref": 397.6365611096673,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z11]",
+  "mine": 403.0348788917697,
+  "ref": 403.0348788917697,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z12]",
+  "mine": 356.9103125718176,
+  "ref": 356.9103125718176,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z2]",
+  "mine": 327.99639764067746,
+  "ref": 327.99639764067746,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z3]",
+  "mine": 315.77899884259267,
+  "ref": 315.77899884259267,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z4]",
+  "mine": 356.1936765271488,
+  "ref": 356.1936765271488,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z5]",
+  "mine": 179.28764881595296,
+  "ref": 179.28764881595296,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z6]",
+  "mine": 192.46500612972622,
+  "ref": 192.46500612972622,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z7]",
+  "mine": 236.17458859442496,
+  "ref": 236.17458859442496,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z8]",
+  "mine": 208.7734622181238,
+  "ref": 208.7734622181238,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.zone_q[Z9]",
+  "mine": 324.01499421296234,
+  "ref": 324.01499421296234,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[EP02]",
+  "mine": 2.1533229659018547,
+  "ref": 2.1533229659018547,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[NP01]",
+  "mine": 12.006764869468782,
+  "ref": 12.006764869468782,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[EP01]",
+  "mine": 8.367261992781675,
+  "ref": 8.367261992781675,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[SP02]",
+  "mine": 11.550584623584887,
+  "ref": 11.550584623584887,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[WP03]",
+  "mine": 13.116528952776612,
+  "ref": 13.116528952776612,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[NP06]",
+  "mine": 43.33326596112772,
+  "ref": 43.33326596112772,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[SP05]",
+  "mine": 9.081741078357565,
+  "ref": 9.081741078357565,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[WP01]",
+  "mine": 1.2494822811061455,
+  "ref": 1.2494822811061455,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[NP03]",
+  "mine": 3.1913507581000196,
+  "ref": 3.1913507581000196,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[SP03]",
+  "mine": 11.583782951656866,
+  "ref": 11.583782951656866,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[EP03]",
+  "mine": 0.7895803897883968,
+  "ref": 0.7895803897883968,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[EP05]",
+  "mine": 5.477976220188907,
+  "ref": 5.477976220188907,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[SP04]",
+  "mine": 11.24055192924789,
+  "ref": 11.24055192924789,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[SP06]",
+  "mine": 35.90268937322299,
+  "ref": 35.90268937322299,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[NP02]",
+  "mine": 17.86404430816243,
+  "ref": 17.86404430816243,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[NP05]",
+  "mine": 4.6479393351956535,
+  "ref": 4.6479393351956535,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[SP01]",
+  "mine": 14.057530565193343,
+  "ref": 14.057530565193343,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[SP07]",
+  "mine": 33.95067731213438,
+  "ref": 33.95067731213438,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[NP04]",
+  "mine": 50.555705487530524,
+  "ref": 50.555705487530524,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[EP04]",
+  "mine": 5.793269762891923,
+  "ref": 5.793269762891923,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.seg[WP02]",
+  "mine": 6.522912191836132,
+  "ref": 6.522912191836132,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[DR-S1]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[CH-W]",
+  "mine": 2.783530125048827,
+  "ref": 2.783530125048827,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[DR-W2]",
+  "mine": 2.5258991541671465,
+  "ref": 2.5258991541671465,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[OP-2E]",
+  "mine": 1.3794609580558779,
+  "ref": 1.3794609580558779,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[OP-1N]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[DR-S2]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[CH-S]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[DR-E1]",
+  "mine": 2.6179136550795534,
+  "ref": 2.6179136550795534,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[DR-N2]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[OP-2W]",
+  "mine": 0.28136598626906845,
+  "ref": 0.28136598626906845,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[CH-E]",
+  "mine": 2.761850114225885,
+  "ref": 2.761850114225885,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[OP-2N]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[DR-N1]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[DR-E2]",
+  "mine": 2.761850114225885,
+  "ref": 2.761850114225885,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[CH-N]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[OP-2S]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[OP-1W]",
+  "mine": 2.2452055953218113,
+  "ref": 2.2452055953218113,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[OP-1E]",
+  "mine": 3.6030381600608896,
+  "ref": 3.6030381600608896,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[OP-1S]",
+  "mine": 18.963000379774307,
+  "ref": 18.963000379774307,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S01.bar[DR-W1]",
+  "mine": 2.783530125048827,
+  "ref": 2.783530125048827,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.line_force[W]",
+  "mine": 122.67913728626553,
+  "ref": 122.67913728626553,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.line_force[E]",
+  "mine": 120.85470833333335,
+  "ref": 120.85470833333335,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.max_zone_q_plf",
+  "mine": 635.3093023777874,
+  "ref": 635.3093023777874,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.Ax",
+  "mine": 1.0,
+  "ref": 1.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z1]",
+  "mine": 635.3093023777874,
+  "ref": 635.3093023777874,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z10]",
+  "mine": 266.7580753968251,
+  "ref": 266.7580753968251,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z11]",
+  "mine": 315.0794332512359,
+  "ref": 315.0794332512359,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z12]",
+  "mine": 490.4260273368664,
+  "ref": 490.4260273368664,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z2]",
+  "mine": 266.7580753968251,
+  "ref": 266.7580753968251,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z3]",
+  "mine": 236.95023368606732,
+  "ref": 236.95023368606732,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z4]",
+  "mine": 490.4260273368664,
+  "ref": 490.4260273368664,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z5]",
+  "mine": 495.87790060777456,
+  "ref": 495.87790060777456,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z6]",
+  "mine": 270.48654591685977,
+  "ref": 270.48654591685977,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z7]",
+  "mine": 289.83260061892594,
+  "ref": 289.83260061892594,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z8]",
+  "mine": 490.4260273368664,
+  "ref": 490.4260273368664,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.zone_q[Z9]",
+  "mine": 543.9005663535708,
+  "ref": 543.9005663535708,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[EP02]",
+  "mine": 15.710233979163108,
+  "ref": 15.710233979163108,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[NP01]",
+  "mine": 6.399068874690575,
+  "ref": 6.399068874690575,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[EP01]",
+  "mine": 59.90507606689285,
+  "ref": 59.90507606689285,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[SP02]",
+  "mine": 4.319155807997258,
+  "ref": 4.319155807997258,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[WP03]",
+  "mine": 67.89374161860475,
+  "ref": 67.89374161860475,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[NP06]",
+  "mine": 21.74215867515714,
+  "ref": 21.74215867515714,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[SP05]",
+  "mine": 0.8403364759210206,
+  "ref": 0.8403364759210206,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[WP01]",
+  "mine": 7.728362233843659,
+  "ref": 7.728362233843659,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[NP03]",
+  "mine": 1.0057506258025517,
+  "ref": 1.0057506258025517,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[SP03]",
+  "mine": 2.8531557285266804,
+  "ref": 2.8531557285266804,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[EP03]",
+  "mine": 4.5003844042221495,
+  "ref": 4.5003844042221495,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[EP05]",
+  "mine": 17.98850813495862,
+  "ref": 17.98850813495862,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[SP04]",
+  "mine": 0.8464990471749585,
+  "ref": 0.8464990471749585,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[SP06]",
+  "mine": 10.068978325294891,
+  "ref": 10.068978325294891,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[NP02]",
+  "mine": 7.418262046373171,
+  "ref": 7.418262046373171,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[NP05]",
+  "mine": 1.7491249479725854,
+  "ref": 1.7491249479725854,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[SP01]",
+  "mine": 6.110264190255023,
+  "ref": 6.110264190255023,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[SP07]",
+  "mine": 13.438044780951309,
+  "ref": 13.438044780951309,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[NP04]",
+  "mine": 3.7760016033712005,
+  "ref": 3.7760016033712005,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[EP04]",
+  "mine": 24.02796482195409,
+  "ref": 24.02796482195409,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.seg[WP02]",
+  "mine": 49.88944397615474,
+  "ref": 49.88944397615474,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[DR-S1]",
+  "mine": 5.023686239187752,
+  "ref": 5.023686239187752,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[CH-W]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[DR-W2]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[OP-2E]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[OP-1N]",
+  "mine": 3.273261956627618,
+  "ref": 3.273261956627618,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[DR-S2]",
+  "mine": 3.7880074851647305,
+  "ref": 3.7880074851647305,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[CH-S]",
+  "mine": 5.023686239187752,
+  "ref": 5.023686239187752,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[DR-E1]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[DR-N2]",
+  "mine": 3.7013740018107284,
+  "ref": 3.7013740018107284,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[OP-2W]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[CH-E]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[OP-2N]",
+  "mine": 3.6637635066870313,
+  "ref": 3.6637635066870313,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[DR-N1]",
+  "mine": 3.5842641279126903,
+  "ref": 3.5842641279126903,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[DR-E2]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[CH-N]",
+  "mine": 3.7013740018107284,
+  "ref": 3.7013740018107284,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[OP-2S]",
+  "mine": 4.438285735937973,
+  "ref": 4.438285735937973,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[OP-1W]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[OP-1E]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[OP-1S]",
+  "mine": 1.8280235472560187,
+  "ref": 1.8280235472560187,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S04.bar[DR-W1]",
+  "mine": 44.540964891975385,
+  "ref": 44.540964891975385,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.line_force[S]",
+  "mine": 121.3973938401341,
+  "ref": 121.3973938401341,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.line_force[N]",
+  "mine": 132.68320738922765,
+  "ref": 132.68320738922765,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.max_zone_q_plf",
+  "mine": 408.02692850995913,
+  "ref": 408.02692850995913,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.Ax",
+  "mine": 1.0,
+  "ref": 1.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z1]",
+  "mine": 318.2132581018519,
+  "ref": 318.2132581018519,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z10]",
+  "mine": 403.29074187691987,
+  "ref": 403.29074187691987,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z11]",
+  "mine": 408.02692850995913,
+  "ref": 408.02692850995913,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z12]",
+  "mine": 361.8172939737012,
+  "ref": 361.8172939737012,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z2]",
+  "mine": 331.07240518079504,
+  "ref": 331.07240518079504,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z3]",
+  "mine": 318.2132581018519,
+  "ref": 318.2132581018519,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z4]",
+  "mine": 359.9825302308553,
+  "ref": 359.9825302308553,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z5]",
+  "mine": 181.38803895662937,
+  "ref": 181.38803895662937,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z6]",
+  "mine": 195.28403563987774,
+  "ref": 195.28403563987774,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z7]",
+  "mine": 231.9722326385313,
+  "ref": 231.9722326385313,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z8]",
+  "mine": 209.82973204992408,
+  "ref": 209.82973204992408,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.zone_q[Z9]",
+  "mine": 328.9140682870366,
+  "ref": 328.9140682870366,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[EP02]",
+  "mine": 2.153208466152151,
+  "ref": 2.153208466152151,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[NP01]",
+  "mine": 12.105678733644938,
+  "ref": 12.105678733644938,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[EP01]",
+  "mine": 8.366816947176275,
+  "ref": 8.366816947176275,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[SP02]",
+  "mine": 11.616157534855443,
+  "ref": 11.616157534855443,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[WP03]",
+  "mine": 13.274376056792459,
+  "ref": 13.274376056792459,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[NP06]",
+  "mine": 43.69025316572729,
+  "ref": 43.69025316572729,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[SP05]",
+  "mine": 9.130597479405008,
+  "ref": 9.130597479405008,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[WP01]",
+  "mine": 1.2665843107223584,
+  "ref": 1.2665843107223584,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[NP03]",
+  "mine": 3.2176416750364836,
+  "ref": 3.2176416750364836,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[SP03]",
+  "mine": 11.651018093706718,
+  "ref": 11.651018093706718,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[EP03]",
+  "mine": 0.7962341938108008,
+  "ref": 0.7962341938108008,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[EP05]",
+  "mine": 5.582080585589484,
+  "ref": 5.582080585589484,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[SP04]",
+  "mine": 11.304878836401317,
+  "ref": 11.304878836401317,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[SP06]",
+  "mine": 36.080951330314505,
+  "ref": 36.080951330314505,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[NP02]",
+  "mine": 18.011211488456663,
+  "ref": 18.011211488456663,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[NP05]",
+  "mine": 4.686229892010056,
+  "ref": 4.686229892010056,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[SP01]",
+  "mine": 14.134163665042351,
+  "ref": 14.134163665042351,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[SP07]",
+  "mine": 34.119247251821335,
+  "ref": 34.119247251821335,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[NP04]",
+  "mine": 50.972192434352216,
+  "ref": 50.972192434352216,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[EP04]",
+  "mine": 5.888735305600154,
+  "ref": 5.888735305600154,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.seg[WP02]",
+  "mine": 6.522565271566941,
+  "ref": 6.522565271566941,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[DR-S1]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[CH-W]",
+  "mine": 2.819237789222723,
+  "ref": 2.819237789222723,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[DR-W2]",
+  "mine": 2.5709244937690205,
+  "ref": 2.5709244937690205,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[OP-2E]",
+  "mine": 1.4065220985054343,
+  "ref": 1.4065220985054343,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[OP-1N]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[DR-S2]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[CH-S]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[DR-E1]",
+  "mine": 2.6522947775210066,
+  "ref": 2.6522947775210066,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[DR-N2]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[OP-2W]",
+  "mine": 0.2901376067843792,
+  "ref": 0.2901376067843792,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[CH-E]",
+  "mine": 2.8374411900136423,
+  "ref": 2.8374411900136423,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[OP-2N]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[DR-N1]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[DR-E2]",
+  "mine": 2.8374411900136423,
+  "ref": 2.8374411900136423,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[CH-N]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[OP-2S]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[OP-1W]",
+  "mine": 2.2686707168241056,
+  "ref": 2.2686707168241056,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[OP-1E]",
+  "mine": 3.7157318920103872,
+  "ref": 3.7157318920103872,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[OP-1S]",
+  "mine": 19.16656531032986,
+  "ref": 19.16656531032986,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S07.bar[DR-W1]",
+  "mine": 2.819237789222723,
+  "ref": 2.819237789222723,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.line_force[S]",
+  "mine": 47.465512896825416,
+  "ref": 47.465512896825416,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.line_force[N]",
+  "mine": 49.1274513888889,
+  "ref": 49.1274513888889,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.max_zone_q_plf",
+  "mine": 177.86912523648903,
+  "ref": 177.86912523648903,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.Ax",
+  "mine": 1.4628489194229124,
+  "ref": 1.4628489194229124,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z1]",
+  "mine": 177.86912523648903,
+  "ref": 177.86912523648903,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z10]",
+  "mine": 136.86600405092548,
+  "ref": 136.86600405092548,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z11]",
+  "mine": 157.60238707929696,
+  "ref": 157.60238707929696,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z12]",
+  "mine": 136.86600405092548,
+  "ref": 136.86600405092548,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z2]",
+  "mine": 168.45001006541236,
+  "ref": 168.45001006541236,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z3]",
+  "mine": 170.91532291494957,
+  "ref": 170.91532291494957,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z4]",
+  "mine": 132.2934924768519,
+  "ref": 132.2934924768519,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z5]",
+  "mine": 62.7657991188139,
+  "ref": 62.7657991188139,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z6]",
+  "mine": 58.953886579972355,
+  "ref": 58.953886579972355,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z7]",
+  "mine": 56.78244984567869,
+  "ref": 56.78244984567869,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z8]",
+  "mine": 56.78244984567869,
+  "ref": 56.78244984567869,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.zone_q[Z9]",
+  "mine": 136.86600405092548,
+  "ref": 136.86600405092548,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[EP03]",
+  "mine": 0.0,
+  "ref": 0.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[EP02]",
+  "mine": 0.0,
+  "ref": 0.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[EP05]",
+  "mine": 0.0,
+  "ref": 0.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[SP04]",
+  "mine": 5.49784019351811,
+  "ref": 5.49784019351811,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[SP06]",
+  "mine": 18.639519902475524,
+  "ref": 18.639519902475524,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[NP02]",
+  "mine": 6.66885367380383,
+  "ref": 6.66885367380383,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[NP05]",
+  "mine": 1.7351293326881827,
+  "ref": 1.7351293326881827,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[SP01]",
+  "mine": 7.156959840165271,
+  "ref": 7.156959840165271,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[NP01]",
+  "mine": 4.482263777075999,
+  "ref": 4.482263777075999,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[SP07]",
+  "mine": 13.695573947518813,
+  "ref": 13.695573947518813,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[EP01]",
+  "mine": 0.0,
+  "ref": 0.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[SP02]",
+  "mine": 5.845874251274356,
+  "ref": 5.845874251274356,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[NP04]",
+  "mine": 18.873027801557463,
+  "ref": 18.873027801557463,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[WP03]",
+  "mine": 4.600133811565519,
+  "ref": 4.600133811565519,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[NP06]",
+  "mine": 16.176808782386004,
+  "ref": 16.176808782386004,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[SP05]",
+  "mine": 4.274293812137443,
+  "ref": 4.274293812137443,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[WP01]",
+  "mine": 0.7911733239396146,
+  "ref": 0.7911733239396146,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[EP04]",
+  "mine": 0.0,
+  "ref": 0.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[NP03]",
+  "mine": 1.19136802137742,
+  "ref": 1.19136802137742,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[WP02]",
+  "mine": 3.808960487626093,
+  "ref": 3.808960487626093,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.seg[SP03]",
+  "mine": 5.79404800425018,
+  "ref": 5.79404800425018,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[DR-S1]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[CH-W]",
+  "mine": 1.349534965086946,
+  "ref": 1.349534965086946,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[DR-W2]",
+  "mine": 1.3154795879497236,
+  "ref": 1.3154795879497236,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[OP-2E]",
+  "mine": 0.7779784621833382,
+  "ref": 0.7779784621833382,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[OP-1N]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[DR-S2]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[CH-S]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[DR-E1]",
+  "mine": 0.0,
+  "ref": 0.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[DR-N2]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[OP-2W]",
+  "mine": 0.22751599468262243,
+  "ref": 0.22751599468262243,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[CH-E]",
+  "mine": 0.0,
+  "ref": 0.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[OP-2N]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[DR-N1]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[DR-E2]",
+  "mine": 0.0,
+  "ref": 0.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[CH-N]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[OP-2S]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[OP-1W]",
+  "mine": 0.974637417617051,
+  "ref": 0.974637417617051,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[OP-1E]",
+  "mine": 1.1421897312487543,
+  "ref": 1.1421897312487543,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[OP-1S]",
+  "mine": 7.97633567165799,
+  "ref": 7.97633567165799,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S11.bar[DR-W1]",
+  "mine": 1.349534965086946,
+  "ref": 1.349534965086946,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.line_force[W]",
+  "mine": 128.29755571580588,
+  "ref": 128.29755571580588,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.line_force[E]",
+  "mine": 126.96355991948707,
+  "ref": 126.96355991948707,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.max_zone_q_plf",
+  "mine": 730.0430020305652,
+  "ref": 730.0430020305652,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.Ax",
+  "mine": 1.0,
+  "ref": 1.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z1]",
+  "mine": 730.0430020305652,
+  "ref": 730.0430020305652,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z10]",
+  "mine": 401.1404282376699,
+  "ref": 401.1404282376699,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z11]",
+  "mine": 450.3036200185421,
+  "ref": 450.3036200185421,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z12]",
+  "mine": 606.5840009497462,
+  "ref": 606.5840009497462,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z2]",
+  "mine": 361.4917750496029,
+  "ref": 361.4917750496029,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z3]",
+  "mine": 331.6839333388451,
+  "ref": 331.6839333388451,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z4]",
+  "mine": 586.687379773834,
+  "ref": 586.687379773834,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z5]",
+  "mine": 550.554875461672,
+  "ref": 550.554875461672,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z6]",
+  "mine": 336.6684572277264,
+  "ref": 336.6684572277264,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z7]",
+  "mine": 366.70072621385935,
+  "ref": 366.70072621385935,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z8]",
+  "mine": 553.6516545278855,
+  "ref": 553.6516545278855,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.zone_q[Z9]",
+  "mine": 641.1050646174594,
+  "ref": 641.1050646174594,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[EP02]",
+  "mine": 15.949200841893726,
+  "ref": 15.949200841893726,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[NP01]",
+  "mine": 10.26659299125427,
+  "ref": 10.26659299125427,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[EP01]",
+  "mine": 63.856648494352605,
+  "ref": 63.856648494352605,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[SP02]",
+  "mine": 7.620350841191411,
+  "ref": 7.620350841191411,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[WP03]",
+  "mine": 69.65592941550047,
+  "ref": 69.65592941550047,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[NP06]",
+  "mine": 35.70032750491553,
+  "ref": 35.70032750491553,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[SP05]",
+  "mine": 3.406780047028689,
+  "ref": 3.406780047028689,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[WP01]",
+  "mine": 8.352867433807159,
+  "ref": 8.352867433807159,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[NP03]",
+  "mine": 2.0337232990280567,
+  "ref": 2.0337232990280567,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[SP03]",
+  "mine": 6.145234934922117,
+  "ref": 6.145234934922117,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[EP03]",
+  "mine": 4.570951430649959,
+  "ref": 4.570951430649959,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[EP05]",
+  "mine": 19.037206071021618,
+  "ref": 19.037206071021618,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[SP04]",
+  "mine": 4.027166995729847,
+  "ref": 4.027166995729847,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[SP06]",
+  "mine": 20.83978513726179,
+  "ref": 20.83978513726179,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[NP02]",
+  "mine": 13.17248672411383,
+  "ref": 13.17248672411383,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[NP05]",
+  "mine": 3.246282413132389,
+  "ref": 3.246282413132389,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[SP01]",
+  "mine": 10.14604345127835,
+  "ref": 10.14604345127835,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[SP07]",
+  "mine": 23.62324797459162,
+  "ref": 23.62324797459162,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[NP04]",
+  "mine": 20.06060578482212,
+  "ref": 20.06060578482212,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[EP04]",
+  "mine": 24.916104234665724,
+  "ref": 24.916104234665724,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.seg[WP02]",
+  "mine": 53.121169408835875,
+  "ref": 53.121169408835875,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[DR-S1]",
+  "mine": 10.712586353120045,
+  "ref": 10.712586353120045,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[CH-W]",
+  "mine": 45.40632941187429,
+  "ref": 45.40632941187429,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[DR-W2]",
+  "mine": 45.40632941187429,
+  "ref": 45.40632941187429,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[OP-2E]",
+  "mine": 44.9632199186346,
+  "ref": 44.9632199186346,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[OP-1N]",
+  "mine": 8.962162070559911,
+  "ref": 8.962162070559911,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[DR-S2]",
+  "mine": 9.476907599097023,
+  "ref": 9.476907599097023,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[CH-S]",
+  "mine": 10.712586353120045,
+  "ref": 10.712586353120045,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[DR-E1]",
+  "mine": 45.34747981388599,
+  "ref": 45.34747981388599,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[DR-N2]",
+  "mine": 9.39027411574302,
+  "ref": 9.39027411574302,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[OP-2W]",
+  "mine": 44.62608187363043,
+  "ref": 44.62608187363043,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[CH-E]",
+  "mine": 45.35839134480625,
+  "ref": 45.35839134480625,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[OP-2N]",
+  "mine": 9.352663620619325,
+  "ref": 9.352663620619325,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[DR-N1]",
+  "mine": 9.273164241844983,
+  "ref": 9.273164241844983,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[DR-E2]",
+  "mine": 45.35839134480625,
+  "ref": 45.35839134480625,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[CH-N]",
+  "mine": 9.39027411574302,
+  "ref": 9.39027411574302,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[OP-2S]",
+  "mine": 10.127185849870266,
+  "ref": 10.127185849870266,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[OP-1W]",
+  "mine": 45.27602454396079,
+  "ref": 45.27602454396079,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[OP-1E]",
+  "mine": 45.66486755130346,
+  "ref": 45.66486755130346,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[OP-1S]",
+  "mine": 7.5169236611883115,
+  "ref": 7.5169236611883115,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "seismic-diaphragm-shear",
+  "item": "S06.bar[DR-W1]",
+  "mine": 45.35372390808645,
+  "ref": 45.35372390808645,
+  "diff_pct": 0.0,
+  "tol_rel": 0.12,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.PG_PSF",
+  "mine": 63.0,
+  "ref": 63.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.PF_PSF",
+  "mine": 43.659,
+  "ref": 43.659,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.GAMMA_PCF",
+  "mine": 22.19,
+  "ref": 22.19,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.CE",
+  "mine": 0.9,
+  "ref": 0.9,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.CT",
+  "mine": 1.0,
+  "ref": 1.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.IS",
+  "mine": 1.1,
+  "ref": 1.1,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.LR_PSF",
+  "mine": 20.0,
+  "ref": 20.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.W_SEISMIC_PSF",
+  "mine": 26.7318,
+  "ref": 26.7318,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.FPX_KIP",
+  "mine": 195.43002092307694,
+  "ref": 195.43002092307694,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.W_KIP",
+  "mine": 1154.81376,
+  "ref": 1154.81376,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.SDS",
+  "mine": 0.44,
+  "ref": 0.44,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.IE",
+  "mine": 1.25,
+  "ref": 1.25,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.R",
+  "mine": 3.25,
+  "ref": 3.25,
+  "diff_pct": 0.0,
+  "tol_rel": 0.02,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.QH_PSF",
+  "mine": 29.9287,
+  "ref": 29.9287,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.A_ZONE_FT",
+  "mine": 12.8,
+  "ref": 12.8,
+  "diff_pct": 0.0,
+  "tol_rel": 0.03,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.WIND_X_KIP",
+  "mine": 118.0,
+  "ref": 118.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "basis.WIND_Y_KIP",
+  "mine": 152.0,
+  "ref": 152.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.05,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[MEP-PH-1/W].peak_psf",
+  "mine": 104.28283045449838,
+  "ref": 104.28283045449838,
+  "diff_pct": 0.0,
+  "tol_rel": 0.1,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[MEP-PH-1/W].band_lo_ft",
+  "mine": 41.20183317629592,
+  "ref": 41.20183317629592,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[MEP-PH-1/W].band_hi_ft",
+  "mine": 60.0,
+  "ref": 60.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[SCR-N/S].peak_psf",
+  "mine": 89.47633519776994,
+  "ref": 89.47633519776994,
+  "diff_pct": 0.0,
+  "tol_rel": 0.1,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[SCR-N/S].band_lo_ft",
+  "mine": 147.62087242942408,
+  "ref": 147.62087242942408,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[SCR-N/S].band_hi_ft",
+  "mine": 163.75,
+  "ref": 163.75,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[PARAPET/N].peak_psf",
+  "mine": 34.0059531,
+  "ref": 34.0059531,
+  "diff_pct": 0.0,
+  "tol_rel": 0.1,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[PARAPET/N].band_lo_ft",
+  "mine": 167.74008,
+  "ref": 167.74008,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[PARAPET/N].band_hi_ft",
+  "mine": 180.0,
+  "ref": 180.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[RTU-1/E].peak_psf",
+  "mine": 98.1749200480151,
+  "ref": 98.1749200480151,
+  "diff_pct": 0.0,
+  "tol_rel": 0.1,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[RTU-1/E].band_lo_ft",
+  "mine": 36.0,
+  "ref": 36.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "drift[RTU-1/E].band_hi_ft",
+  "mine": 53.697146471025704,
+  "ref": 53.697146471025704,
+  "diff_pct": 0.0,
+  "tol_rel": 0.0,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S01.gravity_max_psf",
+  "mine": 33.0,
+  "ref": 33.0,
+  "diff_pct": 0.0,
+  "tol_rel": 0.08,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S02.gravity_max_psf",
+  "mine": 158.16808045449838,
+  "ref": 158.16808045449838,
+  "diff_pct": 0.0,
+  "tol_rel": 0.08,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S03.gravity_max_psf",
+  "mine": 89.27807809999999,
+  "ref": 89.27807809999999,
+  "diff_pct": 0.0,
+  "tol_rel": 0.08,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S04.gravity_max_psf",
+  "mine": 155.76723521837488,
+  "ref": 155.76723521837488,
+  "diff_pct": 0.0,
+  "tol_rel": 0.08,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S09.uplift_max_psf",
+  "mine": 94.85900600000001,
+  "ref": 94.85900600000001,
+  "diff_pct": 0.0,
+  "tol_rel": 0.08,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "elemen_Gt_maks",
+  "mine": 33.8,
+  "ref": 33.8,
+  "diff_pct": 0.0,
+  "tol_rel": 0.001,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S05.max_shear_plf",
+  "mine": 296.9594463608704,
+  "ref": 296.9594463608704,
+  "diff_pct": 0.0,
+  "tol_rel": 0.2,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S05.defl_in",
+  "mine": 0.3911791129201081,
+  "ref": 0.3911791129201081,
+  "diff_pct": 0.0,
+  "tol_rel": 0.3,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S05.chord_kip",
+  "mine": 6.789181898030974,
+  "ref": 6.789181898030974,
+  "diff_pct": 0.0,
+  "tol_rel": 0.25,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S05.collector_kip",
+  "mine": 15.621104884998301,
+  "ref": 15.621104884998301,
+  "diff_pct": 0.0,
+  "tol_rel": 0.25,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S07.max_shear_plf",
+  "mine": 468.73066662447076,
+  "ref": 468.73066662447076,
+  "diff_pct": 0.0,
+  "tol_rel": 0.2,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S07.defl_in",
+  "mine": 0.6437130076268176,
+  "ref": 0.6437130076268176,
+  "diff_pct": 0.0,
+  "tol_rel": 0.3,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S07.chord_kip",
+  "mine": 12.447144388870631,
+  "ref": 12.447144388870631,
+  "diff_pct": 0.0,
+  "tol_rel": 0.25,
+  "pass": true
+ },
+ {
+  "task": "roof-deck-design",
+  "item": "S07.collector_kip",
+  "mine": 30.253505636922718,
+  "ref": 30.253505636922718,
+  "diff_pct": 0.0,
+  "tol_rel": 0.25,
+  "pass": true
+ }
+]

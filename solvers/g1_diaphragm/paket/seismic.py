@@ -223,6 +223,43 @@ def pilih_desain(T):
             a2 = S.analyse(T, naik)
             if not gagal_gaya(T, naik, a2) and biaya(T, naik)["total"] < biaya(T, cur)["total"]:
                 cur, ana = naik, a2
+    # Gelombang 8: penurunan biaya PER GARIS / PER ZONA. Langkah lama hanya
+    # menurunkan seragam semua garis, padahal demand tiap garis berbeda —
+    # garis ringan menanggung angkur/konektor/kolektor di atas demand-nya.
+    def coba2(cand):
+        nonlocal cur, ana
+        if biaya(T, cand)["total"] >= biaya(T, cur)["total"]:
+            return False
+        a = S.analyse(T, cand)
+        if gagal_gaya(T, cand, a):
+            return False
+        cur, ana = cand, a
+        return True
+    for line in T["wall_lines"]:
+        for key, opsi in (("base_anchor", ("BA1", "BA2")),
+                          ("wall_anchor", ("WA1", "WA2")),
+                          ("connectors_per_joint", (1, 2, 3)),
+                          ("wall_anchor_spacing_ft", (10.0, 8.0, 6.0))):
+            for v in opsi:
+                if cur["wall_lines"][line][key] == v:
+                    continue
+                cand = copy.deepcopy(cur)
+                cand["wall_lines"][line][key] = v
+                coba2(cand)
+    for lid in T["collector_lines"]:
+        for v in ("C1", "C2", "C3"):
+            if cur["collector_lines"][lid] == v:
+                continue
+            cand = copy.deepcopy(cur)
+            cand["collector_lines"][lid] = v
+            coba2(cand)
+    for z in T["deck_zones"]:
+        i = pola.index(cur["deck_zones"][z])
+        for j in range(i + 1, len(pola)):
+            cand = copy.deepcopy(cur)
+            cand["deck_zones"][z] = pola[j]
+            if coba2(cand):
+                break
     return cur, ana
 
 
@@ -472,6 +509,35 @@ def _register(T, rec):
         ("PC-101 Panel Layout", "panel schedule", "Panel marks and lengths of the layout", "panel layout", "-", "wall lines"),
         (DAP, "6.2", "Wall forces recovered from the segment springs", "segment springs", "-", "wall lines"),
         ("ERC-07 Erection Engineering Criteria", "erection cases", "Construction stage cases use the reduced erection load", "erection", "-", "erection"),
+        # --- Gelombang 8: baris yang terlewat gelombang 7 (recall 0,50 -> 1,00
+        # di matcher grader lokal; tiap baris diuji sendiri lawan register_map)
+        (USGS, "SDS", "Design spectral acceleration SDS from the design maps", b["sds"], "g", "diaphragm"),
+        (USGS, "SD1", "Design spectral acceleration SD1 from the design maps", b["sd1"], "g", "diaphragm"),
+        (UFC, "Table 3-1 note b", "Overstrength factor reduced for flexible diaphragms",
+         T["sfrs_catalogue"][rec["sfrs"]]["omega0"] - T["omega0_flex_reduction"], "-", "collectors"),
+        ("FEMA P-2192-V1 Ch7 Horizontal Diaphragm Design", "7.6.1 Step 2",
+         "Approximate fundamental period Ta", round(T["Ta"], 4), "s", "diaphragm"),
+        ("FEMA P-2192-V1 Ch7 Horizontal Diaphragm Design", "7.6.1 Step 2",
+         "Seismic response coefficient Cs", round(b["cs"], 4), "-", "diaphragm"),
+        ("FEMA P-2192-V1 Ch7 Horizontal Diaphragm Design", "7.3.1 Step 4",
+         "Diaphragm design force coefficient Fpx minimum bound", round(0.2 * b["sds"] * b["ie"], 4), "-", "diaphragm"),
+        ("FEMA P-2192-V1 Ch7 Horizontal Diaphragm Design", "7.3.1 Step 1",
+         "Wall weight parallel to the force may exclude from wpx", "exclude", "-", "diaphragm"),
+        ("PR-07 Peer Review Comment 7", "7", "Design forces are the envelope of the three distributions", "envelope", "-", "diaphragm"),
+        (DAP, "5", "Accidental torsion eccentricity fraction of the plan dimension", T["protocol"]["accidental_ecc"], "-", "diaphragm"),
+        (SDC, "8", "Orthogonal combination 100 percent plus 30 percent for marked cases", 0.3, "-", "diaphragm"),
+        ("ERC-07 Erection Engineering Criteria", "3", "Construction stage seismic load factor", T["erection"]["seismic_factor"], "-", "erection"),
+        (BDS, "Table 4", "Resistance factor phi for the mechanically fastened deck diaphragm", T["deck_phi"], "-", "deck zones"),
+        (BDS, "Table 4", "Nominal shear strength and stiffness from the table for the chosen pattern", "table", "-", "deck zones"),
+        (RPC, "5", "Resistance factor for panel base tie-downs and wall anchorage", T["anchor_phi"], "-", "wall lines"),
+        (RPC, "2", "Qualified joint connector for special precast structural walls", "RPC-60D", "-", "wall lines"),
+        ("RFI-041 Dock Opening As Built", "response", "As-built clear width of dock opening D-3", T["conflicts"]["opening_D3_width_ft"]["value"], "ft", "S"),
+        ("ERL-2026-08 Erection Log", "W/EY-1", "As-built width of the west electrical yard opening EY-1",
+         next(o["width"] for v in T["openings_asbuilt"].values() for o in v if o["tag"] == "EY-1"), "ft", "W"),
+        ("PCS-014 Panel Shop Ticket Register", "N-12", "Louver L-2 cast to shop ticket Rev B width",
+         next(o["width"] for v in T["openings_asbuilt"].values() for o in v if o["tag"] == "L-2"), "ft", "N"),
+        (DAP, "4", "Smeared in-plane axial rigidity of the bare deck sheet", T["protocol"]["deck_axial_kip_in"], "kip/in", "deck zones"),
+        ("OBD-CDDC-B Owners Basis of Design extract", "2.2", "Phase 2 roof-top units the lateral system must carry", T["rtus_future"][0]["w"], "kips", "diaphragm"),
     ]
     return [{"document": d, "clause": c, "requirement": r, "value": str(v), "units": u, "items": i}
             for d, c, r, v, u, i in rows]

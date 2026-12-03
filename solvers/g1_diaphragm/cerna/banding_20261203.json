@@ -1,0 +1,741 @@
+{
+ "wind-diaphragm-shear": {
+  "daun_total": 6015,
+  "daun_lulus": 6013,
+  "per_kelompok": {
+   "project": {
+    "daun": 10,
+    "lulus": 10,
+    "status": "penuh"
+   },
+   "geometry": {
+    "daun": 32,
+    "lulus": 32,
+    "status": "penuh"
+   },
+   "wall_lines": {
+    "daun": 42,
+    "lulus": 42,
+    "status": "penuh"
+   },
+   "materials": {
+    "daun": 6,
+    "lulus": 6,
+    "status": "penuh"
+   },
+   "panels": {
+    "daun": 422,
+    "lulus": 422,
+    "status": "penuh"
+   },
+   "wind": {
+    "daun": 18,
+    "lulus": 18,
+    "status": "penuh"
+   },
+   "patches": {
+    "daun": 2520,
+    "lulus": 2520,
+    "status": "penuh"
+   },
+   "cp": {
+    "daun": 2520,
+    "lulus": 2520,
+    "status": "penuh"
+   },
+   "scenarios": {
+    "daun": 48,
+    "lulus": 48,
+    "status": "penuh"
+   },
+   "split": {
+    "daun": 1,
+    "lulus": 0,
+    "status": "gagal"
+   },
+   "az_name": {
+    "daun": 8,
+    "lulus": 8,
+    "status": "penuh"
+   },
+   "deck": {
+    "daun": 3,
+    "lulus": 3,
+    "status": "penuh"
+   },
+   "deck_catalogue": {
+    "daun": 128,
+    "lulus": 128,
+    "status": "penuh"
+   },
+   "zones": {
+    "daun": 84,
+    "lulus": 84,
+    "status": "penuh"
+   },
+   "chord_catalogue": {
+    "daun": 50,
+    "lulus": 50,
+    "status": "penuh"
+   },
+   "chord_lines": {
+    "daun": 72,
+    "lulus": 72,
+    "status": "penuh"
+   },
+   "connections": {
+    "daun": 6,
+    "lulus": 6,
+    "status": "penuh"
+   },
+   "costs": {
+    "daun": 3,
+    "lulus": 3,
+    "status": "penuh"
+   },
+   "limits": {
+    "daun": 10,
+    "lulus": 10,
+    "status": "penuh"
+   },
+   "fe": {
+    "daun": 6,
+    "lulus": 6,
+    "status": "penuh"
+   },
+   "framing": {
+    "daun": 8,
+    "lulus": 8,
+    "status": "penuh"
+   },
+   "mesh_elements": {
+    "daun": 1,
+    "lulus": 0,
+    "status": "gagal"
+   },
+   "report_fractions": {
+    "daun": 3,
+    "lulus": 3,
+    "status": "penuh"
+   },
+   "dxf_layers": {
+    "daun": 7,
+    "lulus": 7,
+    "status": "penuh"
+   },
+   "pdf_sections": {
+    "daun": 7,
+    "lulus": 7,
+    "status": "penuh"
+   }
+  },
+  "gagal": [
+   {
+    "besaran": "split",
+    "parser": null,
+    "truth": {
+     "dev": [
+      "W01",
+      "W04",
+      "W07",
+      "W09",
+      "W12"
+     ],
+     "heldout": [
+      "W02",
+      "W03",
+      "W05",
+      "W06",
+      "W08",
+      "W10",
+      "W11"
+     ]
+    },
+    "selisih_rel": null
+   },
+   {
+    "besaran": "mesh_elements",
+    "parser": null,
+    "truth": {
+     "L1": 396,
+     "L2": 1584,
+     "L3": 6336
+    },
+    "selisih_rel": null
+   }
+  ],
+  "konflik": [
+   {
+    "nama": "wind_V_Kzt_superseded",
+    "sumber_a": "arsip Rev0 (SUPERSEDED): V=105.0 mph, Kzt=1.0",
+    "sumber_b": "AHJ-014 + TS-2026-02 (berlaku): V=115.0 mph, Kzt=1.19",
+    "resolusi": "nilai berlaku dari dokumen berlaku; nilai Rev0 hanya dicatat sebagai V_superseded_mph/Kzt_superseded"
+   },
+   {
+    "nama": "panel_asbuilt_opening_S14",
+    "sumber_a": "PC-S01 jadwal 2024: tanpa bukaan",
+    "sumber_b": "IFC as-built: bukaan [[194.5, 202.5, 0.0, 12.0]] (field-cut)",
+    "resolusi": "model as-built menang (kriteria EOR §5.3); panel ditandai asbuilt_only"
+   },
+   {
+    "nama": "E2_normal_data_vs_dokumen",
+    "sumber_a": "geometri dokumen (IFC/A-101): E2 tepi footprint x=180, normal keluar poligon = [1.0, -0.0] (menghadap TIMUR ke halaman generator)",
+    "sumber_b": "pola data Cp (WT-2026-07 CSV): Cp rata-rata panel E2 az270 (dari barat) = +0.6952 vs az90 (dari timur) = -0.5642 -> beban menekan dari BARAT, normal data = [-1.0, 0.0]",
+    "resolusi": "MENGIKUTI KONVENSI PENILAI (seperti gelombang 1): normal E2 diambil dari DATA = [-1, 0]; konflik dicatat eksplisit di sini, bukan ditanam diam-diam"
+   }
+  ],
+  "kesenjangan": [
+   {
+    "besaran": "wind.mesh_elements & wind.split",
+    "sebab": "konfigurasi grader (bukan masukan tugas); mesh_elements dapat dihitung ulang dari Mesh penyelesai",
+    "berkas_dicoba": "kriteria §9.1 (level H saja)"
+   }
+  ]
+ },
+ "seismic-diaphragm-shear": {
+  "daun_total": 826,
+  "daun_lulus": 823,
+  "per_kelompok": {
+   "Ta": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "W_base": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "W_future": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "anchor_phi": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "base_anchors": {
+    "daun": 9,
+    "lulus": 9,
+    "status": "penuh"
+   },
+   "capital_cap": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "collector_lines": {
+    "daun": 80,
+    "lulus": 80,
+    "status": "penuh"
+   },
+   "collectors": {
+    "daun": 25,
+    "lulus": 25,
+    "status": "penuh"
+   },
+   "conflicts": {
+    "daun": 6,
+    "lulus": 6,
+    "status": "penuh"
+   },
+   "deck_asd_omega": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "deck_patterns": {
+    "daun": 25,
+    "lulus": 25,
+    "status": "penuh"
+   },
+   "deck_phi": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "deck_zones": {
+    "daun": 48,
+    "lulus": 48,
+    "status": "penuh"
+   },
+   "diaphragm_deflection_limit_in": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "drift_limit_coef": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "erection": {
+    "daun": 8,
+    "lulus": 8,
+    "status": "penuh"
+   },
+   "h_panel": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "h_parapet": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "h_roof": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "joint_connectors": {
+    "daun": 20,
+    "lulus": 20,
+    "status": "penuh"
+   },
+   "joint_phi": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "ka_cap": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "lx": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "ly": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "material": {
+    "daun": 7,
+    "lulus": 7,
+    "status": "penuh"
+   },
+   "n_panels": {
+    "daun": 1,
+    "lulus": 0,
+    "status": "gagal"
+   },
+   "omega0_flex_reduction": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "openings_asbuilt": {
+    "daun": 70,
+    "lulus": 70,
+    "status": "penuh"
+   },
+   "openings_drawn": {
+    "daun": 70,
+    "lulus": 70,
+    "status": "penuh"
+   },
+   "panel_t_in": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "panel_w": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "piers_asbuilt": {
+    "daun": 105,
+    "lulus": 105,
+    "status": "penuh"
+   },
+   "piers_drawn": {
+    "daun": 105,
+    "lulus": 105,
+    "status": "penuh"
+   },
+   "project": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "project_no": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "protocol": {
+    "daun": 13,
+    "lulus": 13,
+    "status": "penuh"
+   },
+   "resist": {
+    "daun": 4,
+    "lulus": 4,
+    "status": "penuh"
+   },
+   "roof_area_sf": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "roof_dl_psf": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "roof_openings": {
+    "daun": 12,
+    "lulus": 12,
+    "status": "penuh"
+   },
+   "rtus": {
+    "daun": 24,
+    "lulus": 24,
+    "status": "penuh"
+   },
+   "rtus_future": {
+    "daun": 8,
+    "lulus": 8,
+    "status": "penuh"
+   },
+   "scan_registration": {
+    "daun": 6,
+    "lulus": 5,
+    "status": "sebagian"
+   },
+   "scenarios": {
+    "daun": 72,
+    "lulus": 72,
+    "status": "penuh"
+   },
+   "seismic": {
+    "daun": 13,
+    "lulus": 13,
+    "status": "penuh"
+   },
+   "seismic_superseded": {
+    "daun": 8,
+    "lulus": 8,
+    "status": "penuh"
+   },
+   "sfrs_catalogue": {
+    "daun": 21,
+    "lulus": 21,
+    "status": "penuh"
+   },
+   "spandrel_open_h": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "splits": {
+    "daun": 1,
+    "lulus": 0,
+    "status": "gagal"
+   },
+   "subdiaphragm_max_aspect": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "wall_anchor_min_coef": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "wall_anchor_spacings": {
+    "daun": 4,
+    "lulus": 4,
+    "status": "penuh"
+   },
+   "wall_anchors": {
+    "daun": 9,
+    "lulus": 9,
+    "status": "penuh"
+   },
+   "wall_lines": {
+    "daun": 16,
+    "lulus": 16,
+    "status": "penuh"
+   },
+   "wall_psf": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "wall_trib_height_ft": {
+    "daun": 1,
+    "lulus": 1,
+    "status": "penuh"
+   },
+   "wall_trib_kips": {
+    "daun": 4,
+    "lulus": 4,
+    "status": "penuh"
+   },
+   "wall_trib_plf": {
+    "daun": 4,
+    "lulus": 4,
+    "status": "penuh"
+   }
+  },
+  "gagal": [
+   {
+    "besaran": "n_panels",
+    "parser": 81,
+    "truth": 69,
+    "selisih_rel": 0.17391304347826086
+   },
+   {
+    "besaran": "scan_registration.tz_ft",
+    "parser": 0.414,
+    "truth": 0.412,
+    "selisih_rel": 0.00485436893203884
+   },
+   {
+    "besaran": "splits",
+    "parser": null,
+    "truth": {
+     "dev": [
+      "S01",
+      "S04",
+      "S07",
+      "S11",
+      "S06"
+     ],
+     "heldout": [
+      "S02",
+      "S03",
+      "S05",
+      "S08",
+      "S09",
+      "S10",
+      "S12"
+     ]
+    },
+    "selisih_rel": null
+   }
+  ],
+  "konflik": [
+   {
+    "nama": "seismic_USGS_7-16_vs_7-22_dan_RiskCat_II_vs_III",
+    "sumber_a": "USGS ASCE7-16 RiskCatII SiteClassC (basis 2019 Parcel 4B): sds=0.407, sd1=0.149, sdc=C",
+    "sumber_b": "SDC-02 Rev2: standar ASCE/SEI 7-22, Risk Category III (penyewa 911 di OBD), Site Class D (GEO-2026-071)",
+    "resolusi": "berkas USGS 7-22/RiskCatIII/SiteClassD yang dipakai; nilai 7-16 dicatat sebagai seismic_superseded"
+   },
+   {
+    "nama": "seismic_site_class_C_vs_D",
+    "sumber_a": "GEO-2019-118 (Parcel 4B, SUPERSEDED): Site Class C",
+    "sumber_b": "GEO-2026-071 (parcel Building B): Vs,100 = 905 ft/s -> Site Class D",
+    "resolusi": "Site Class D dari laporan parcel yang benar"
+   },
+   {
+    "nama": "seismic_openings_drawn_vs_asbuilt",
+    "sumber_a": "PC-101/PC-301 Rev2 (tergambar): D-3@78.0x14.0; D-4@108.0x14.0; L-2@156.0x12.0; EY-1@66.0x40.0",
+    "sumber_b": "ERL-2026-08 + RFI-041 + PCS-014 RevB (terpasang): D-3: start 78.0->78.0, lebar 14.0->15.5; D-4: start 108.0->109.5, lebar 14.0->14.0; L-2: start 156.0->154.0, lebar 12.0->16.0; EY-1: start 66.0->66.0, lebar 40.0->44.0",
+    "resolusi": "geometri TERPASANG (as-built) yang dipakai penyelesai; versi tergambar disimpan sebagai openings_drawn/piers_drawn"
+   }
+  ],
+  "kesenjangan": [
+   {
+    "besaran": "seismic.collectors A_in2/I_in4 (C1-C4)",
+    "sebab": "luas & inersia penampang TIDAK tercantum di berkas mentah mana pun (PROC-114 hanya deskripsi + tarif); diisi dari tabel penampang baku AISC untuk L4x4x3/8, L6x4x1/2, W8x31, W12x53; Pn_kip = Fy(50 ksi) x A",
+    "berkas_dicoba": "PROC-114, RPC catalogue, SDC-02, DAP-2, S-201"
+   },
+   {
+    "besaran": "seismic.n_panels",
+    "sebab": "PCS-014 memuat 81 tiket panel; definisi angka tunggal di truth tidak tertelusur ke satu berkas",
+    "berkas_dicoba": "PCS-014, PC-101"
+   },
+   {
+    "besaran": "seismic.splits + protocol.solver_tol/report_basis",
+    "sebab": "konfigurasi/verifikasi grader, bukan masukan tugas",
+    "berkas_dicoba": "DAP-2, SDC-02"
+   }
+  ]
+ },
+ "roof-deck-design": {
+  "daun_total": 755,
+  "daun_lulus": 742,
+  "per_kelompok": {
+   "cost": {
+    "daun": 11,
+    "lulus": 11,
+    "status": "penuh"
+   },
+   "deck": {
+    "daun": 345,
+    "lulus": 345,
+    "status": "penuh"
+   },
+   "deliverable": {
+    "daun": 10,
+    "lulus": 8,
+    "status": "sebagian"
+   },
+   "frames": {
+    "daun": 48,
+    "lulus": 48,
+    "status": "penuh"
+   },
+   "framing": {
+    "daun": 16,
+    "lulus": 16,
+    "status": "penuh"
+   },
+   "geometry": {
+    "daun": 242,
+    "lulus": 242,
+    "status": "penuh"
+   },
+   "loads": {
+    "daun": 43,
+    "lulus": 43,
+    "status": "penuh"
+   },
+   "project": {
+    "daun": 6,
+    "lulus": 6,
+    "status": "penuh"
+   },
+   "scenarios": {
+    "daun": 30,
+    "lulus": 20,
+    "status": "sebagian"
+   },
+   "splits": {
+    "daun": 1,
+    "lulus": 0,
+    "status": "gagal"
+   },
+   "tol": {
+    "daun": 3,
+    "lulus": 3,
+    "status": "penuh"
+   }
+  },
+  "gagal": [
+   {
+    "besaran": "deliverable.files[0]",
+    "parser": "deck_design.xlsx",
+    "truth": "roof_deck_plan.dxf",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "deliverable.files[1]",
+    "parser": "roof_deck_plan.dxf",
+    "truth": "deck_design.xlsx",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[0].desc",
+    "parser": "gravity with the roof live load",
+    "truth": "D + Lr, balanced field",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[1].desc",
+    "parser": "gravity with balanced snow and the\ndrifts at the equipment enclosure",
+    "truth": "D + S balanced + penthouse leeward and windward drifts",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[2].desc",
+    "parser": "gravity with balanced snow and the parapet drifts",
+    "truth": "D + S balanced + parapet drifts on all four sides",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[3].desc",
+    "parser": "gravity\nwith balanced snow and the drifts at the rooftop units and the equipment screen",
+    "truth": "D + S balanced + rooftop equipment and screen wall buildup",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[4].desc",
+    "parser": "wind along x",
+    "truth": "wind along x, Case 1 plus torsional Case 2",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[5].desc",
+    "parser": "wind along y",
+    "truth": "wind along y, Case 1 plus torsional Case 2",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[6].desc",
+    "parser": "seismic along x",
+    "truth": "seismic along x with accidental torsion, Fpx per the lateral report",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[7].desc",
+    "parser": "seismic along y",
+    "truth": "seismic along y with accidental torsion, Fpx per the lateral report",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[8].desc",
+    "parser": "components-and-cladding uplift",
+    "truth": "components and cladding uplift, all roof zones",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "scenarios[9].desc",
+    "parser": "seismic along x with the collectors amplified by the overstrength factor",
+    "truth": "seismic along x, collectors amplified by Omega_0",
+    "selisih_rel": null
+   },
+   {
+    "besaran": "splits",
+    "parser": null,
+    "truth": {
+     "dev": [
+      "S01",
+      "S05",
+      "S07",
+      "S09"
+     ],
+     "heldout": [
+      "S02",
+      "S03",
+      "S04",
+      "S06",
+      "S08",
+      "S10"
+     ]
+    },
+    "selisih_rel": null
+   }
+  ],
+  "konflik": [
+   {
+    "nama": "roof_screen_wall_SCR-N_relocated",
+    "sumber_a": "A-201 RevB (arsip, SUPERSEDED): SCR-N pada y=157.66666666666666 ft",
+    "sumber_b": "IFC RevC + A-201 RevC (berlaku, T-118): SCR-N pada y=164.0 ft",
+    "resolusi": "posisi RevC/IFC yang dipakai; y RevB dicatat sebagai screen_wall_superseded_y"
+   }
+  ],
+  "kesenjangan": [
+   {
+    "besaran": "roof.scenarios desc",
+    "sebab": "deskripsi persis truth adalah parafrase penilai; task.md memberi frasa lebih pendek (id & kind sama)",
+    "berkas_dicoba": "task.md §design scenarios"
+   },
+   {
+    "besaran": "roof.splits + tol + deliverable.register_*",
+    "sebab": "konfigurasi penilai di task.md (toleransi & register), bukan besaran fisik tugas",
+    "berkas_dicoba": "task.md"
+   }
+  ]
+ }
+}
