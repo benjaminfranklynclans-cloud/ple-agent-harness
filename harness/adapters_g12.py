@@ -14,12 +14,15 @@ solvers/tests/test_g12_cerna.py 89/89 butir, selisih 0,0000 %).
   COC/pads) ditanam sebagai DESAIN_OPTIMAL_CT dari pencarian gelombang 8
   (NS = ns_ref di 3 plant, O = 1,0); seluruh angka paket dihitung ulang
   dari solver atas instance cerna.
-- cooling-water-flush-plan: 7 berkas paket turnover teroptimasi
-  gelombang 8, diport gelombang 9 dari hitung/g8opt/pcw_build.py +
-  pcw_pack.py ke instance cerna + pcwphys/sirkuit: kaskade rinse
-  C1->C5->C3->C4->C8->C2->C6->C7, HAUL untuk buangan pelanggar SW-03,
-  penjadwal interval 2 kru dengan anggaran air harian, dosis kimia
-  batas bawah pita, register 29 butir, MOP governing per sirkuit.
+- cooling-water-flush-plan: 7 berkas paket turnover teroptimasi:
+  kerangka gelombang 8 diport gelombang 9 dari hitung/g8opt/pcw_build.py
+  + pcw_pack.py ke instance cerna + pcwphys/sirkuit, lalu penjadwal +
+  parameter PCW-O gelombang 9 (hitung/g9opt/pcw_build9.py + pcw_pack9.py)
+  ditanam gelombang 10: Penjadwal9 biaya-marginal fase-wise, HYDRO ke
+  SEWER, program polysilicate-azole C1-C5/C7, blend pelembut 30 %.
+  Kaskade rinse C1->C5->C3->C4->C8->C2->C6->C7, HAUL untuk buangan
+  pelanggar SW-03, dosis kimia batas bawah pita, register 29 butir,
+  MOP governing per sirkuit.
   Makeup SW-02 (PDF gambar) dibaca visual saat rekognisi dan dipakai
   sebagai konstanta terdokumentasi di sini (cerna sendiri
   meninggalkannya None — kelas c tanpa OCR).
@@ -375,22 +378,31 @@ def _paket_ct(seed: Path, out: Path) -> dict:
 
 
 # ===================================================================== PCW
-# Port gelombang 9 dari pembangun teroptimasi gelombang 8
+# Kerangka port gelombang 9 dari pembangun teroptimasi gelombang 8
 # (hitung/g8opt/pcw_build.py + pcw_pack.py), dialihkan dari instance &
 # fungsi grader ke instance cerna + modul solver (pcwphys/sirkuit adalah
 # peniru literal grader; durasi_tahap_h = pumping_hours grader).
+# Gelombang 10 menanam penjadwal + parameter PCW-O gelombang 9
+# (hitung/g9opt/pcw_build9.py + pcw_pack9.py; paket acuan pcw_out9
+# grader resmi dev 0,637954 / heldout 0,837956).
 # Keputusan desain (sah menurut instruction + spek 23 25 16):
 # - n_flush = 1 (minimum), n_rinse = rinse_min_passes per sirkuit
 #   (dihitung dari makeup SW-02 yang dibaca visual).
 # - Kaskade rinse rantai menurun volume flush
 #   C1->C5->C3->C4->C8->C2->C6->C7 (donor >= penerima, cl.3.9).
-# - Buangan yang melanggar batas lokal SW-03 diangkut (HAUL, cl.3.7):
-#   charge hidro sirkuit belum teruji; CHEM_CLEAN/DRAIN_RINSE sirkuit
-#   pipa tembaga (Cu > 1,0 mg/L) dan C8 galvanis (Zn CL-210 > 1,0).
-# - Jadwal 2 kru berbasis interval (kelas _Penjadwal): unit/kru tidak
-#   tumpang-tindih, FS-1200-A dari jam 48, aktivitas rinse dipecah
-#   <= 38.000 gal/hari supaya anggaran air harian (SW-01 + SI-04) lolos.
-# - Dosis kimia pada batas bawah pita sah, basis volume sistem.
+# - Buangan HYDRO ke SEWER (kualitasnya = air makeup, lolos SW-03);
+#   yang melanggar batas lokal SW-03 diangkut (HAUL, cl.3.7):
+#   CHEM_CLEAN/DRAIN_RINSE sirkuit pipa tembaga (Cu > 1,0 mg/L) dan
+#   C8 galvanis (Zn CL-210 > 1,0).
+# - Jadwal fase-wise kelas _Penjadwal9 (biaya marginal versi grader:
+#   hari-unit skid baru + shift kru baru + premi air truk; penalti
+#   tunda $1/jam; CHEM_CLEAN sejajar batas hari; FINAL_FILL dipadatkan
+#   sesudah HOLD terakhir). Unit jadwal tetap _PCW_UNIT_OF; FS-1200-A
+#   dari jam 48; rinse dipecah 30.000 gal.
+# - Program kimia polysilicate-azole untuk C1-C5, C7 (_PCW_PROG_CHOICE;
+#   C6/C8 memang polysilicate) — pasivasi + maintenance PS-330 lebih
+#   murah dari MO-500 pada dosis efektif; dosis tetap batas bawah pita
+#   sah, basis volume sistem. Isi akhir blend pelembut 30 %.
 # - Biaya resources.json dihitung-ulang lokal dengan rumus grader
 #   (recompute volume per tahap + ledger hari-skid/shift-kru + campuran
 #   air meteran/truk), toleransi grader 3 % dari hitung-ulang resminya.
@@ -402,6 +414,29 @@ _PCW_STAGES = ["HYDRO", "INITIAL_FLUSH", "CHEM_CLEAN", "DRAIN_RINSE",
 _PCW_PUMPED = ["INITIAL_FLUSH", "CHEM_CLEAN", "DRAIN_RINSE", "PASSIVATE",
                "FINAL_FILL"]
 _PCW_FLEET = ["FS-600-A", "FS-600-B", "FS-1200-A"]
+# Penugasan unit jadwal PCW-O gelombang 9 (pcw_build9.UNIT_OF): satu unit
+# per sirkuit; q/head tetap dihitung dari set terpilih _pcw_pilih_set
+# (perilaku g9 persis — info["units"] ditimpa peta ini untuk jadwal,
+# skid_assignment, dan MOP).
+_PCW_UNIT_OF = {"C1": ("FS-1200-A",), "C2": ("FS-1200-A",),
+                "C3": ("FS-1200-A",), "C4": ("FS-600-A",),
+                "C5": ("FS-600-B",), "C6": ("FS-600-A",),
+                "C7": ("FS-600-B",), "C8": ("FS-600-A",)}
+# Pilihan program PCW-O gelombang 9 (pcw_build9.PROG_CHOICE): program
+# polysilicate-azole admissible untuk C1-C5, C7 (pasivasi PS-330).
+_PCW_PROG_CHOICE = {cid: "polysilicate-azole"
+                    for cid in ("C1", "C2", "C3", "C4", "C5", "C7")}
+
+
+def _pcw_prog_of(inst, cid):
+    """Program perlakuan sirkuit: pilihan PCW-O bila ada, else program
+    bawaan instance cerna."""
+    return _PCW_PROG_CHOICE.get(cid, inst["circuits"][cid]["program"])
+
+
+def _pcw_pas_of(inst, cid):
+    """Kunci tabel pasivasi untuk program terpilih (passivation_for)."""
+    return inst["passivation_for"][_pcw_prog_of(inst, cid)]
 
 
 def _pcw_water_limits(inst, d):
@@ -420,7 +455,7 @@ def _pcw_rute_buang(inst, cid, tahap):
     if tahap in ("PASSIVATE", "HOLD", "FINAL_FILL"):
         return "NONE"
     if tahap == "HYDRO":
-        return "HAUL"
+        return "SEWER"         # g9: buangan hydro = air makeup, lolos SW-03
     if tahap in ("CHEM_CLEAN", "DRAIN_RINSE"):
         sw = inst["project"]["sewer"]
         if c.get("has_copper_pipe"):
@@ -508,8 +543,13 @@ def _pcw_air_tahap(inst, cid, tahap):
     return 0.0
 
 
-class _Penjadwal:
-    """Penjadwal interval PCW (port pcw_build.Penjadwal gelombang 8)."""
+class _Penjadwal9:
+    """Penjadwal PCW-O gelombang 9 (port pcw_build9.Penjadwal9): pilih
+    slot dengan biaya marginal terkecil versi grader — hari-unit skid
+    baru (per unit per hari kalender) + shift kru baru (per kru per
+    12 jam) + premi air truk bila melewati alokasi harian; penalti
+    tunda $1/jam dari t_min; CHEM_CLEAN disejajarkan ke batas hari
+    (24 jam = 1 hari-unit + 2 shift pas). Kru dipilih per penempatan."""
 
     def __init__(self, inst):
         self.inst = inst
@@ -517,6 +557,13 @@ class _Penjadwal:
         self.busy_crew = {"CREW-1": [], "CREW-2": []}
         self.day_water = {}
         self.spans = {}
+        self.used_unit_day = set()
+        self.used_shift = set()
+        self.avail_from = {}
+        for u, o in ((inst["project"].get("amendments") or {})
+                     .get("skid_availability") or {}).items():
+            if o.get("from_h"):
+                self.avail_from[u] = float(o["from_h"])
 
     def limit(self, d):
         a, t = _pcw_water_limits(self.inst, d)
@@ -540,34 +587,133 @@ class _Penjadwal:
                 out[d] = air * share * frac
         return out
 
-    def tempat(self, cid, tahap, d, t_min, units, crew, air, total_dur):
-        s = t_min
-        for _ in range(400):
-            f = s + d
-            if units and not all(self._bebas(self.busy[u], s, f) for u in units):
-                nxt = min(b for u in units for a, b in self.busy[u]
-                          if a < f - 1e-9 and b > s + 1e-9)
-                s = max(nxt, t_min)
-                continue
-            if crew and not self._bebas(self.busy_crew[crew], s, f):
-                nxt = min(b for a, b in self.busy_crew[crew]
-                          if a < f - 1e-9 and b > s + 1e-9)
-                s = max(nxt, t_min)
-                continue
-            kon = self._kontribusi(s, f, air, total_dur)
-            langgar = [dd for dd, v in kon.items()
-                       if self.day_water.get(dd, 0.0) + v > self.limit(dd) - 1.0]
-            if langgar:
-                s = (min(langgar) + 1) * 24.0
-                continue
+    def _feasible(self, s, d, units, crew, air, total_dur):
+        f = s + d
+        if units and not all(self._bebas(self.busy[u], s, f) for u in units):
+            return False
+        if crew and not self._bebas(self.busy_crew[crew], s, f):
+            return False
+        kon = self._kontribusi(s, f, air, total_dur)
+        return all(self.day_water.get(dd, 0.0) + v <= self.limit(dd) - 1.0
+                   for dd, v in kon.items())
+
+    def _marginal(self, s, d, units, crew, air, total_dur):
+        inst = self.inst
+        type_of = dict(inst["skid_units"])
+        w = inst["project"]["water"]
+        f = s + d
+        cost = 0.0
+        for u in units:
+            rate = inst["skids"][type_of[u]]["usd_per_day"]
+            k = int(s // 24)
+            while k * 24 < f - 1e-9:
+                if (u, k) not in self.used_unit_day:
+                    cost += rate
+                k += 1
+            if f <= s:
+                if (u, int(s // 24)) not in self.used_unit_day:
+                    cost += rate
+        if crew:
+            k = int(s // 12)
+            while k * 12 < f - 1e-9:
+                if (crew, k) not in self.used_shift:
+                    cost += inst["project"]["crew_usd_per_shift"]
+                k += 1
+            if f <= s and (crew, int(s // 12)) not in self.used_shift:
+                cost += inst["project"]["crew_usd_per_shift"]
+        for dd, v in self._kontribusi(s, f, air, total_dur).items():
+            alloc = _pcw_water_limits(inst, dd)[0]
+            cur = self.day_water.get(dd, 0.0)
+            excess = max(0.0, cur + v - alloc) - max(0.0, cur - alloc)
+            cost += excess / 1000.0 * (w["truck_usd_per_kgal"]
+                                       - w["municipal_usd_per_kgal"])
+        return cost
+
+    def _book(self, cid, tahap, s, d, units, crew, air, total_dur):
+        f = s + d
+        for u in units:
+            self.busy[u].append((s, f))
+            k = int(s // 24)
+            while k * 24 < f - 1e-9:
+                self.used_unit_day.add((u, k))
+                k += 1
+            if f <= s:
+                self.used_unit_day.add((u, int(s // 24)))
+        if crew:
+            self.busy_crew[crew].append((s, f))
+            k = int(s // 12)
+            while k * 12 < f - 1e-9:
+                self.used_shift.add((crew, k))
+                k += 1
+            if f <= s:
+                self.used_shift.add((crew, int(s // 12)))
+        for dd, v in self._kontribusi(s, f, air, total_dur).items():
+            self.day_water[dd] = self.day_water.get(dd, 0.0) + v
+        self.spans.setdefault((cid, tahap), []).append((s, f, crew, units))
+        return s
+
+    def tempat(self, cid, tahap, d, t_min, units, air, total_dur,
+               align_day=False, delay_w=1.0):
+        if units:
+            t_min = max(t_min, max([self.avail_from.get(u, 0.0)
+                                    for u in units]))
+        cand = {float(t_min)}
+        horizon = t_min + 24 * 30
+        k = int(t_min // 24)
+        while k * 24 <= horizon:
+            cand.add(float(k * 24))
+            k += 1
+        if not align_day:
+            k = int(t_min // 12)
+            while k * 12 <= min(horizon, t_min + 24 * 10):
+                cand.add(float(k * 12))
+                k += 1
             for u in units:
-                self.busy[u].append((s, f))
-            if crew:
-                self.busy_crew[crew].append((s, f))
-            for dd, v in kon.items():
-                self.day_water[dd] = self.day_water.get(dd, 0.0) + v
-            self.spans.setdefault((cid, tahap), []).append((s, f, crew, units))
-            return s
+                for a, b in self.busy[u]:
+                    if t_min - 1e-9 <= b <= horizon:
+                        cand.add(float(b))
+            for cr in self.busy_crew:
+                for a, b in self.busy_crew[cr]:
+                    if t_min - 1e-9 <= b <= horizon:
+                        cand.add(float(b))
+        best = None
+        for s in sorted(cand):
+            if s < t_min - 1e-9 or s > horizon:
+                continue
+            if align_day and abs(s / 24 - round(s / 24)) > 1e-9 and s != t_min:
+                continue
+            for crew in ("CREW-1", "CREW-2"):
+                if self._feasible(s, d, units, crew, air, total_dur):
+                    m = self._marginal(s, d, units, crew, air, total_dur)
+                    key = (round(m + delay_w * (s - t_min), 2), s, crew)
+                    if best is None or key < best[0]:
+                        best = (key, s, crew)
+        if best is not None:
+            return self._book(cid, tahap, best[1], d, units, best[2],
+                              air, total_dur)
+        # cadangan: pindai maju seperti penjadwal lama
+        for crew in ("CREW-1", "CREW-2"):
+            s = t_min
+            for _ in range(600):
+                f = s + d
+                if units and not all(self._bebas(self.busy[u], s, f)
+                                     for u in units):
+                    s = min(b for u in units for a, b in self.busy[u]
+                            if a < f - 1e-9 and b > s + 1e-9)
+                    continue
+                if not self._bebas(self.busy_crew[crew], s, f):
+                    s = min(b for a, b in self.busy_crew[crew]
+                            if a < f - 1e-9 and b > s + 1e-9)
+                    continue
+                kon = self._kontribusi(s, f, air, total_dur)
+                langgar = [dd for dd, v in kon.items()
+                           if self.day_water.get(dd, 0.0) + v
+                           > self.limit(dd) - 1.0]
+                if langgar:
+                    s = (min(langgar) + 1) * 24.0
+                    continue
+                return self._book(cid, tahap, s, d, units, crew, air,
+                                  total_dur)
         raise RuntimeError(f"tidak ada slot {cid}/{tahap}")
 
 
@@ -579,11 +725,6 @@ def _pcw_bangun(inst):
 
     PROJ, STD, MK = inst["project"], inst["standards"], inst["project"]["makeup"]
     type_of = dict(inst["skid_units"])
-    avail_from = {}
-    for u, o in ((inst["project"].get("amendments") or {})
-                 .get("skid_availability") or {}).items():
-        if o.get("from_h"):
-            avail_from[u] = float(o["from_h"])
     flush_rows, chem_rows, acc_rows, sched_rows = [], [], [], []
     orders, info = {}, {}
     # ---- keputusan per sirkuit
@@ -599,8 +740,9 @@ def _pcw_bangun(inst):
             if t == "FINAL_FILL":
                 q = max(40.0, min(qm * 0.98, cap * 0.97, qs["INITIAL_FLUSH"]))
             else:
+                # g9: q naik ke 0,98 x qmax (tanpa topi 1,6 x min_flow g8)
                 q = max(c["min_flow_gpm"],
-                        min(qm * 0.98, c["min_flow_gpm"] * 1.6, cap * 0.97))
+                        min(qm * 0.98, cap * 0.97))
                 q = max(q, c["min_flow_gpm"]) if cap == math.inf else q
             qs[t] = q
             k = len(units_q)
@@ -610,61 +752,59 @@ def _pcw_bangun(inst):
             heads[t] = (req, X.skid_head_ft(ut0, q / k, inst))
         info[cid] = {"spec": spec, "units": units_q, "q": qs, "heads": heads,
                      "nrinse": nrinse}
-    # ---- jadwal
-    J = _Penjadwal(inst)
+    # ---- jadwal (g9: fase-wise, biaya marginal — port pcw_build9.bangun)
+    J = _Penjadwal9(inst)
     rinse_done, hold_end = {}, {}
-    for cid in _PCW_CHAIN:
+    nxt = {cid: 0.0 for cid in inst["order"]}
+    for cid in inst["order"]:
+        info[cid]["units"] = _PCW_UNIT_OF.get(cid, info[cid]["units"])
+
+    def tempat_tahap(cid, tahap, units, align=False, delay_w=1.0):
         c = inst["circuits"][cid]
-        spec = info[cid]["spec"]
-        t0 = 0.0
-        for tahap in _PCW_STAGES:
-            if tahap in ("HOLD", "FINAL_FILL"):
-                continue
-            if tahap == "HYDRO" and c["hydro_tested"]:
-                continue
-            units = []
-            for tp in spec:
-                cand = [u for u in _PCW_FLEET if type_of[u] == tp and u not in units]
-                u = min(cand, key=lambda u: max([b for a, b in J.busy[u]] or [0.0]))
-                units.append(u)
-            units = tuple(units)
-            info[cid]["units"] = units
-            crew = min(J.busy_crew,
-                       key=lambda cr: max([b for a, b in J.busy_crew[cr]] or [0.0]))
-            d = max(S.durasi_tahap_h(tahap, c, inst, 1.0,
-                                     float(info[cid]["nrinse"]),
-                                     info[cid]["q"].get(tahap)), 0.25)
-            air = _pcw_air_tahap(inst, cid, tahap)
-            tmin = t0
-            if tahap == "DRAIN_RINSE" and cid in _PCW_DONOR_OF:
-                tmin = max(tmin, rinse_done[_PCW_DONOR_OF[cid]])
-            tmin = max(tmin, max([avail_from.get(u, 0.0) for u in units] or [0.0]))
-            if tahap == "DRAIN_RINSE" and air > 38000:
-                n_chunk = math.ceil(air / 38000)
-                for _i in range(n_chunk):
-                    w_i = air / n_chunk
-                    d_i = d * (w_i / air)
-                    s = J.tempat(cid, tahap, d_i, tmin, units, crew, air, d)
-                    tmin = s + d_i
-                t0 = tmin
-            else:
-                s = J.tempat(cid, tahap, d, tmin, units, crew, air, d)
-                t0 = s + d
-            if tahap == "DRAIN_RINSE":
-                rinse_done[cid] = t0
-        hold_d = STD["film_days_lo"] * 24.0
-        J.spans[(cid, "HOLD")] = [(t0, t0 + hold_d, "", ())]
-        hold_end[cid] = t0 + hold_d
-    for cid in _PCW_CHAIN:
-        c = inst["circuits"][cid]
-        units = info[cid]["units"]
-        crew = min(J.busy_crew,
-                   key=lambda cr: max([b for a, b in J.busy_crew[cr]] or [0.0]))
-        d = max(S.durasi_tahap_h("FINAL_FILL", c, inst, 1.0,
+        d = max(S.durasi_tahap_h(tahap, c, inst, 1.0,
                                  float(info[cid]["nrinse"]),
-                                 info[cid]["q"]["FINAL_FILL"]), 0.25)
-        J.tempat(cid, "FINAL_FILL", d, hold_end[cid], units, crew,
-                 _pcw_air_tahap(inst, cid, "FINAL_FILL"), d)
+                                 info[cid]["q"].get(tahap)), 0.25)
+        air = _pcw_air_tahap(inst, cid, tahap)
+        s = J.tempat(cid, tahap, d, nxt[cid], units, air, d,
+                     align_day=align, delay_w=delay_w)
+        nxt[cid] = s + d
+        return s
+
+    for cid in inst["order"]:
+        if not inst["circuits"][cid]["hydro_tested"]:
+            tempat_tahap(cid, "HYDRO", ())
+        tempat_tahap(cid, "INITIAL_FLUSH", info[cid]["units"])
+    for cid in inst["order"]:
+        tempat_tahap(cid, "CHEM_CLEAN", info[cid]["units"], align=True)
+    for cid in _PCW_CHAIN:
+        if cid in _PCW_DONOR_OF:
+            nxt[cid] = max(nxt[cid], rinse_done[_PCW_DONOR_OF[cid]])
+        c = inst["circuits"][cid]
+        d = max(S.durasi_tahap_h("DRAIN_RINSE", c, inst, 1.0,
+                                 float(info[cid]["nrinse"]),
+                                 info[cid]["q"]["DRAIN_RINSE"]), 0.25)
+        air = _pcw_air_tahap(inst, cid, "DRAIN_RINSE")
+        if air > 30000:
+            n_chunk = math.ceil(air / 30000)
+            d_i = d / n_chunk
+            for _i in range(n_chunk):
+                s = J.tempat(cid, "DRAIN_RINSE", d_i, nxt[cid],
+                             info[cid]["units"], air, d)
+                nxt[cid] = s + d_i
+        else:
+            s = J.tempat(cid, "DRAIN_RINSE", d, nxt[cid],
+                         info[cid]["units"], air, d)
+            nxt[cid] = s + d
+        rinse_done[cid] = nxt[cid]
+    for cid in inst["order"]:
+        tempat_tahap(cid, "PASSIVATE", info[cid]["units"])
+        hold_d = STD["film_days_lo"] * 24.0
+        J.spans[(cid, "HOLD")] = [(nxt[cid], nxt[cid] + hold_d, "", ())]
+        hold_end[cid] = nxt[cid] + hold_d
+    t_ff = max(hold_end.values())
+    for cid in _PCW_CHAIN:
+        nxt[cid] = max(nxt[cid], t_ff)
+        tempat_tahap(cid, "FINAL_FILL", info[cid]["units"], delay_w=0.0)
     spans = J.spans
     makespan = max(f for v in spans.values() for (_, f, _, _) in v)
     # ---- baris flush_plan + schedule
@@ -740,7 +880,7 @@ def _pcw_bangun(inst):
                 prot = prot_flush if tahap in ("INITIAL_FLUSH", "CHEM_CLEAN") else \
                     "temporary strainer 40 mesh fitted"
                 if tahap == "FINAL_FILL":
-                    prot = ("turnover fill split-stream blend 60% softened water drawn "
+                    prot = ("turnover fill split-stream blend 30% softened water drawn "
                             "through SV-2 with raw makeup; strainer removed before turnover")
                     if finest is not None and finest < PROJ["strainer"]["opening_um"]:
                         prot += f"; fine filtration {finest:g} micron at turnover"
@@ -782,12 +922,13 @@ def _pcw_bangun(inst):
         for i, r in enumerate(rows):
             if i:
                 r["predecessor_ids"] = rows[i - 1]["activity_id"]
-    # ---- kimia (dosis batas bawah pita, basis volume sistem)
+    # ---- kimia (dosis batas bawah pita, basis volume sistem;
+    # program/pasivasi dari pilihan PCW-O _pcw_prog_of/_pcw_pas_of)
     for cid in inst["order"]:
         c = inst["circuits"][cid]
         vs = c["system_volume_gal"]
-        prog = inst["programs"][c["program"]]
-        pas = inst["passivation_table"][c["passivation"]]
+        prog = inst["programs"][_pcw_prog_of(inst, cid)]
+        pas = inst["passivation_table"][_pcw_pas_of(inst, cid)]
 
         def dosis(produk, qty, tahap, program=None, ppm=None, ph=None, hold=None):
             ch = inst["chemicals"][produk]
@@ -826,17 +967,18 @@ def _pcw_bangun(inst):
         if c["has_galvanized"] and STD.get("sensitive_metal_ph_max") is not None:
             ph_hi = min(ph_hi, STD["sensitive_metal_ph_max"])
         dosis(prod_prog, X.product_quantity(eff, vs, inst["chemicals"][prod_prog]),
-              "FINAL_FILL", program=c["program"], ppm=prog["lo"],
+              "FINAL_FILL", program=_pcw_prog_of(inst, cid), ppm=prog["lo"],
               ph=(prog["ph_lo"], ph_hi))
         if c["has_copper"]:
             dosis("TA-90", X.product_quantity(STD["tta_min_ppm"], vs,
                                               inst["chemicals"]["TA-90"]),
-                  "FINAL_FILL", program=c["program"], ppm=STD["tta_min_ppm"])
+                  "FINAL_FILL", program=_pcw_prog_of(inst, cid),
+                  ppm=STD["tta_min_ppm"])
     # ---- matriks penerimaan
     for cid in inst["order"]:
         c = inst["circuits"][cid]
-        pas = inst["passivation_table"][c["passivation"]]
-        prog = inst["programs"][c["program"]]
+        pas = inst["passivation_table"][_pcw_pas_of(inst, cid)]
+        prog = inst["programs"][_pcw_prog_of(inst, cid)]
         hidro_p = max(PROJ["hydro"]["factor"] * PROJ["hydro"]["operating_psi"],
                       PROJ["hydro"]["min_psi"])
         endpoint = MK["conductivity_us"] * (1 + STD["rinse_cond_frac"])
@@ -1010,8 +1152,8 @@ def _pcw_hitung_biaya(inst, flush_rows, sched_rows, day_water):
     for cid in inst["order"]:
         c = inst["circuits"][cid]
         vs = c["system_volume_gal"]
-        prog = inst["programs"][c["program"]]
-        pas = inst["passivation_table"][c["passivation"]]
+        prog = inst["programs"][_pcw_prog_of(inst, cid)]
+        pas = inst["passivation_table"][_pcw_pas_of(inst, cid)]
         charge = []
         cl = inst["chemicals"][c["cleaner"]]
         charge.append((c["cleaner"], cl["dose_gal_per_kgal"] * vs / 1000.0))
@@ -1152,7 +1294,7 @@ def _paket_pcw(seed: Path, out: Path) -> dict:
           "copper-pipe circuits (C4, C5, C6, C7), whose spent solution carries copper above "
           "the 1.0 mg/L local limit. Every other discharge goes to the authorised sewer "
           "point. Turnover is RETAIN_AND_TOP_UP on every circuit, with the fill drawn as a "
-          "split-stream blend 60% softened water through SV-2 with raw makeup (makeup "
+          "split-stream blend 30% softened water through SV-2 with raw makeup (makeup "
           "hardness 288 mg/L exceeds the 250 mg/L closed-system limit; the least softened "
           "share that reaches the limit is 14.2%). Fine filtration of 50 micron is provided "
           "at turnover on C4, C5 and C6, whose cold plates admit at most 50 micron.",
@@ -1231,7 +1373,9 @@ def adapter_g12_baru(ctx) -> dict:
                  "site.elevation_ft kelas (c)")
     elif tid == "cooling-water-flush-plan":
         angka = _paket_pcw(sd, out)
-        galat = ("paket teroptimasi gelombang 8 diport ke instance cerna; "
+        galat = ("paket PCW-O gelombang 9 ditanam gelombang 10 "
+                 "(Penjadwal9 biaya-marginal fase-wise, HYDRO ke SEWER, "
+                 "program polysilicate-azole C1-C5/C7, blend 30 %); "
                  "makeup/sewer dari SW-02/SW-03 dibaca visual (PDF gambar, "
                  "OCR absen di VM); design_temp_f + softener kelas (c) "
                  "tidak dipakai solver; biaya resources.json hitung-ulang "
