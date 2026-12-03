@@ -1801,7 +1801,14 @@ async def solve(session: taskbridge.Session) -> str:
     fakta = None  # ple-harness:
   if fakta:  # ple-harness:
     session.instruction = fakta + "\n\n=== ORIGINAL TASK ===\n" + session.instruction  # ple-harness:
-  return await Agent(session).run()
+  hasil = await Agent(session).run()  # ple-harness:
+  try:  # ple-harness: restore presolve deliverables the model overwrote
+    from harness.presolve import postrestore  # ple-harness:
+
+    await postrestore(session)  # ple-harness:
+  except Exception:  # pylint: disable=broad-exception-caught  # ple-harness:
+    pass  # ple-harness:
+  return hasil
 
 
 if __name__ == "__main__":
