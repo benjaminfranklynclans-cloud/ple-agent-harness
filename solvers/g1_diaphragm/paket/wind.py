@@ -41,7 +41,8 @@ def _nilai_desain(T, deck_map, chord_map):
     chord_need = {}
     for sc in T["scenarios"]:
         sid = sc["id"]
-        u = A.model.solve(A.load_vector(sc))
+        # Gelombang 17: pakai ulang u dari analyse() — tanpa solve/load ulang.
+        u = A.last_us[sid]
         asd = T["wind"]["asd_factor"]
         bars = A.model.bar_forces(u) * asd
         for cl in T["chord_lines"]:
@@ -68,7 +69,8 @@ def _nilai_desain(T, deck_map, chord_map):
     chby = {c["code"]: c for c in T["chord_catalogue"]}
     for sc in T["scenarios"]:
         sid = sc["id"]
-        u = A.model.solve(A.load_vector(sc))
+        # Gelombang 17: pakai ulang u dari analyse() — tanpa solve/load ulang.
+        u = A.last_us[sid]
         asd = T["wind"]["asd_factor"]
         q = np.abs(A.model.element_shear(u) * asd) * 1000.0
         if (q > A.cap_plf + 1e-6).any():

@@ -200,22 +200,35 @@ class MembraneModel:
         self.mesh = mesh
         self.ghat = np.asarray(ghat_elem, dtype=float)
         self.ndof = 2 * mesh.nnode
-        rows, cols, vals = [], [], []
         H = mesh.H
-        for e, nodes in enumerate(mesh.elem):
-            D = np.diag([ea_x, ea_y, self.ghat[e]])
-            Ke = np.zeros((8, 8))
-            for (xi, eta) in _GP:
-                B = _b_matrix(xi, eta, H)
-                Ke += B.T @ D @ B * (H * H / 4.0)
-            dofs = np.empty(8, dtype=int)
-            for a in range(4):
-                dofs[2 * a], dofs[2 * a + 1] = 2 * nodes[a], 2 * nodes[a] + 1
-            for a in range(8):
-                for b in range(8):
-                    if Ke[a, b] != 0.0:
-                        rows.append(int(dofs[a])); cols.append(int(dofs[b])); vals.append(float(Ke[a, b]))
-        self._rcv = [rows, cols, vals]
+        # Gelombang 17 — vektorisasi rakit (usulan #3 gel.16): B per titik Gauss
+        # sama untuk SEMUA elemen (mesh persegi seragam H), dan
+        # D = diag(ea_x, ea_y, ghat[e]) sehingga
+        #   Ke_e = sum_g B_g^T D_e B_g * (H^2/4)
+        #        = Ke_xy + ghat[e] * Ke_g
+        # dengan Ke_xy, Ke_g matriks 8x8 KONSTAN yang diprahitung sekali.
+        # Selisih lawan loop lama: maks 1,8e-12 absolut pada skala 4711
+        # (g17-probe-wind.py mode ke) — orde epsilon mesin.
+        Ke_xy = np.zeros((8, 8))
+        Ke_g = np.zeros((8, 8))
+        for (xi, eta) in _GP:
+            B = _b_matrix(xi, eta, H)
+            f = H * H / 4.0
+            Ke_xy += f * (ea_x * np.outer(B[0], B[0]) + ea_y * np.outer(B[1], B[1]))
+            Ke_g += f * np.outer(B[2], B[2])
+        nelem = len(mesh.elem)
+        dofs = np.empty((nelem, 8), dtype=int)
+        dofs[:, 0::2] = 2 * mesh.elem
+        dofs[:, 1::2] = 2 * mesh.elem + 1
+        self._dofs = dofs
+        Ke_all = Ke_xy[None, :, :] + self.ghat[:, None, None] * Ke_g[None, :, :]
+        # Urutan COO dipertahankan persis loop lama: elemen, a, b — hanya
+        # entri != 0 yang disimpan, seperti sebelumnya.
+        vals = Ke_all.reshape(-1)
+        mask = vals != 0.0
+        rows = np.repeat(dofs, 8, axis=1).reshape(-1)[mask]
+        cols = np.tile(dofs, (1, 8)).reshape(-1)[mask]
+        self._rcv = [rows.tolist(), cols.tolist(), vals[mask].tolist()]
         self.bars: list[tuple] = []
         self.springs: list[tuple] = []
 
@@ -240,20 +253,23 @@ class MembraneModel:
         return self.lu.solve(f)
 
     def element_shear(self, u):
+        # Gelombang 17 — vektorisasi: B(0,0) konstan, ue per elemen = u[dofs].
         B = _b_matrix(0.0, 0.0, self.mesh.H)
-        out = np.zeros(len(self.mesh.elem))
-        for e, nodes in enumerate(self.mesh.elem):
-            ue = np.empty(8)
-            for a in range(4):
-                ue[2 * a], ue[2 * a + 1] = u[2 * nodes[a]], u[2 * nodes[a] + 1]
-            out[e] = self.ghat[e] * float(B[2] @ ue)
-        return out
+        return self.ghat * (u[self._dofs] @ B[2])
 
     def bar_forces(self, u):
-        return np.array([eal * (u[2 * nb + d] - u[2 * na + d]) for (na, nb, d, eal) in self.bars])
+        if not self.bars:
+            return np.empty(0)
+        arr = np.array(self.bars, dtype=float)
+        d = arr[:, 2].astype(int)
+        return arr[:, 3] * (u[2 * arr[:, 1].astype(int) + d] - u[2 * arr[:, 0].astype(int) + d])
 
     def spring_reactions(self, u):
-        return np.array([k * u[2 * n + d] for (n, d, k) in self.springs])
+        if not self.springs:
+            return np.empty(0)
+        arr = np.array(self.springs, dtype=float)
+        d = arr[:, 1].astype(int)
+        return arr[:, 2] * u[2 * arr[:, 0].astype(int) + d]
 
 
 # ------------------------------------------------------------------ analisis desain
@@ -464,8 +480,12 @@ class Analysis:
 
     def analyse(self) -> dict:
         out = {}
+        # Gelombang 17: simpan u per skenario supaya _nilai_desain tidak
+        # solve ulang 24x (solve deterministik — u yang sama persis).
+        self.last_us = {}
         for sc in self.T["scenarios"]:
             u = self.model.solve(self.load_vector(sc))
+            self.last_us[sc["id"]] = u
             out[sc["id"]] = self.results(sc["id"], u)
         return out
 
