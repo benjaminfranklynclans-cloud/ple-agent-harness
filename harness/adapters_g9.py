@@ -54,10 +54,12 @@ def adapter_g9(ctx) -> dict:
     rt = ctx["info"]["deliverable"][0]
     return {"berkas": [(rt, zp)], "angka_kunci": angka,
             "gerbang_izin": GERBANG["G9"], "status": "sebagian",
-            "galat": "sensus deterministik jalan folder->BOM; kondisi "
-                     "dinding A-102 belum dipisah (cadangan DRY-STUD), "
-                     "perangkat keynote + dedupe match-line belum "
-                     "tersensus — total BOM belum tentu eksak "
+            "galat": "sensus gelombang 18 jalan folder->BOM: split dinding "
+                     "A-102 penuh, keynote 46/46 (OCR, butuh tesseract di "
+                     "PATH) + dedupe match-line + ADD-02 tersensus, grid "
+                     "bay locations.csv terisi, glyph ZZ terdeteksi sebagai "
+                     "unresolved (bukan R7) — sisa celah terukur: 8 perangkat "
+                     "tak terdeteksi NCC, 13 salah kondisi enlarged "
                      "(toleransi qty = 0)"}
 
 

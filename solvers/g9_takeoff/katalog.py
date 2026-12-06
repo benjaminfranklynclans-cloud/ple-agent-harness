@@ -61,6 +61,19 @@ def baca_jadwal_e002(path: Path) -> dict[str, str]:
     return out
 
 
+def baca_tinggi_e002(path: Path) -> dict[str, int | None]:
+    """type_mark -> tinggi pemasangan (mm AFF) dari kolom MOUNTING
+    HEIGHT E-002; None bila bukan angka (CEILING / IN ACCESS FLOOR /
+    AT UNIT).  Dipakai basis E-15: semua tinggi E-002 yang dipakai
+    wajib dinyatakan di basis."""
+    out: dict[str, int | None] = {}
+    for sel in _baris_tabel(path.read_text()):
+        if len(sel) >= 3 and re.fullmatch(r"[A-Z]\d", sel[0]):
+            m = re.search(r"(\d+)\s*MM AFF", sel[2].upper())
+            out[sel[0]] = int(m.group(1)) if m else None
+    return out
+
+
 def baca_katalog(path: Path) -> dict[str, ItemKatalog]:
     out: dict[str, ItemKatalog] = {}
     for sel in _baris_tabel(path.read_text()):

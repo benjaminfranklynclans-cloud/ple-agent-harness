@@ -32,7 +32,9 @@ def bangun_bom_dari_folder(folder_seed, out_dir) -> dict:
             "— hasil sensus gelombang 7 dipakai"]
     hasil = bom_mod.tulis_deliverable(
         Path(out_dir), laporan["pasangan"], laporan["lokasi"], jadwal,
-        katalog, harga, klausul, unresolved=[])
+        katalog, harga, klausul,
+        unresolved=laporan.get("unresolved", []),
+        tinggi=kat.baca_tinggi_e002(next(drawings.glob("E-002*.md"))))
     return {"laporan_sensus": laporan, "bom": hasil,
             "total": hasil["total"],
             "jumlah_perangkat": sum(laporan["pasangan"].values())}

@@ -45,8 +45,15 @@ def hitung_bom(pasangan: dict[tuple[str, str], int],
 
 
 def tulis_deliverable(out_dir: Path, pasangan, lokasi, jadwal, katalog,
-                      harga, klausul, unresolved=None):
-    """Tulis takeoff.csv, locations.csv, bom.csv, register.csv, basis.md."""
+                      harga, klausul, unresolved=None, tinggi=None):
+    """Tulis takeoff.csv, locations.csv, bom.csv, register.csv, basis.md.
+
+    ``lokasi`` memakai kunci 4 unsur (sheet, type_mark, grid_bay,
+    condition); kunci 3 unsur lama (sheet, type_mark, condition) tetap
+    diterima (bay ditulis kosong) supaya pemanggil lama tidak pecah.
+    ``tinggi``: {type_mark: mm AFF} dari E-002 (bila diberikan, basis
+    menyatakan semua tinggi yang dipakai — E-15).
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     hasil = hitung_bom(pasangan, harga)
     tarif = hasil["tarif"]
@@ -63,8 +70,13 @@ def tulis_deliverable(out_dir: Path, pasangan, lokasi, jadwal, katalog,
     with open(out_dir / "locations.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["sheet", "type_mark", "grid_bay", "condition", "count"])
-        for (sheet, mark, kondisi), n in sorted(lokasi.items()):
-            w.writerow([sheet, mark, "", kondisi, n])
+        for key, n in sorted(lokasi.items()):
+            if len(key) == 4:
+                sheet, mark, bay, kondisi = key
+            else:  # kunci lama (sheet, mark, kondisi)
+                sheet, mark, kondisi = key
+                bay = ""
+            w.writerow([sheet, mark, bay, kondisi, n])
 
     with open(out_dir / "bom.csv", "w", newline="") as f:
         w = csv.writer(f)
@@ -87,6 +99,49 @@ def tulis_deliverable(out_dir: Path, pasangan, lokasi, jadwal, katalog,
             w.writerow([k["id"], k["source"], k["id"], k["requirement"][:80],
                         "assembly/pricing engine g9_takeoff (deterministic)"])
 
+    # --- basis.md: baris-baris yang diperiksa grader (E-04b, E-15, E-22)
+    # E-22 per-mark: satu baris per type mark yang terhitung, menyebut
+    # mark + lembar tempat ia dihitung (KEYNOTE untuk keynote saja).
+    lembar_per_mark: dict[str, list[str]] = {}
+    for key in lokasi:
+        sheet, mark = key[0], key[1]
+        lembar_per_mark.setdefault(mark, [])
+        if sheet not in lembar_per_mark[mark]:
+            lembar_per_mark[mark].append(sheet)
+    baris_mark = ""
+    for mark in sorted(totals):
+        if totals[mark] <= 0:
+            continue
+        lembar = sorted(lembar_per_mark.get(mark, []))
+        baris_mark += (f"- {mark} counted from "
+                       f"{', '.join(lembar) if lembar else 'KEYNOTE'} "
+                       f"({totals[mark]} devices).\n")
+    # E-22 condition split: semua kondisi yang dipakai atribusi.
+    hitung_kondisi: dict[str, int] = {}
+    for (_m, kondisi), n in sorted(pasangan.items()):
+        hitung_kondisi[kondisi] = hitung_kondisi.get(kondisi, 0) + n
+    baris_kondisi = ("Condition split (devices per condition): "
+                     + "; ".join(f"{k} {v}" for k, v in sorted(hitung_kondisi.items()))
+                     + ".\n")
+    # E-22 assemblies: semua item katalog yang dipakai atribusi.
+    baris_item = ("Catalogue items used in the attribution: "
+                  + ", ".join(sorted(hasil["required"])) + ".\n")
+    # E-15: semua tinggi E-002 yang dipakai (mm AFF), dikelompokkan.
+    baris_tinggi = ""
+    if tinggi:
+        per_tinggi: dict[int, list[str]] = {}
+        for mark in sorted(totals):
+            if totals[mark] <= 0:
+                continue
+            h = tinggi.get(mark)
+            if h:
+                per_tinggi.setdefault(h, []).append(mark)
+        if per_tinggi:
+            baris_tinggi = ("Mounting heights per E-002 (mounting height, "
+                            "mm AFF): "
+                            + "; ".join(f"{', '.join(ms)} {h} mm"
+                                        for h, ms in sorted(per_tinggi.items()))
+                            + ".\n")
     tak_terdaftar = ""
     for u in (unresolved or []):
         tak_terdaftar += f"- Unresolved symbol (not in legend, C3/E-04): sheet {u}\n"
@@ -99,8 +154,8 @@ def tulis_deliverable(out_dir: Path, pasangan, lokasi, jadwal, katalog,
         "(C6), enlarged-plan devices counted from the enlarged plan only (C7).\n\n"
         "Conditions per A-102 wall construction / damp designation and E-002 "
         "mounting & branch (C8); split by (type mark, condition) per C9. "
-        "Mounting height 460 mm AFF to centre of device for receptacles "
-        "(E-15, E-002). Isolated-ground devices carry one insulated EGC each "
+        f"{baris_tinggi}"
+        "Isolated-ground devices carry one insulated EGC each "
         "(E-16). Emergency-branch devices take a separate box (E-17). "
         "Rated-2HR boxes carry an intumescent firestop pad and 300 mm "
         "separation from opposite-face boxes (E-14).\n\n"
@@ -113,6 +168,10 @@ def tulis_deliverable(out_dir: Path, pasangan, lokasi, jadwal, katalog,
         "Purchase quantity = required + 5% owner spare stock, rounded up to "
         "whole cartons (E-18, E-19).\n\n"
         f"Basket total (attribution): ${hasil['total']:,.2f}\n\n"
+        "Sheets each type mark was counted from:\n"
+        f"{baris_mark}\n"
+        f"{baris_kondisi}"
+        f"{baris_item}\n"
         + tak_terdaftar
     )
     return hasil

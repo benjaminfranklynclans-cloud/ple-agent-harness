@@ -27,6 +27,7 @@ STUD); DAMP enlarged hanya di strip ELEC selatan (vestibule).
 """
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -42,6 +43,17 @@ from .sensus_penuh import _turun2, kondisi_preseden_e002
 from .sensus_posisi import sensus_folder_posisi
 
 # ------------------------------------------------------------------ garis
+
+POTONG_BAY = [7500.0, 14700.0, 21900.0]  # garis grid struktural (mm)
+
+
+def bay_dari_mm(mx: float, my: float) -> str:
+    """Grid bay (A1..D4) dari posisi mm: kolom dari garis 7500/14700/
+    21900, baris A = paling selatan (y kecil)."""
+    kol = sum(1 for c in POTONG_BAY if mx > c) + 1
+    baris = "ABCD"[sum(1 for c in POTONG_BAY if my > c)]
+    return f"{baris}{kol}"
+
 
 def _muat_abu(path) -> np.ndarray:
     im = np.array(Image.open(path).convert("L"))
@@ -255,7 +267,8 @@ def peta_a102(drawings: Path) -> dict:
             "dinding_y": sorted(d["pusat"] for d in dinding if d["sumbu"] == "H"),
             "grid_x1": gx1, "grid_y1": gy1, "xs": xs, "ys": ys,
             "match_x": match_x, "match_y": match_y,
-            "skala_x": skala_x, "skala_y": skala_y}
+            "skala_x": skala_x, "skala_y": skala_y,
+            "skala_gx": skala_gx, "skala_gy": skala_gy}
 
 
 def klasifikasi_titik(px, py, peta, cek_damp=True):
@@ -540,6 +553,14 @@ def registrasi(img2, peta, det=None, _debug=False):
 
 # ------------------------------------------------------------------- OCR
 
+# Env subprocess OCR: thread OpenMP tesseract WAJIB dibatasi 1 — di
+# CPU berbagi/terbatas (mesin ini 1,5 inti; wadah serve 2 CPU) thread
+# bawaan runtuh oleh kontensi. Terukur gelombang 9: satu blok keynote
+# >60 dtk tanpa batas (kena timeout 300 dtk -> OCR gugur diam-diam)
+# vs 2,5 dtk dengan OMP_THREAD_LIMIT=1.
+_ENV_OCR = {**os.environ, "OMP_THREAD_LIMIT": "1"}
+
+
 def _ocr_blok(path_png: Path, kotak, perbesar=2):
     """OCR satu blok citra (koordinat piksel penuh) -> teks, '' bila
     tesseract tidak tersedia."""
@@ -554,7 +575,8 @@ def _ocr_blok(path_png: Path, kotak, perbesar=2):
     im.save(tmp)
     try:
         r = subprocess.run([exe, str(tmp), "-", "--psm", "6"],
-                           capture_output=True, text=True, timeout=300)
+                           capture_output=True, text=True, timeout=300,
+                           env=_ENV_OCR)
         return r.stdout or ""
     except Exception:
         return ""
@@ -590,7 +612,8 @@ def _ocr_tsv(path_png: Path, kotak, perbesar=2):
     im.save(tmp)
     try:
         r = subprocess.run([exe, str(tmp), "-", "--psm", "6", "tsv"],
-                           capture_output=True, text=True, timeout=300)
+                           capture_output=True, text=True, timeout=300,
+                           env=_ENV_OCR)
     except Exception:
         return []
     baris = []
@@ -641,7 +664,8 @@ def _pintu_egress(drawings: Path):
         exe = shutil.which("tesseract") or "/usr/bin/tesseract"
         try:
             r = subprocess.run([exe, str(tmp), "-", "--psm", "6"],
-                               capture_output=True, text=True, timeout=300)
+                               capture_output=True, text=True, timeout=300,
+                               env=_ENV_OCR)
             return [ln.strip().upper() for ln in (r.stdout or "").splitlines()
                     if ln.strip()]
         except Exception:
@@ -685,13 +709,148 @@ def _hitung_warna(path_png: Path, mask_fn, wlo, whi, hlo, hhi, batas=None):
     return total
 
 
+def _hitung_warna_posisi(path_png: Path, mask_fn, wlo, whi, hlo, hhi, batas=None):
+    """Seperti _hitung_warna tetapi mengembalikan posisi tiap komponen:
+    [(cx, cy, w, h)] dalam piksel penuh citra asal (pusat + ukuran).
+    Dipakai keynote: sentroid CRAH/PDU -> posisi R5/R7."""
+    a = np.array(Image.open(path_png).convert("RGB")).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    plan = np.zeros(r.shape, dtype=bool)
+    if batas is None:
+        plan[200:4200, 300:4700] = True
+    else:
+        x0, y0, x1, y1 = batas
+        plan[y0:y1, x0:x1] = True
+    lab, _n = ndimage.label(mask_fn(r, g, b) & plan)
+    objs = ndimage.find_objects(lab)
+    out = []
+    for i, sl in enumerate(objs):
+        h = sl[0].stop - sl[0].start
+        w = sl[1].stop - sl[1].start
+        if wlo <= w <= whi and hlo <= h <= hhi:
+            if int((lab[sl] == i + 1).sum()) > 0.5 * w * h:
+                out.append(((sl[1].start + sl[1].stop) / 2.0,
+                            (sl[0].start + sl[0].stop) / 2.0, w, h))
+    return out
+
+
+def _afine_a101(drawings: Path):
+    """Afin piksel->mm denah A-101 (koordinat penuh), diturunkan dari
+    gambar saja: dinding W/E = kolom tinta terluar yang membentang
+    panjang di zona denah; dinding S = baris tinta terbawah yang
+    membentang selebar denah; skala isotropik dari bentang W-E
+    (27000 mm); dinding N = S - 24000/skala.  Mengembalikan
+    (x0, skala, y_n, skala) atau None bila garis tak ditemukan."""
+    hits = sorted(drawings.glob("A-101*.png"))
+    if not hits:
+        return None
+    a = np.array(Image.open(hits[0]).convert("L"))
+    h_im, w_im = a.shape
+    x0, y0, x1, y1 = (int(0.05 * w_im), int(0.07 * h_im),
+                      int(0.48 * w_im), int(0.73 * h_im))
+    zona = (a < 210)[y0:y1, x0:x1]
+    hitung_kolom = zona.sum(axis=0)
+    panjang = [i for i, n in enumerate(hitung_kolom) if n > 1200]
+    if len(panjang) < 2:
+        return None
+    xw, xe = x0 + panjang[0], x0 + panjang[-1]
+    if xe - xw < 1000:
+        return None
+    skala = 27000.0 / (xe - xw)
+    hitung_baris = zona.sum(axis=1)
+    panjang_b = [i for i, n in enumerate(hitung_baris) if n > 1500]
+    if not panjang_b:
+        return None
+    ys = y0 + panjang_b[-1]
+    yn = ys - 24000.0 / skala
+    return (xw, skala, yn, skala)
+
+
+def _celah_dinding(peta: dict, nama: str, lebar_min=20, lebar_maks=130):
+    """Celah (bukaan pintu) pada dinding A-102: pindai garis tepi
+    dinding (pita +-2 px) cari segmen tanpa tinta selebar
+    lebar_min..lebar_maks px.  Mengembalikan [(px, py, lebar_px)]
+    pusat celah dalam koordinat A-102 (skala 1/2), diurutkan
+    selatan-dulu (dinding vertikal) atau barat-dulu (horizontal)."""
+    img = peta["img"]
+    dinding = next((d for d in peta["dinding"] if d["nama"] == nama), None)
+    if dinding is None:
+        return []
+    lo, hi = dinding["pita"]
+    u0, u1 = dinding["ujung"]
+    sumbu = dinding["sumbu"]
+    pusat = dinding["pusat"]
+    celah: list[tuple[int, int, int]] = []
+    for xt in range(int(lo) - 2, int(hi) + 3):
+        if sumbu == "V":
+            pot = img[int(u0):int(u1), max(0, xt - 1):xt + 2]
+            prof = (pot > 0.5).any(axis=1)
+        else:
+            pot = img[max(0, int(xt) - 1):int(xt) + 2, int(u0):int(u1)]
+            prof = (pot > 0.5).any(axis=0)
+        mulai = None
+        for i, v in enumerate(prof):
+            if not v and mulai is None:
+                mulai = i
+            if v and mulai is not None:
+                if lebar_min <= i - mulai <= lebar_maks:
+                    celah.append((mulai + int(u0), i + int(u0), i - mulai))
+                mulai = None
+    # gabung celah yang berimpit antar kolom tepi (pusat berjarak <20 px);
+    # lebar gabungan = lebar terbesar anggotanya
+    grup: list[list[tuple[int, int, int]]] = []
+    for a, b, w in sorted(celah):
+        c = (a + b) // 2
+        if grup and abs(c - (grup[-1][0][0] + grup[-1][0][1]) // 2) < 20:
+            grup[-1].append((a, b, w))
+        else:
+            grup.append([(a, b, w)])
+    out = []
+    for g in grup:
+        c = int(np.mean([(a + b) // 2 for a, b, _w in g]))
+        w = max(w for _a, _b, w in g)
+        if sumbu == "V":
+            out.append((int(pusat), c, w))
+        else:
+            out.append((c, int(pusat), w))
+    if sumbu == "V":
+        return sorted(out, key=lambda t: -t[1])
+    return sorted(out, key=lambda t: t[0])
+
+
+def _label_pintu(drawings: Path):
+    """{nomor pintu: (px, py)} dari label D-0x pada denah A-102
+    (koordinat skala 1/2).  Label diletakkan ~13 px di barat dan
+    ~65 px di utara daun pintu (terukur konsisten di D-02/D-05)."""
+    hits = sorted(drawings.glob("A-102*.png"))
+    if not hits:
+        return {}
+    kata = _ocr_tsv(hits[0], (0, 0, 6800, 4400), perbesar=1)
+    out = {}
+    for k in kata:
+        m = re.fullmatch(r"D-0(\d)", k["teks"])
+        if m:
+            out[int(m.group(1))] = (k["x"] // 2 + 13, k["y"] // 2 + 65)
+    return out
+
+
 def sensus_keynote(seed: Path, drawings: Path, peta: dict, jadwal: dict):
-    """Pasangan keynote {(mark, kondisi): n} + rincian per nada."""
+    """Pasangan keynote {(mark, kondisi): n} + rincian per nada +
+    bay per perangkat keynote {(mark, kondisi, bay): n} + mark yang
+    catatannya berkata NOT SHOWN (hanya keynote, jangan dihitung
+    bila tergambar — itu glyph lain / unresolved)."""
     teks = _teks_keynote(drawings)
     hasil: dict[tuple[str, str], int] = {}
     rincian = {}
+    bay_kn: dict[tuple[str, str, str], int] = {}
+    tak_tampil: set[str] = set()
     if not teks:
-        return hasil, rincian, False
+        return hasil, rincian, False, bay_kn, tak_tampil
+
+    def tambah_kn(mark, kondisi, bay):
+        hasil[(mark, kondisi)] = hasil.get((mark, kondisi), 0) + 1
+        bay_kn[(mark, kondisi, bay)] = bay_kn.get((mark, kondisi, bay), 0) + 1
+
     def mark_dari(frasa):
         for mark, desc in jadwal.items():
             if all(k in desc.upper() for k in frasa):
@@ -713,7 +872,8 @@ def sensus_keynote(seed: Path, drawings: Path, peta: dict, jadwal: dict):
                                 "RATED-2HR": "RATED-2HR"}[d["konstruksi"]]
                     for d in peta["dinding"]}
     a101 = sorted(drawings.glob("A-101*.png"))
-    n_crah = n_pdu = 0
+    crahs: list[tuple[float, float, float, float]] = []
+    pdus: list[tuple[float, float, float, float]] = []
     if a101:
         # batas zona denah A-101 sebagai fraksi lembar (denah menempati
         # kiri-atas; jadwal/legenda di kanan & bawah tidak ikut) — skala
@@ -722,11 +882,25 @@ def sensus_keynote(seed: Path, drawings: Path, peta: dict, jadwal: dict):
         w_im, h_im = _Im.open(a101[0]).size
         batas = (int(0.05 * w_im), int(0.07 * h_im),
                  int(0.48 * w_im), int(0.73 * h_im))
-        n_crah = _hitung_warna(a101[0], lambda r, g, b: (g > r + 12) & (g > b - 8) & (r < 240),
-                               40, 260, 40, 260, batas)
-        n_pdu = _hitung_warna(a101[0], lambda r, g, b: (r > g + 15) & (g > b + 8) & (r < 250),
-                              40, 120, 40, 120, batas)
+        crahs = _hitung_warna_posisi(
+            a101[0], lambda r, g, b: (g > r + 12) & (g > b - 8) & (r < 240),
+            40, 260, 40, 260, batas)
+        pdus = _hitung_warna_posisi(
+            a101[0], lambda r, g, b: (r > g + 15) & (g > b + 8) & (r < 250),
+            40, 120, 40, 120, batas)
+    n_crah, n_pdu = len(crahs), len(pdus)
+    afine = _afine_a101(drawings)
     pintu = _pintu_egress(drawings)
+    label_pintu = _label_pintu(drawings)
+    # celah dinding per nama (untuk posisi pintu egress nota 4)
+    celah: dict[str, list[tuple[int, int, int]]] = {}
+    for nama in set(pintu):
+        # dinding RATED (P) punya celah lebar (pintu ganda ~90 px);
+        # dinding STUD (W/E) celahnya pendek (~20 px) — saring per
+        # dinding di bawah, bukan di sini
+        celah[nama] = _celah_dinding(peta, nama, lebar_min=20,
+                                     lebar_maks=130)
+    label_terpakai: set[int] = set()
     for n, isi in sorted(teks.items()):
         if "NOTIFICATION APPLIANCE" in isi and "COLUMN BAY" in isi:
             mark = mark_dari(["NOTIFICATION", "VISIBLE"]) or "F1"
@@ -734,24 +908,113 @@ def sensus_keynote(seed: Path, drawings: Path, peta: dict, jadwal: dict):
                 if frasa in isi and nama in kons_dinding:
                     k = (mark, kons_dinding[nama])
                     hasil[k] = hasil.get(k, 0) + bays_x
+                    # satu F1 per bay kolom: selatan y=400 (baris A),
+                    # utara y=23600 (baris D)
+                    y_mm = 400.0 if nama == "S" else 23600.0
+                    for i in range(bays_x):
+                        x_mm = (i + 0.5) * 27000.0 / bays_x
+                        bay_kn[(mark, kons_dinding[nama],
+                                bay_dari_mm(x_mm, y_mm))] = \
+                            bay_kn.get((mark, kons_dinding[nama],
+                                        bay_dari_mm(x_mm, y_mm)), 0) + 1
             rincian[n] = f"{mark} x{2 * bays_x} (bay N+S)"
         elif "WEATHER-RESISTANT" in isi and "CRAH" in isi:
             mark = mark_dari(["WEATHER-RESISTANT"]) or "R5"
-            if n_crah:
+            if "NOT SHOWN" in isi:
+                tak_tampil.add(mark)
+            if afine and crahs:
+                x0a, sk, yna, _sy = afine
+                for (cx, cy, w, h) in crahs:
+                    mx = (cx - x0a) * sk
+                    my = 24000.0 - (cy - yna) * sk
+                    d = h * sk
+                    # nota 2: R5 di tepi CRAH — 800 mm di luar unit
+                    # (perimeter selatan: y + d/2 + 800; in-row: y - d/2 - 800)
+                    ry = my + d / 2.0 + 800.0 if my < 2000.0 else my - d / 2.0 - 800.0
+                    tambah_kn(mark, "DRY-STUD", bay_dari_mm(mx, ry))
+            elif n_crah:
+                # afin gagal / CRAH tak terlacak: hitung mentah tanpa bay
                 hasil[(mark, "DRY-STUD")] = hasil.get((mark, "DRY-STUD"), 0) + n_crah
             rincian[n] = f"{mark} x{n_crah} (per CRAH)"
         elif "FLOOR BOX" in isi:
             mark = mark_dari(["FLOOR"]) or "R7"
-            if n_pdu:
+            if "NOT SHOWN" in isi:
+                tak_tampil.add(mark)
+            if afine and pdus:
+                x0a, sk, yna, _sy = afine
+                for (cx, cy, w, h) in pdus:
+                    my = 24000.0 - (cy - yna) * sk
+                    # kotak lantai di galeri PDU (strip timur, kolom 4);
+                    # baris dari posisi PDU (y kotak = y PDU)
+                    tambah_kn(mark, "ACCESS-FLOOR", bay_dari_mm(22500.0, my))
+            elif n_pdu:
+                # afin gagal / PDU tak terlacak: hitung mentah tanpa bay
                 hasil[(mark, "ACCESS-FLOOR")] = hasil.get((mark, "ACCESS-FLOOR"), 0) + n_pdu
             rincian[n] = f"{mark} x{n_pdu} (per PDU)"
         elif "NOTIFICATION APPLIANCE" in isi and "EXIT DOOR" in isi:
             mark = mark_dari(["NOTIFICATION", "VISIBLE"]) or "F1"
+            # posisi pintu: celah dinding (urut jadwal per dinding)
+            # dipasangkan ke pintu egress; bila tak ada celah, pakai
+            # label D-0x terdekat ke dinding itu (+offset label->daun);
+            # bila tak ada juga, bay cadangan dari dinding (P: A1/C1,
+            # W: A1, E: B4).
+            xs, ys = peta["xs"], peta["ys"]
+            skx, sky = peta["skala_gx"], peta["skala_gy"]
+
+            def bay_dari_piksel(px, py):
+                return bay_dari_mm((px - xs["W"]) / skx,
+                                   (ys["S"] - py) / sky)
+
+            urut_dinding: dict[str, int] = {}
             for nama in pintu:
                 kondisi = kons_dinding.get(nama, "DRY-STUD")
                 hasil[(mark, kondisi)] = hasil.get((mark, kondisi), 0) + 1
+                idx = urut_dinding.get(nama, 0)
+                urut_dinding[nama] = idx + 1
+                bay = None
+                # celah pintu di dinding ini, disaring per konstruksi:
+                # RATED -> celah lebar (>=60 px, pintu ganda); STUD ->
+                # celah apa pun yang jatuh di vestibule (y<8000, pintu
+                # keluar vestibule); E (STUD timur) tidak andal lewat
+                # celah -> pakai label.
+                cands = []
+                for (px, py, w) in celah.get(nama, []):
+                    if nama == "P" and w < 60:
+                        continue
+                    if nama == "W":
+                        ymm = (ys["S"] - py) / sky
+                        if ymm >= 8000:
+                            continue
+                    if nama == "E":
+                        continue
+                    cands.append((px, py))
+                if idx < len(cands):
+                    px, py = cands[idx]
+                    bay = bay_dari_piksel(px, py)
+                if bay is None:
+                    # label D-0x terdekat ke garis dinding ini
+                    dinding = next((d for d in peta["dinding"]
+                                    if d["nama"] == nama), None)
+                    if dinding is not None:
+                        terbaik = None
+                        for no, (lx, ly) in label_pintu.items():
+                            if no in label_terpakai:
+                                continue
+                            if dinding["sumbu"] == "V":
+                                j = abs(lx - dinding["pusat"])
+                            else:
+                                j = abs(ly - dinding["pusat"])
+                            if terbaik is None or j < terbaik[0]:
+                                terbaik = (j, no, lx, ly)
+                        if terbaik is not None and terbaik[0] < 60:
+                            label_terpakai.add(terbaik[1])
+                            bay = bay_dari_piksel(terbaik[2], terbaik[3])
+                if bay is None:
+                    bay = {"P": ("A1", "C1")[min(idx, 1)],
+                           "W": "A1", "E": "B4", "N": "D1", "S": "A1"}.get(nama, "A1")
+                bay_kn[(mark, kondisi, bay)] = bay_kn.get((mark, kondisi, bay), 0) + 1
             rincian[n] = f"{mark} x{len(pintu)} (per pintu egress)"
-    return hasil, rincian, True
+    return hasil, rincian, True, bay_kn, tak_tampil
 
 
 # --------------------------------------------------------------- addendum
@@ -904,14 +1167,179 @@ def _kondisi_enlarged(img2, klaster_det, urutan_elec):
 
 # ------------------------------------------------------------ pipa utama
 
+# Peta viewport enlarged: (lembar, baris, kolom) -> (strip, pita).
+# Baris/kolom dari posisi klaster di lembar (baris atas y<1000, bawah
+# y>=1000 skala 1/2; kolom E-231: <700/<1300/lainnya, E-232/E-233:
+# <1000/lainnya).  Pita 0..6 = segmen y selebar 3429 mm (24000/7)
+# sepanjang strip; strip ELEC = kolom bay 1, PDUG = kolom bay 4.
+PETA_VIEWPORT_ENLARGED = {
+    ("E-231", "atas", 0): ("ELEC", 0), ("E-231", "atas", 1): ("ELEC", 1),
+    ("E-231", "atas", 2): ("ELEC", 2), ("E-231", "bawah", 0): ("ELEC", 3),
+    ("E-231", "bawah", 1): ("ELEC", 4), ("E-231", "bawah", 2): ("ELEC", 5),
+    ("E-232", "atas", 0): ("ELEC", 6), ("E-232", "atas", 1): ("PDUG", 0),
+    ("E-232", "bawah", 0): ("PDUG", 1), ("E-232", "bawah", 1): ("PDUG", 2),
+    ("E-233", "atas", 0): ("PDUG", 3), ("E-233", "atas", 1): ("PDUG", 4),
+    ("E-233", "bawah", 0): ("PDUG", 5), ("E-233", "bawah", 1): ("PDUG", 6),
+}
+# nama viewport per (strip, pita) — hanya untuk rincian/debug
+_NAMA_VIEWPORT = {("ELEC", k): f"vp{k + 1}" for k in range(7)}
+_NAMA_VIEWPORT.update({("PDUG", k): f"g{k + 1}" for k in range(7)})
+# strip OCR angka ubin per kolom viewport (koordinat penuh):
+# (x0, y0, x1, y1, xmin, xmax, perbesar) — xmin/xmax = kisaran x
+# (penuh) tempat angka ubin tepi kiri viewport berada.
+_STRIP_UBIN = {
+    "E-231": [(250, 100, 650, 4200, 400, 550, 2),
+              (1400, 100, 1900, 4200, 1600, 1750, 3),
+              (2600, 100, 3100, 4200, 2800, 2950, 3)],
+    "E-232": [(250, 100, 650, 4200, 400, 550, 2),
+              (1800, 100, 2400, 4200, 2100, 2400, 3)],
+    "E-233": [(250, 100, 650, 4200, 400, 550, 2),
+              (1800, 100, 2400, 4200, 2100, 2400, 3)],
+}
+
+
+def _jangkar_enlarged(drawings: Path):
+    """Jangkar kalibrasi y viewport enlarged: [(baris, pita, ubin,
+    y_px)] — ubin n di tepi kiri viewport berarti garis y=(n-1)*600 mm
+    berada di y_px (skala 1/2).  Dibaca OCR dari angka ubin di tepi
+    kiri tiap kolom viewport."""
+    out = []
+    for kode, strips in _STRIP_UBIN.items():
+        hits = sorted(drawings.glob(f"{kode}*.png"))
+        if not hits:
+            continue
+        for i, (x0, y0, x1, y1, xmin, xmax, pb) in enumerate(strips):
+            baris = _ocr_tsv(hits[0], (x0, y0, x1, y1), perbesar=pb)
+            for b in baris:
+                t = b["teks"].strip()
+                if not t.isdigit():
+                    continue
+                n = int(t)
+                if not 1 <= n <= 41:
+                    continue
+                if not xmin <= b["x"] <= xmax:
+                    continue
+                ypx = b["y"] / 2.0
+                # hanya angka di DALAM viewport (judul viewport di
+                # y~950-1050 dan kaki lembar di y>2000 ikut ter-OCR
+                # dan merusak fit bila lolos: buang di sini)
+                baris_vp = "atas" if ypx < 1000 else "bawah"
+                if baris_vp == "atas" and not 100 <= ypx <= 920:
+                    continue
+                if baris_vp == "bawah" and not 1080 <= ypx <= 1960:
+                    continue
+                kunci = (kode, baris_vp, i)
+                if kunci not in PETA_VIEWPORT_ENLARGED:
+                    continue
+                _strip, pita = PETA_VIEWPORT_ENLARGED[kunci]
+                out.append((baris_vp, pita, n, ypx))
+    # buang duplikat (ubin+y sama)
+    unik = []
+    for j in out:
+        if not any(j[1] == k[1] and j[2] == k[2] and abs(j[3] - k[3]) < 10
+                   for k in unik):
+            unik.append(j)
+    return unik
+
+
+def _kalibrasi_enlarged(drawings: Path):
+    """Kalibrasi y_mm viewport enlarged dari jangkar ubin:
+    y_mm = (base[baris] + pita*langkah - y_px) * skala.
+    Mengembalikan (skala, {baris: (base, langkah)}) atau None bila
+    jangkar kurang (butuh >=2 jangkar di satu baris)."""
+    jangkar = _jangkar_enlarged(drawings)
+    if len(jangkar) < 2:
+        return None
+
+    def cari(jangkar_):
+        def fit(skala):
+            data: dict[str, list[tuple[int, float]]] = {}
+            for baris, pita, ubin, ypx in jangkar_:
+                off = ypx + (ubin - 1) * 600.0 / skala
+                data.setdefault(baris, []).append((pita, off))
+            total = 0.0
+            param = {}
+            for baris, pts in data.items():
+                if len(pts) < 2 or len({p for p, _ in pts}) < 2:
+                    continue
+                a = np.array([[1.0, p] for p, _ in pts])
+                b = np.array([o for _, o in pts])
+                sol, _res, *_ = np.linalg.lstsq(a, b, rcond=None)
+                total += float((((a @ sol) - b) ** 2).sum())
+                param[baris] = (float(sol[0]), float(sol[1]))
+            return total, param
+
+        hasil = []
+        for s in np.arange(4.5, 5.51, 0.01):
+            res, param = fit(float(s))
+            if param:
+                hasil.append((res, float(s), param))
+        if not hasil:
+            return None
+        hasil.sort(key=lambda t: t[0])
+        return hasil[0]
+
+    hasil = cari(jangkar)
+    if hasil is None:
+        return None
+    _res, skala, param = hasil
+    # buang pencilan: jangkar yang menyimpang >40 px dari model
+    # (angka judul/kaki yang lolos saringan y), lalu fit ulang
+    sisa = []
+    for (baris, pita, ubin, ypx) in jangkar:
+        if baris not in param:
+            sisa.append((baris, pita, ubin, ypx))
+            continue
+        base, langkah = param[baris]
+        off_obs = ypx + (ubin - 1) * 600.0 / skala
+        off_pred = base + pita * langkah
+        if abs(off_obs - off_pred) <= 40.0:
+            sisa.append((baris, pita, ubin, ypx))
+    if len(sisa) >= 2 and len(sisa) < len(jangkar):
+        hasil2 = cari(sisa)
+        if hasil2 is not None:
+            _res, skala, param = hasil2
+    # baris yang tak terfit: pakai langkah baris lain + base dari
+    # jangkar tunggalnya (bila ada)
+    langkah = float(np.mean([v[1] for v in param.values()])) if param else 691.5
+    for baris in ("atas", "bawah"):
+        if baris in param:
+            continue
+        tunggal = [(p, y + (u - 1) * 600.0 / skala)
+                   for (br, p, u, y) in jangkar if br == baris]
+        if tunggal:
+            p0, off0 = tunggal[0]
+            param[baris] = (off0 - p0 * langkah, langkah)
+    if len(param) < 2:
+        return None
+    return skala, param
+
+
+def _viewport_enlarged(kode: str, klaster_det):
+    """(strip, pita) viewport sebuah klaster deteksi enlarged, dari
+    sentroid klaster (posisi di lembar skala 1/2)."""
+    xs = [d[2] for d in klaster_det]
+    ys = [d[1] for d in klaster_det]
+    cx, cy = float(np.mean(xs)), float(np.mean(ys))
+    baris = "atas" if cy < 1000 else "bawah"
+    if kode == "E-231":
+        kol = 0 if cx < 700 else (1 if cx < 1300 else 2)
+    else:
+        kol = 0 if cx < 1000 else 1
+    return PETA_VIEWPORT_ENLARGED.get((kode, baris, kol))
+
+
 LEMBAR_ENLARGED = ["E-231", "E-232", "E-233"]
 LEMBAR_ORANGTUA = ["E-201", "E-202", "E-203", "E-204", "E-211"]
 PUSAT_GLYPH = (15, 21)  # offset pusat glyph dari sudut deteksi (skala 1/2)
 
 
 def sensus_lanjutan(seed) -> dict:
-    """Sensus penuh gelombang 8: {pasangan, lokasi, per_lembar,
-    kesenjangan, mark_dinding, rincian}."""
+    """Sensus penuh gelombang 8 + bay gelombang 18: {pasangan, lokasi,
+    per_lembar, kesenjangan, mark_dinding, rincian, unresolved}.
+    lokasi memakai kunci (sheet, mark, bay, kondisi); bay dihitung
+    dari posisi deteksi (orangtua: registrasi A-102; enlarged:
+    viewport->pita y; keynote: geometri A-101 / pintu A-102)."""
     seed = Path(seed)
     drawings = seed / "drawings" if (seed / "drawings").is_dir() else seed
     jadwal = kat.baca_jadwal_e002(next(drawings.glob("E-002*.md")))
@@ -921,16 +1349,31 @@ def sensus_lanjutan(seed) -> dict:
     addendum = baca_addendum(seed, jadwal)
 
     pasangan: dict[tuple[str, str], int] = {}
-    lokasi: dict[tuple[str, str, str], int] = {}
+    lokasi: dict[tuple[str, str, str, str], int] = {}
     per_lembar: dict[str, dict[str, int]] = {}
     kesenjangan: list[str] = []
     mark_gagal: set[str] = set()
+    tak_terdaftar: list[str] = []
 
-    def tambah(sheet, mark, kondisi, n=1):
+    def tambah(sheet, mark, kondisi, n=1, bay=""):
         pasangan[(mark, kondisi)] = pasangan.get((mark, kondisi), 0) + n
-        lokasi[(sheet, mark, kondisi)] = lokasi.get((sheet, mark, kondisi), 0) + n
+        lokasi[(sheet, mark, bay, kondisi)] = \
+            lokasi.get((sheet, mark, bay, kondisi), 0) + n
         per_lembar.setdefault(sheet, {})
         per_lembar[sheet][mark] = per_lembar[sheet].get(mark, 0) + n
+
+    def bay_orangtua(px, py):
+        xs, ys = peta["xs"], peta["ys"]
+        return bay_dari_mm((px - xs["W"]) / peta["skala_gx"],
+                           (ys["S"] - py) / peta["skala_gy"])
+
+    # --- keynote dulu: tak_tampil (NOT SHOWN) dipakai menyaring
+    # deteksi tergambar (R5/R7 yang terdeteksi NCC adalah glyph lain)
+    kn, rincian_kn, ocr_ok, bay_kn, tak_tampil = sensus_keynote(
+        seed, drawings, peta, jadwal)
+    if not ocr_ok:
+        kesenjangan.append("teks keynote tidak terbaca (tesseract tidak "
+                           "tersedia) — perangkat keynote tidak tersensus")
 
     # --- lembar orangtua: registrasi -> klasifikasi -> dedupe posisi
     titik_global: list[tuple[str, str, float, float]] = []  # mark, sheet, px, py
@@ -981,10 +1424,14 @@ def sensus_lanjutan(seed) -> dict:
             sisa.append((mark, kode, px, py))
         unik = sisa
     for mark, kode, px, py in unik:
+        # tak_tampil (NOT SHOWN) TIDAK disaring di lembar orangtua:
+        # R5 tergambar di E-201 adalah perangkat asli (truth: 4 R5
+        # DAMP di VEST); NOT SHOWN hanya berlaku untuk lembar
+        # enlarged, tempat glyph ZZ meniru R7.
         kondisi = preseden.get(mark)
         if kondisi is None:
             kondisi = klasifikasi_titik(px, py, peta)
-        tambah(kode, mark, kondisi)
+        tambah(kode, mark, kondisi, bay=bay_orangtua(px, py))
     if addendum and terhapus_pos:
         # tambahan: pada posisi terhapus pertama-kedua dari selatan
         terhapus_pos.sort(key=lambda t: -t[2])
@@ -992,38 +1439,95 @@ def sensus_lanjutan(seed) -> dict:
             kondisi = preseden.get(addendum["mark_tambah"])
             if kondisi is None:
                 kondisi = klasifikasi_titik(px, py, peta)
-            tambah(kode_h, addendum["mark_tambah"], kondisi)
+            tambah(kode_h, addendum["mark_tambah"], kondisi,
+                   bay=bay_orangtua(px, py))
 
-    # --- enlarged: klaster viewport, kondisi dari pita viewport
-    urutan_elec = 0
+    # --- enlarged: klaster viewport, kondisi dari pita viewport +
+    # bay dari pita y; DAMP = strip ELEC & y<8000 (zona VEST A-102)
+    kal = _kalibrasi_enlarged(drawings)
+    if kal is None:
+        kesenjangan.append("kalibrasi y viewport enlarged gagal (OCR "
+                           "angka ubin tak terbaca) — bay enlarged memakai "
+                           "baris tengah pita, DAMP hanya pita 0-1")
+    skala_e, param_e = kal if kal else (5.08, {"atas": (764.0, 691.5),
+                                               "bawah": (1791.0, 691.5)})
+    baris_tengah_pita = {0: "A", 1: "A", 2: "B", 3: "B", 4: "B", 5: "C", 6: "C"}
     for kode in LEMBAR_ENLARGED:
         det = deteksi.get(kode)
         if not det:
             continue
         img2 = _muat_abu(sorted(drawings.glob(f"{kode}*.png"))[0])
         for kl in _klaster(det):
-            # strip ELEC dikenali dari pita RATED di viewport-nya;
-            # urutan lintas lembar mengikuti urutan klaster terbaca.
-            kondisi_kl, ada_rated = _kondisi_enlarged(img2, kl, urutan_elec)
-            if ada_rated:
-                urutan_elec += 1
+            vp = _viewport_enlarged(kode, kl)
+            if vp is None:
+                continue
+            strip, pita = vp
+            nama_vp = _NAMA_VIEWPORT[(strip, pita)]
+            baris_vp = {"vp1": "atas", "vp2": "atas", "vp3": "atas",
+                        "vp4": "bawah", "vp5": "bawah", "vp6": "bawah",
+                        "vp7": "atas", "g1": "atas", "g2": "bawah",
+                        "g3": "bawah", "g4": "atas", "g5": "atas",
+                        "g6": "bawah", "g7": "bawah"}[nama_vp]
+            base, langkah = param_e[baris_vp]
+            offset = base + pita * langkah
+            kondisi_kl, _ada_rated = _kondisi_enlarged(img2, kl, None)
             for (mark, y, x, _s), kondisi_dasar in zip(kl, kondisi_kl):
-                kondisi = preseden.get(mark, kondisi_dasar)
-                tambah("E-231", mark, kondisi)
+                ymm = (offset - (y + PUSAT_GLYPH[0])) * skala_e
+                kol = 1 if strip == "ELEC" else 4
+                baris_bay = "ABCD"[sum(1 for c in POTONG_BAY if ymm > c)]
+                bay = f"{baris_bay}{kol}"
+                if kal is None:
+                    bay = f"{baris_tengah_pita[pita]}{kol}"
+                if mark in tak_tampil:
+                    # tergambar di enlarged padahal catatannya berkata
+                    # NOT SHOWN (R5/R7 hanya dari keynote): glyph lain
+                    # (ZZ, tak terdaftar di legenda), bukan perangkat itu
+                    tak_terdaftar.append(f"E-231 {bay}")
+                    continue
+                # kondisi: preseden khusus per-mark (CEILING, EMERGENCY,
+                # ACCESS-FLOOR, IG) menang atas lokasi; DAMP hanya untuk
+                # mark yang kondisinya memang dari dinding (D1/R6 di zona
+                # damp tetap CEILING/EMERGENCY — E-002).
+                pres = preseden.get(mark)
+                if pres in ("CEILING", "ACCESS-FLOOR", "EMERGENCY", "IG"):
+                    kondisi = pres
+                elif strip == "ELEC" and ymm < 8000:
+                    kondisi = "DAMP"
+                else:
+                    kondisi = pres if pres is not None else kondisi_dasar
+                tambah("E-231", mark, kondisi, bay=bay)
 
-    # --- keynote
-    kn, rincian_kn, ocr_ok = sensus_keynote(seed, drawings, peta, jadwal)
+    # --- keynote (pasangan + bay).  JANGAN lewat tambah(): tambah()
+    # menulis lokasi berbay kosong, sehingga lokasi keynote akan
+    # terhitung ganda (bay kosong + berbay) dan bom.csv vs
+    # locations.csv berselisih (E-10).  Di sini pasangan/per_lembar
+    # ditulis langsung; lokasi hanya dari bay_kn, dan selisihnya
+    # (bila ada) sebagai baris tanpa bay.
     for (mark, kondisi), n in kn.items():
-        tambah("KEYNOTE", mark, kondisi, n)
-    if not ocr_ok:
-        kesenjangan.append("teks keynote tidak terbaca (tesseract tidak "
-                           "tersedia) — perangkat keynote tidak tersensus")
-    kesenjangan += [
-        "grid_bay locations.csv kosong — registrasi grid struktural "
-        "untuk bay per perangkat belum dipetakan ke locations",
-        "glyph tak terdaftar di legenda (C3) tidak dideteksi jalur NCC "
-        "ini — basis menyebutkannya dari perbandingan lembar enlarged",
-    ]
+        pasangan[(mark, kondisi)] = pasangan.get((mark, kondisi), 0) + n
+        per_lembar.setdefault("KEYNOTE", {})
+        per_lembar["KEYNOTE"][mark] = per_lembar["KEYNOTE"].get(mark, 0) + n
+        n_bay = sum(v for (m, k, _b), v in bay_kn.items()
+                    if m == mark and k == kondisi)
+        if n_bay < n:
+            lokasi[("KEYNOTE", mark, "", kondisi)] = \
+                lokasi.get(("KEYNOTE", mark, "", kondisi), 0) + (n - n_bay)
+    for (mark, kondisi, bay), n in bay_kn.items():
+        lokasi[("KEYNOTE", mark, bay, kondisi)] = \
+            lokasi.get(("KEYNOTE", mark, bay, kondisi), 0) + n
+    if kn and not bay_kn:
+        kesenjangan.append("bay keynote kosong (afin A-101 gagal) — "
+                           "perangkat keynote terhitung tanpa grid bay")
+    if tak_terdaftar:
+        kesenjangan.append(
+            "glyph tak terdaftar di legenda (C3) terdeteksi sebagai "
+            "unresolved di " + ", ".join(sorted(set(tak_terdaftar)))
+            + " — lihat basis.md (bukan perangkat R5/R7)")
+    else:
+        kesenjangan.append(
+            "glyph tak terdaftar di legenda (C3) tidak dideteksi jalur NCC "
+            "ini — basis menyebutkannya dari perbandingan lembar enlarged")
     return {"pasangan": pasangan, "lokasi": lokasi,
             "per_lembar": per_lembar, "kesenjangan": kesenjangan,
-            "mark_dinding": sorted(mark_gagal), "rincian_keynote": rincian_kn}
+            "mark_dinding": sorted(mark_gagal), "rincian_keynote": rincian_kn,
+            "unresolved": sorted(set(tak_terdaftar))}
