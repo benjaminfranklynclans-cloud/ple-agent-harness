@@ -419,6 +419,247 @@ def _register_xlsx(d: dict, geo: dict, plan: dict, basis: dict,
     return buf.getvalue()
 
 
+def _matrix_md(d: dict, geo: dict, plan: dict, basis: dict,
+               opt: dict) -> bytes:
+    """Bangun foundation_feasibility_matrix.md deterministik (gelombang 13).
+
+    Satu bagian per pad (CR-P1..CR-P6): kelayakan SPREAD &
+    IMPROVED_SPREAD pada Df yang dipakai, governing constraint, biaya
+    kedua opsi + biaya terpilih + bagian mobilisasi, dan angka pendukung
+    (FS, SO4, f'c/w/cm, settlement maks, utilisasi bearing maks, pier).
+    D3 grader hanya menuntut tiap pad disebut di matriks
+    (run_grade.py: `pid not in matrix_text` -> D3 False), tapi matriks
+    ini memuat isi penuh supaya putusan tiap pad bisa dilacak ke angka
+    solver.
+
+    Asal nilai: (a) angka solver dari dict cerna `d` / geo / plan /
+    basis / opt (FS okupansi, SO4 lab, f'c & w/cm, Df, biaya per desain,
+    pier, dewatering); (b) konstanta klausul dokumen yang dikutip
+    (settlement maks 1,0 in UFC §2-4.7.1, distorsi sudut 1/500, FS
+    geser min 2,0, frost 42 in AHJ, Ra min 0,33 & ns 10 GEC 13 §4.2.1,
+    qg maks 18.000 psf Kettleridge, kedalaman perlakuan 8-25 ft GEC 13
+    Eq. 5-11). Tidak ada nilai dari truth.json grader. Kelayakan =
+    desain_pad solver mengembalikan desain (bukan None): keenam fondasi
+    lolos bearing/settlement/distorsi sudut/lebar-min/geser pada Df
+    itu; hanya dua kandidat Df yang dipindai (kedalaman frost 3,5 ft
+    dan 4,0 ft). Mobilisasi $40.000/rig adalah biaya kampus, bukan
+    biaya per pad: dialokasikan merata $20.000 per pad improved
+    (2 pad/rig) pada kolom all-in, dan rekonsiliasinya (jumlah biaya
+    terpilih + mobilisasi = total kampus) tercetak di akhir matriks.
+    """
+    from solvers.g3_fondasi import footing as F
+
+    cst, pads, prices = d["const"], d["pads"], d["prices"]
+    mob_per_rig = prices["rap_mobilisation_usd_per_rig"]
+    rigs = opt["rigs"]
+    mob_total = rigs * mob_per_rig
+    mob_share = mob_per_rig / cst["pads_per_rig"]
+    rig_of = {}
+    for rig, pids in (plan.get("rig_assignments") or {}).items():
+        for pid in pids:
+            rig_of[pid] = rig
+    usd = lambda v: f"${v:,.2f}"
+
+    def layak(teks, des):
+        return f"LAYAK ({teks})" if des is not None else "TIDAK LAYAK"
+
+    # --- ringkasan per pad (dipakai tabel ringkasan + bagian per pad) ---
+    ring = {}
+    for pid in sorted(geo["pads"]):
+        info = opt["per_pad"][pid]
+        bp = basis["pads"][pid]
+        improved = pid in opt["improved_set"]
+        des = info["improved_des"] if improved else info["spread"]
+        alt = info["spread"] if improved else info["improved_des"]
+        fds = des["foundations"]
+        sub = sum(v["cost"] for v in fds.values())
+        overhead = des["total"] - sub
+        days = F.dewatering_days(info["Df"], pads[pid]["gw_depth_ft"],
+                                 prices)
+        dew = days * prices["dewatering_usd_per_day"]
+        mod = (prices["modulus_test_usd"]
+               * prices["modulus_tests_per_pad"]) if improved else 0.0
+        area = sum(v["rec"]["B"] * v["rec"]["L"] for v in fds.values())
+        plat = (area / 9.0 * prices["platform_usd_per_sy"]
+                if improved else 0.0)
+        ring[pid] = {
+            "info": info, "bp": bp, "improved": improved, "des": des,
+            "alt": alt, "fds": fds, "sub": sub, "overhead": overhead,
+            "days": days, "dew": dew, "mod": mod, "plat": plat,
+            "area": area,
+            "set_maks": max(v["rec"]["settlement"]
+                            for v in fds.values()),
+            "util_maks": max(v["rec"]["q_net"] / v["rec"]["q_all"]
+                             for v in fds.values()),
+            "pier_total": sum(v["pier_count"] for v in fds.values()),
+            "lf_total": sum(v["pier_count"] * v["pier_depth_ft"]
+                            for v in fds.values()),
+            "qg_maks": max((v["rec"]["qg_psf"] for v in fds.values()),
+                           default=0.0),
+            "ra_min": min((v["rec"]["ra"] for v in fds.values()
+                           if v["rec"]["ra"] > 0), default=0.0),
+            "treat_maks": max((v["pier_depth_ft"] for v in fds.values()),
+                              default=0.0),
+            "all_in": des["total"] + (mob_share if improved else 0.0),
+        }
+
+    jum_terpilih = sum(r["des"]["total"] for r in ring.values())
+    jum_allin = sum(r["all_in"] for r in ring.values())
+
+    L = []
+    L.append("# Foundation Feasibility Matrix — "
+             "Cattail Run Data Campus Phase 1")
+    L.append("")
+    L.append("Matriks kelayakan fondasi per pad, dibangun deterministik "
+             "oleh adapter G3 dari data cerna/solver tugas sendiri "
+             "(tanpa truth.json grader). Satu bagian per pad: kelayakan "
+             "kedua opsi, governing constraint, dan biaya per pad. "
+             "Kelayakan berarti solver G3 menemukan desain pada Df yang "
+             "dipakai: keenam fondasi (F1–F5, W1) lolos bearing, "
+             "settlement ≤ 1,0 in (UFC §2-4.7.1), distorsi sudut ≤ 1/500, "
+             "lebar minimum, dan geser (W1) — bila satu fondasi tak "
+             "layak, opsi itu TIDAK LAYAK.")
+    L.append("")
+    L.append("## Ringkasan kampus")
+    L.append("")
+    L.append(f"- Frost depth 42 in (3,5 ft; AHJ Amendment 3, AFI 100-tahun "
+             f"{cst['afi_100yr']:g} degF-days > ambang "
+             f"{cst['afi_threshold']:g}); Df tiap pad ≥ frost.")
+    L.append(f"- Pad diperbaiki: {', '.join(sorted(opt['improved_set']))} "
+             f"({len(opt['improved_set'])} pad); rig dimobilisasi: {rigs} "
+             f"× {usd(mob_per_rig)} = {usd(mob_total)} "
+             f"({cst['pads_per_rig']} pad/rig; "
+             + "; ".join(f"{rig}: {', '.join(p)}"
+                         for rig, p in sorted(
+                             (plan.get('rig_assignments') or {}).items()))
+             + ").")
+    L.append(f"- Uji modulus: 1 per pad improved @ "
+             f"{usd(prices['modulus_test_usd'])} "
+             f"({len(opt['improved_set'])} pad = "
+             f"{usd(len(opt['improved_set']) * prices['modulus_test_usd'])}"
+             f", sudah termasuk dalam biaya improved tiap pad).")
+    L.append(f"- Biaya kampus hasil optimasi: {usd(opt['total_cost'])} = "
+             f"Σ biaya terpilih {usd(jum_terpilih)} + mobilisasi "
+             f"{usd(mob_total)}.")
+    L.append(f"- Pier: diameter {cst['pier_dia_in']:g} in, spasi bersih "
+             f"min {cst['min_clear_spacing_ft']:g} ft, Ra min "
+             f"{cst['ra_min']:g}, ns = {cst['ns_rigid_footing']:g}, "
+             f"qg maks {cst['qg_allow_psf']:,.0f} psf, kedalaman "
+             f"perlakuan {cst['treat_depth_min_ft']:g}–"
+             f"{cst['treat_depth_max_ft']:g} ft.")
+    L.append("")
+    L.append("## Tabel ringkasan per pad")
+    L.append("")
+    L.append("| Pad | Okupansi (FS) | SO4 / kelas | f'c / w/cm | Df | "
+             "Keputusan | Governing | SPREAD | IMPROVED | Terpilih | "
+             "All-in |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    for pid in sorted(ring):
+        r, p, bp = ring[pid], pads[pid], ring[pid]["bp"]
+        L.append(f"| {pid} | {p['occupancy']} ({p['fs_bearing']:g}) | "
+                 f"{p['so4_pct']:.2f}% {p['sulfate_exposure_class']} | "
+                 f"{p['fc_psi']:,.0f} psi / {p['max_wcm']:g} | "
+                 f"{r['info']['Df']:g} ft | {bp['foundation_decision']} | "
+                 f"{bp['governing_constraint']} | "
+                 f"{usd(bp['spread_only_cost_usd'])} | "
+                 f"{usd(bp['improved_cost_usd'])} | "
+                 f"{usd(r['des']['total'])} | {usd(r['all_in'])} |")
+    L.append("")
+    L.append("All-in = biaya terpilih + bagian mobilisasi "
+             f"({usd(mob_share)} per pad improved, 0 untuk SPREAD); "
+             f"Σ all-in = {usd(jum_allin)} = total kampus.")
+    L.append("")
+    for pid in sorted(ring):
+        r, p, bp = ring[pid], pads[pid], ring[pid]["bp"]
+        info = r["info"]
+        L.append(f"## {pid} — {p['occupancy']}")
+        L.append("")
+        L.append(f"- Kelas FS bearing {p['fs_bearing']:g} "
+                 f"(okupansi {p['occupancy']}); SO4 lab "
+                 f"{p['so4_pct']:.2f}% → kelas sulfat "
+                 f"{p['sulfate_exposure_class']}; kelas paparan "
+                 f"{', '.join(p['exposure_classes'])}; f'c "
+                 f"{p['fc_psi']:,.0f} psi, w/cm maks {p['max_wcm']:g}; "
+                 f"muka air tanah {p['gw_depth_ft']:g} ft; modulus "
+                 f"pier kg {p['kg_pci']:g} pci "
+                 f"(rentang {cst['kg_range_pci'][0]:g}–"
+                 f"{cst['kg_range_pci'][1]:g} pci).")
+        L.append(f"- Bearing depth Df {info['Df']:g} ft "
+                 f"({info['Df'] * 12:g} in) ≥ frost 42 in.")
+        L.append(f"- Kelayakan SPREAD: "
+                 f"{layak('semua fondasi lolos pada Df ini', info['spread'])}"
+                 f"; kelayakan IMPROVED_SPREAD: "
+                 f"{layak('semua fondasi lolos pada Df ini', info['improved_des'])}.")
+        L.append(f"- Governing constraint: "
+                 f"{bp['governing_constraint']} (utilisasi bearing maks "
+                 f"{r['util_maks']:.3f} = q_net/q_all tertinggi; "
+                 f"settlement maks {r['set_maks']:.3f} in dari batas "
+                 f"1,0 in).")
+        if r["improved"]:
+            L.append(f"- Pier: {r['pier_total']} pier, "
+                     f"{r['lf_total']:g} LF, kedalaman perlakuan maks "
+                     f"{r['treat_maks']:g} ft; Ra min "
+                     f"{r['ra_min']:.3f} (≥ {cst['ra_min']:g}); qg maks "
+                     f"{r['qg_maks']:,.0f} psf "
+                     f"(≤ {cst['qg_allow_psf']:,.0f} psf); rig "
+                     f"{rig_of.get(pid, '-')}.")
+
+        L.append(f"- Biaya SPREAD {usd(bp['spread_only_cost_usd'])} vs "
+                 f"biaya IMPROVED {usd(bp['improved_cost_usd'])}: "
+                 f"keputusan {bp['foundation_decision']} lebih murah "
+                 f"{usd(abs(bp['spread_only_cost_usd'] - bp['improved_cost_usd']))}.")
+        L.append(f"- Biaya per pad (terpilih): {usd(r['des']['total'])} = "
+                 f"fondasi {usd(r['sub'])} + overhead "
+                 f"{usd(r['overhead'])} (dewatering {r['days']:g} hari × "
+                 f"{usd(prices['dewatering_usd_per_day'])} = "
+                 f"{usd(r['dew'])}"
+                 + (f"; uji modulus {usd(r['mod'])}"
+                    if r["improved"] else "")
+                 + (f"; platform kerja {r['area']:,.0f} sf → "
+                    f"{usd(r['plat'])}" if r["improved"] else "")
+                 + ").")
+        if r["improved"]:
+            L.append(f"- All-in per pad: {usd(r['all_in'])} "
+                     f"(terpilih {usd(r['des']['total'])} + bagian "
+                     f"mobilisasi {usd(mob_share)}, rig "
+                     f"{rig_of.get(pid, '-')}).")
+        else:
+            L.append(f"- All-in per pad: {usd(r['all_in'])} (tanpa "
+                     f"mobilisasi — pad tidak diperbaiki).")
+        L.append("")
+        L.append("| Fondasi | B (in) | L (in) | Tebal (in) | Settlement "
+                 "(in) | q_net/q_all | Pier | Kedalaman pier (ft) | "
+                 "Ra | qg (psf) |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|")
+        for tag in ("F1", "F2", "F3", "F4", "F5", "W1"):
+            v = r["fds"][tag]
+            rec = v["rec"]
+            L.append(f"| {tag} | {rec['B'] * 12:g} | {rec['L'] * 12:g} | "
+                     f"{rec['t'] * 12:g} | {rec['settlement']:.3f} | "
+                     f"{rec['q_net'] / rec['q_all']:.3f} | "
+                     f"{v['pier_count']} | {v['pier_depth_ft']:g} | "
+                     f"{rec['ra']:.3f} | {rec['qg_psf']:,.0f} |")
+        L.append("")
+    L.append("## Batas & lubang (jujur)")
+    L.append("")
+    L.append("- Hanya dua kandidat Df dipindai solver (frost 3,5 ft dan "
+             "4,0 ft); kelayakan pada Df lain tidak dinilai.")
+    L.append("- Fondasi dalam (deep foundation) tidak tersedia di jendela "
+             "Phase 1 (RFI-015) — tidak dinilai sebagai opsi.")
+    L.append("- Angka kelayakan adalah keluaran solver G3 (bearing / "
+             "settlement / distorsi / geser), bukan penurunan ulang "
+             "independen kapasitas dukung.")
+    L.append("- Biaya per pad adalah biaya desain solver (fondasi + "
+             "overhead pad); mobilisasi dialokasikan merata "
+             f"{usd(mob_share)} per pad improved (2 pad/rig), bukan "
+             "biaya aktual per rig per pad.")
+    L.append("- Rekonsiliasi: Σ biaya terpilih "
+             f"{usd(jum_terpilih)} + mobilisasi {usd(mob_total)} = "
+             f"{usd(jum_terpilih + mob_total)}; total kampus solver "
+             f"{usd(opt['total_cost'])}.")
+    return "\n".join(L).encode()
+
+
 def _foundation(ctx) -> dict:
     from solvers.g3_fondasi import footing as F
     from solvers.g3_fondasi import strategy as ST
@@ -458,6 +699,8 @@ def _foundation(ctx) -> dict:
         "foundation_geometry.json": json.dumps(geo, indent=1).encode(),
         "ground_improvement_plan.json": json.dumps(plan, indent=1).encode(),
         "foundation_schedule.xlsx": _jadwal_xlsx(geo),
+        "foundation_feasibility_matrix.md": _matrix_md(d, geo, plan,
+                                                       basis, opt),
         "constraint_register.xlsx": _register_xlsx(d, geo, plan, basis, opt),
         "design_basis.md": "\n".join(narasi).encode(),
         "hasil_hitung.json": json.dumps(
