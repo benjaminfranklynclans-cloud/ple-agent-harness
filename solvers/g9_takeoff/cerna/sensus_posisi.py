@@ -18,6 +18,26 @@ from .. import sensus as sensus_lama
 from .sensus_penuh import (AMBANG, AMBANG_LONGAR, JARAK, LEMBAR_DENAH,
                            _korelasi, _ncc_dari_korelasi, _turun2)
 
+# Gelombang 20 — rescue glyph tertutup arsir/teks (sub-celah A):
+# hanya R1/R3/P1; aturan terverifikasi diag_a5/a7 (0 palsu di lembar
+# orangtua + enlarged): puncak longgar NCC>=0.55 dengan tutupan
+# template>=0.80, tanpa deteksi diterima dalam JARAK.
+RESCUE_MARKS = ("R1", "R3", "P1")
+RESCUE_NCC = 0.55
+RESCUE_COV = 0.80
+
+
+def _tutupan_template(img2: np.ndarray, tpl: np.ndarray, y: int, x: int) -> float:
+    """Fraksi piksel tinta template yang bertinta di citra (cov)."""
+    th, tw = tpl.shape
+    krop = img2[y:y + th, x:x + tw]
+    if krop.shape != (th, tw):
+        return 0.0
+    tinta = tpl > 0.5
+    if not tinta.any():
+        return 0.0
+    return float(((krop > 0.5) & tinta).sum() / tinta.sum())
+
 
 def sensus_lembar_posisi(img2: np.ndarray, templates2: dict):
     """Deteksi satu lembar (skala 1/2): [(mark, y, x, skor)] + peta ncc."""
@@ -36,6 +56,22 @@ def sensus_lembar_posisi(img2: np.ndarray, templates2: dict):
         if all(abs(y - ky) > JARAK or abs(x - kx) > JARAK
                for _v, _m, ky, kx in diterima):
             diterima.append((v, mark, y, x))
+    # Rescue g20 (sub-celah A): puncak longgar R1/R3/P1 yang lolos
+    # NCC>=0.55 + tutupan>=0.80, tanpa deteksi diterima dalam JARAK.
+    # Cek hanya lawan deteksi diterima AWAL: rescued boleh saling
+    # berdekatan (R3+P1 enlarged tumpang tindih ~10 px).
+    diterima_awal = list(diterima)
+    for mark in RESCUE_MARKS:
+        tpl = templates2[mark]
+        for v, y, x in sensus_lama.puncak(peta_ncc[mark], RESCUE_NCC, JARAK):
+            if v >= AMBANG:
+                continue
+            if any(abs(y - ky) <= JARAK and abs(x - kx) <= JARAK
+                   for _vv, _m, ky, kx in diterima_awal):
+                continue
+            if _tutupan_template(img2, tpl, y, x) < RESCUE_COV:
+                continue
+            diterima.append((float(v), mark, int(y), int(x)))
     th, tw = templates2["F4"].shape
     cincin = templates2["F4"] > 0.5
     keluar = []

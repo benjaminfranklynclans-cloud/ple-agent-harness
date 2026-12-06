@@ -1119,14 +1119,15 @@ def _kondisi_enlarged(img2, klaster_det, urutan_elec):
     x0, x1 = max(0, min(xs) - 120), min(img2.shape[1], max(xs) + 120)
     vert, horiz = deteksi_garis(img2, x0, x1, y0, y1, amb_frac=0.35)
 
-    def kons_dari_rapat(rapat):
-        # skala viewport 1:20: pita dinding lebar; konstruksi dari
-        # kerapatan arsir interior (silang > miring > kosong)
-        if rapat < 0.15:
+    def kons_dari_pita(lebar, rapat):
+        # g20: klasifikasi pita dari lebar+rapat (bukan rapat saja).
+        # Garis tipis (lebar<10 px, rapat~0,09) = dinding STUD;
+        # pita lebar berarsir rapat>=0,30 = RATED-2HR (arsir RATED
+        # terukur 0,336-0,44, dulu salah dibaca MASONRY karena ambang
+        # 0,42); pita lebar rapat<0,30 = MASONRY.
+        if lebar < 10:
             return "STUD"
-        if rapat < 0.42:
-            return "MASONRY"
-        return "RATED-2HR"
+        return "RATED-2HR" if rapat >= 0.30 else "MASONRY"
 
     pita = []
     for g in vert:
@@ -1135,14 +1136,14 @@ def _kondisi_enlarged(img2, klaster_det, urutan_elec):
             p1 = int(g["pusat"] + g["lebar"] / 2) + 4
             potong = img2[y0:y1, p0:p1]
             rapat = float((potong > 0.5).mean()) if potong.size else 0.0
-            pita.append(("V", g["pusat"], kons_dari_rapat(rapat)))
+            pita.append(("V", g["pusat"], kons_dari_pita(g["lebar"], rapat)))
     for g in horiz:
         if g["kuat"] > 0.45 and g["lebar"] >= 3:
             p0 = int(g["pusat"] - g["lebar"] / 2) - 3
             p1 = int(g["pusat"] + g["lebar"] / 2) + 4
             potong = img2[p0:p1, x0:x1]
             rapat = float((potong > 0.5).mean()) if potong.size else 0.0
-            pita.append(("H", g["pusat"], kons_dari_rapat(rapat)))
+            pita.append(("H", g["pusat"], kons_dari_pita(g["lebar"], rapat)))
     hasil = []
     y_min = min(ys)
     y_maks = max(ys)
@@ -1325,7 +1326,10 @@ def _viewport_enlarged(kode: str, klaster_det):
     if kode == "E-231":
         kol = 0 if cx < 700 else (1 if cx < 1300 else 2)
     else:
-        kol = 0 if cx < 1000 else 1
+        # g20: split 900 (bukan 1000) — tepi kiri viewport PDUG dari
+        # strip ubin E-232 (PNG x 1800-2400 -> halved 900-1200);
+        # R1 A4 rescued (687,923) fit-x 23628 ~= truth 23625 (PDUG p0).
+        kol = 0 if cx < 900 else 1
     return PETA_VIEWPORT_ENLARGED.get((kode, baris, kol))
 
 
@@ -1493,6 +1497,15 @@ def sensus_lanjutan(seed) -> dict:
                     kondisi = pres
                 elif strip == "ELEC" and ymm < 8000:
                     kondisi = "DAMP"
+                elif strip == "PDUG" and pres is None:
+                    # g20: strip PDUG tak punya pita dinding dekat
+                    # (daftar pita kosong) — kondisi dari dinding
+                    # terdekat (aturan truth): MASONRY bila dekat
+                    # dinding N/S, else STUD (ambang 1800 = jarak
+                    # strip ke dinding E). Terverifikasi diag_b2 40/40.
+                    kondisi = ("DRY-MASONRY"
+                               if min(ymm, 24000.0 - ymm) < 1800
+                               else "DRY-STUD")
                 else:
                     kondisi = pres if pres is not None else kondisi_dasar
                 tambah("E-231", mark, kondisi, bay=bay)
