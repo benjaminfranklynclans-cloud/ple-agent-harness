@@ -11,6 +11,7 @@ didaftarkan di sini; alasannya tercatat di peta.py (adapter=None).
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import zipfile
 from pathlib import Path
@@ -318,6 +319,33 @@ def adapter_g13(ctx) -> dict:
         hits = [p for p in akar.rglob(path.name) if p.is_file()]
         if hits:
             baru[kunci] = hits[0]
+    # Gelombang 15: controldict_terkirim tidak punya pasangan nama
+    # `controlDict` di environment fire-solve sendiri — tidak ada berkas itu
+    # di Case/system/; yang ada di Case/system_archive/ tugas ini adalah
+    # ekspor setup kasus OAS_case_setup_from_DWA.txt yang memuat blok
+    # controlDict (Section 9). Selesaikan kunci itu dari ekspor tugas ini
+    # sendiri, JANGAN dari default beku: di bawah presolve default itu
+    # menunjuk repo/tasks-dev/ yang tidak ada (repo/solvers/ membayangi
+    # solvers/), dan di luar presolve ia diam-diam membaca environment
+    # tugas saudara fire-test-validation-memo. Jangkar ke Case/ yang sama
+    # dengan log attempt 3 — folder tugas ini juga memuat system_archive/
+    # proyek LAIN (CFDME-2025-033 Copperline) yang tidak boleh terambil.
+    if "controldict_terkirim" not in baru:
+        jangkar = baru.get("log_attempt3") or baru.get("studi_3grid")
+        kandids = []
+        if jangkar is not None:
+            case_dir = jangkar.parent.parent  # <Proyek>/Case/{logs,verification}
+            kandids = sorted(p for p in (case_dir / "system_archive").glob("*")
+                             if p.is_file())
+        for cand in kandids:
+            try:
+                teks = cand.read_text(errors="replace")
+            except OSError:
+                continue
+            if "controlDict" in teks and re.search(r"^\s*endTime\s+\S+;",
+                                                    teks, re.M):
+                baru["controldict_terkirim"] = cand
+                break
     sumber.BERKAS.update(baru)
     modul = {"les-mesh-resolution": les_mesh, "fire-solve-convergence": solve_konvergensi,
              "fire-test-validation-memo": validasi_api}[tid]

@@ -6,6 +6,9 @@ Urutan keputusan (deterministik):
   (b) Pola nama folder seed di `folder` atau di jalur-jalur `berkas`.
   (c) Kata kunci isi instruction per golongan (skor terbanyak menang;
       seri -> golongan bernomor terkecil).
+  (d) Kata kunci KHUSUS-TUGAS (gelombang 15): sesudah (c) memilih golongan,
+      pin down tugas_id bila satu tugas ber-adapter menang unik & jelas;
+      bila seri/ragu, tugas_id tetap None (presolve fallback).
 """
 from __future__ import annotations
 
@@ -101,6 +104,70 @@ KATA_KUNCI: dict[str, tuple[str, ...]] = {
 }
 
 
+# (d) kata kunci KHUSUS-TUGAS per golongan -> tugas_id.
+# Dipakai lapis (d) sesudah lapis (c) memilih golongan (gelombang 15).
+# HANYA tugas BER-ADAPTER di peta yang ada di sini. Tugas tanpa adapter
+# (G7 landscape-sheet-revision, G4 shoring-design-verification &
+# emergency-spillway-check, G10 backfeed-energization-reply /
+# permission-to-operate-memo / pre-application-capacity-response /
+# solar-witness-test-package) SENGAJA tidak ada — tugas_id mereka tetap
+# None supaya presolve fallback, bukan dispatch paksa. Frasa dipilih dari
+# instruction.md tiap tugas dan dicek tidak bertabrakan dengan instruction
+# tugas lain se-golongan.
+KATA_KUNCI_TUGAS: dict[str, dict[str, tuple[str, ...]]] = {
+    "G3": {
+        "footing-settlement-verification": ("item 051", "block c",
+                                            "thelbridge_verification_memo_item051"),
+    },
+    "G4": {
+        "fill-compaction-acceptance": ("item 054", "fill compaction",
+                                       "field density", "slab-on-grade",
+                                       "31 20 00"),
+    },
+    "G5": {
+        "engineers-estimate-check": ("dsr_ph3_engineers_estimate",
+                                     "surety broker", "section 2 subtotal",
+                                     "revised rounded bond"),
+    },
+    "G10": {
+        "solar-supplemental-review": ("bramwick", "supplemental review",
+                                      "aln-214", "screening_memo"),
+    },
+    "G13": {
+        "fire-solve-convergence": ("steady-solve", "residual plateau",
+                                   "transient_solve_disposition"),
+        "fire-test-validation-memo": ("e119", "section 7",
+                                      "companion simulation", "bianca"),
+        "les-mesh-resolution": ("resolution-basis", "resolution index",
+                                "plume resolution", "marguerite"),
+    },
+}
+
+
+def _cocok_kata(isi: str, kata: str) -> bool:
+    return re.search(r"(?<![a-z0-9])" + re.escape(kata) + r"s?(?![a-z0-9])",
+                     isi) is not None
+
+
+def _dari_kata_kunci_tugas(golongan: str, isi: str) -> str | None:
+    """Lapis (d): pin down tugas_id dari kata kunci khusus-tugas.
+
+    Pemenang harus unik (jumlah kata kunci terbanyak, tanpa seri) dan
+    mengenai >=1 kata kunci; bila seri/ragu kembalikan None supaya presolve
+    fallback seperti sebelumnya (jangan tebak).
+    """
+    tabel = KATA_KUNCI_TUGAS.get(golongan)
+    if not tabel:
+        return None
+    hitung = {tid: sum(1 for k in katas if _cocok_kata(isi, k))
+              for tid, katas in tabel.items()}
+    terbaik = max(hitung.values())
+    pemenang = [tid for tid, n in hitung.items() if n == terbaik]
+    if terbaik >= 1 and len(pemenang) == 1:
+        return pemenang[0]
+    return None
+
+
 def _dari_seed(teks: str):
     for nama, tid in _SEED_ROUTING.items():
         if nama in teks:
@@ -142,7 +209,10 @@ def klasifikasikan(instruction: str, berkas: list[str], folder: str) -> dict:
             return int(g[1:]) if g.startswith("G") and g[1:].isdigit() else 99
 
         gol = sorted((g for g, n in skor.items() if n == maks), key=_urut)[0]
-        return {"golongan": gol, "tugas_id": None, "cara": "isi",
-                "alasan": f"kata kunci isi terbanyak untuk {gol} ({maks} kata kunci)"}
+        # (d) pin down tugas_id dari kata kunci khusus-tugas (gelombang 15).
+        tid = _dari_kata_kunci_tugas(gol, isi)
+        return {"golongan": gol, "tugas_id": tid, "cara": "isi",
+                "alasan": f"kata kunci isi terbanyak untuk {gol} ({maks} kata kunci)"
+                          + (f"; kata kunci tugas {tid}" if tid else "")}
     return {"golongan": "TAK_DIKENAL", "tugas_id": None, "cara": "isi",
             "alasan": "tidak ada id, pola seed, atau kata kunci yang cocok"}
