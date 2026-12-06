@@ -104,6 +104,17 @@ def baca_reflektansi(path: Path) -> dict[str, tuple[float, float, float]]:
     return out
 
 
+def baca_gen1(path: Path) -> dict[str, float | str]:
+    """GEN-1: rating standby kW/kVA + model, dari lembar data pabrikan."""
+    t = _teks_pdf(path)
+    m = re.search(r"Rating,\s*standby\s+(\d+(?:\.\d+)?)\s*kW\s*/\s*(\d+(?:\.\d+)?)\s*kVA", t)
+    model = re.search(r"Model\s+(CP-[\w-]+)", t)
+    if m is None:
+        raise ValueError(f"rating GEN-1 tidak terbaca di {path}")
+    return {"kw": float(m.group(1)), "kva": float(m.group(2)),
+            "model": model.group(1) if model else ""}
+
+
 def baca_trafo_kering(path: Path) -> dict[str, dict]:
     """Tabel 1 SCB-01: trafo kering -> kva, z_pct, xr."""
     out = {}

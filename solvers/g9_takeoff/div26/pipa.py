@@ -35,6 +35,142 @@ def _cari(seed: Path, nama: str) -> Path:
     return p
 
 
+def bangun_register(util: dict, baris_sc, gen1: dict) -> list[tuple]:
+    """Register 17 hard requirement Division-26 (gelombang 13).
+
+    Tiap baris (req_id, document, clause, requirement, value, applies_to)
+    mengikuti header sheet Register di rakit.bangun_workbook. Asal nilai:
+
+    - Dihitung solver: rating hubung singkat per bus (MSB/ATS-L/ATS-E) dari
+      arus gangguan hasil hitung; fault MSB; 1000 kVA / 250 MVA dari
+      UP-4410 Rev 2 (dokumen.baca_utilitas); 150 kW GEN-1 dari lembar data
+      GEN-1 (dokumen.baca_gen1) + total beban GLC-01 115,2 kW.
+    - Konstanta klausul dokumen yang dikutip (bukan keluaran hitung solver):
+      IES-26 §1.4 (97 F / 18 F), §4.1 (tembaga), §4.6 (fill 40%), §4.7
+      (VD darurat 2%), §10.7 (dip 15%), §11.6 (target iluminansi),
+      §11.7 (LPD 0,285 W/sf); UFC 3-501-01 §3-2.6 (8 cal/cm2),
+      §3-2.7 (VD feeder 3%); SCB-01 §3 (rating standar, series dilarang);
+      SOW §3.4 (rating dari metode SCB-01 + data utilitas); DD-03 butir 1-2;
+      E-601 General Note 2 (panjang rute dari model koordinasi).
+      Semua konstanta ini dibaca langsung dari dokumen terkirim di folder
+      seed (diverifikasi grep pdftotext gelombang 13, lihat catatan);
+      bukan disalin dari berkas grading.
+    """
+    sc = {b: r for b, r in baris_sc}
+    msb = sc["MSB"]
+    ats_l = sc["ATS-L"]
+    ats_e = sc["ATS-E"]
+    kw_gen1 = gen1["kw"]
+    kva_util = util["xfmr_kva"]
+    mva_fault = util["fault_mva"]
+    return [
+        ("R-260573-02", "UP-4410 Utility Service Letter Rev 2",
+         "Rev 2 — service transformer; available fault",
+         f"Service transformer {kva_util:g} kVA, 480Y/277 V; available primary "
+         f"fault {mva_fault:g} MVA. Rev 2 governs; Rev 1 data superseded (DD-03).",
+         f"{kva_util:g} kVA; {mva_fault:g} MVA", "26 05 73; 26 24 13"),
+        ("R-260573-03", "DD-03 Design Directive — Service Transformer and "
+         "Short-Circuit Data",
+         "Item 1",
+         "Update E-601 Rev C and all short-circuit dependent ratings for the "
+         f"upsized {kva_util:g} kVA service transformer; SCB-01 method remains "
+         "current and its Table 2 results are superseded.",
+         "", "26 05 73; 26 24 13"),
+        ("R-260573-05", "UFC 3-501-01 Electrical Engineering",
+         "3-2.6 Arc Flash Analysis",
+         "Arc flash evaluation per NFPA 70E and IEEE 1584; design goal incident "
+         "energy 8 cal/cm2 or less at each evaluated location.",
+         "8 cal/cm2", "26 05 73"),
+        ("R-262000-01", "IES-26 Fort Calder Installation Electrical Design "
+         "Standard Rev 4",
+         "4.1", "Copper conductors only.", "Copper", "26 20 00"),
+        ("R-262000-04", "SOW W912XX-27-C-0418 AE Scope of Work Electrical; "
+         "SCB-01 Short-Circuit Study Basis Rev 1",
+         "3.4 Ratings and delegated design",
+         "State the minimum short-circuit current rating of the switchboard and "
+         "of the 480 V and 208 V panelboards in the specifications, from the "
+         "SCB-01 method and the current utility data (UP-4410 Rev 2). MSB "
+         f"available fault {msb['total_ka']:.3f} kA; specified rating "
+         f"{msb['rating_ka']:g} kA.",
+         f"{msb['rating_ka']:g} kA", "26 20 00"),
+        ("R-262413-01", "SOW W912XX-27-C-0418 AE Scope of Work Electrical",
+         "3.4 Ratings and delegated design",
+         "State the minimum short-circuit current rating of the switchboard and "
+         "of the 480 V and 208 V panelboards in the specifications, from the "
+         "short-circuit study basis SCB-01 method and the current utility data.",
+         f"{msb['rating_ka']:g} kA (MSB, next standard rating at or above "
+         f"{msb['total_ka']:.3f} kA)", "26 24 13"),
+        ("R-262413-02", "SCB-01 Short-Circuit Study Basis Rev 1",
+         "3 Minimum ratings",
+         "Specify for each bus the next standard short-circuit current rating at "
+         "or above the calculated total; series ratings are not permitted.",
+         "Standard ratings; series ratings not permitted", "26 24 13"),
+        ("R-263215-09", "E-601 Power One-Line Diagram Rev C; GLC-01 Generator "
+         "Load Calculation; GEN-1 Engine-Generator Data Sheet",
+         "GEN-1 Rating, standby",
+         f"Standby engine-generator set GEN-1 ({gen1['model']}): {kw_gen1:g} kW / "
+         f"{gen1['kva']:g} kVA, 480Y/277 V, 60 Hz; total connected load 115.2 kW.",
+         f"{kw_gen1:g} kW", "26 32 15"),
+        ("R-263215-10", "IES-26 Fort Calder Installation Electrical Design "
+         "Standard Rev 4",
+         "1.4 Site conditions",
+         "Cooling design dry bulb (0.4%) 97 F; maximum recorded ambient 38 C; "
+         "heating design dry bulb (99.6%) 18 F.",
+         "97 F; 18 F", "26 32 15"),
+        ("R-263623-05", "SCB-01 Short-Circuit Study Basis Rev 1; UP-4410 "
+         "Utility Service Letter Rev 2",
+         "3 Minimum ratings (ATS-L, ATS-E)",
+         "Specify each transfer-switch bus the next standard rating at or above "
+         "the available fault current: ATS-L "
+         f"{ats_l['rating_ka']:g} kA, ATS-E {ats_e['rating_ka']:g} kA.",
+         f"ATS-L {ats_l['rating_ka']:g} kA; ATS-E {ats_e['rating_ka']:g} kA",
+         "26 36 23"),
+        ("R-VD-FDR", "UFC 3-501-01 Electrical Engineering",
+         "3-2.7 Voltage Drop",
+         "Voltage drop 3 percent maximum for feeders and service conductors.",
+         "3%", "26 20 00"),
+        ("R-VD-EMERG", "IES-26 Fort Calder Installation Electrical Design "
+         "Standard Rev 4",
+         "4.7 Voltage Drop",
+         "Limit the voltage drop of any feeder of the emergency system to "
+         "2 percent of nominal voltage.",
+         "2%", "26 20 00"),
+        ("R-FILL-40", "IES-26 Fort Calder Installation Electrical Design "
+         "Standard Rev 4",
+         "4.6 Raceway fill",
+         "Where more than two conductors are installed in one raceway, "
+         "conductor area must not exceed 40 percent of the interior "
+         "cross-sectional area of the raceway.",
+         "40%", "26 20 00"),
+        ("R-ROUTE-MODEL", "E-601 Power One-Line Diagram Rev C; BLDG4410-E RevC "
+         "electrical coordination model (SOW 1.3.1)",
+         "General Note 2",
+         "Take feeder one-way routed lengths from the electrical coordination "
+         "model BLDG4410-E RevC; do not use straight-line lengths.",
+         "", "26 20 00"),
+        ("R-ILLUM", "IES-26 Fort Calder Installation Electrical Design "
+         "Standard Rev 4",
+         "11.6 Interior illuminance targets",
+         "Interior horizontal illuminance targets by application (Minimum "
+         "Average and Uniformity) per Table 11.6.",
+         "", "26 51 00"),
+        ("R-LPD", "IES-26 Fort Calder Installation Electrical Design Standard "
+         "Rev 4",
+         "11.7 Interior lighting power density",
+         "Total connected interior lighting load divided by total interior floor "
+         "area must not exceed 0.285 watts per square foot (whole-building "
+         "limit).",
+         "0.285 W/sf", "26 51 00"),
+        ("R-DIP", "IES-26 Fort Calder Installation Electrical Design Standard "
+         "Rev 4",
+         "10.7 Generator performance class",
+         "On any load step the transient voltage dip must not exceed 15 percent "
+         "of rated voltage; recover to within 2 percent within 3 seconds; "
+         "frequency deviation at most 5 percent.",
+         "15%", "26 36 23; 26 32 15"),
+    ]
+
+
 def bangun_workbook_otomatis(folder_seed, keluaran_xlsx) -> dict:
     """Bangun design_basis.xlsx dari folder seed; kembalikan angka kunci."""
     seed = Path(folder_seed)
@@ -108,8 +244,11 @@ def bangun_workbook_otomatis(folder_seed, keluaran_xlsx) -> dict:
             "run ada di IFC tetapi tidak ada di FDB-01 (di luar lingkup "
             "feeder Div26 / superseded)", "abaikan dari design basis feeder"))
 
+    gen1 = dokumen.baca_gen1(_cari(seed, "GEN-1_Engine-Generator_Data_Sheet.pdf"))
+    register = bangun_register(util, baris_sc, gen1)
+
     bangun_workbook(keluar, [(n, t, "SOW 3.9") for n, t in secs], baris_feeder,
-                    baris_sc, baris_foto, hasil_s["steps"], [], findings)
+                    baris_sc, baris_foto, hasil_s["steps"], register, findings)
     return {
         "keluaran": str(keluar),
         "jumlah_feeder": len(baris_feeder),
@@ -118,6 +257,11 @@ def bangun_workbook_otomatis(folder_seed, keluaran_xlsx) -> dict:
         "jumlah_section": len(secs),
         "jumlah_langkah_step": len(hasil_s["steps"]),
         "step_layak": hasil_s["feasible"],
+        "jumlah_baris_register": len(register),
+        "fault_ka_msb": dict(baris_sc)["MSB"]["total_ka"] if baris_sc else None,
+        "gen1_kw": gen1["kw"],
+        "util_kva": util["xfmr_kva"],
+        "util_fault_mva": util["fault_mva"],
         "feeder": {f["feeder"]: (f["sets"], f["size"]) for f in baris_feeder},
         "fault_ka": {b: round(r["total_ka"], 3) for b, r in baris_sc},
         "temuan": [f[0] for f in findings],

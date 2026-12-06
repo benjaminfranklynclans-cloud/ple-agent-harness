@@ -79,6 +79,7 @@ def adapter_div26_baru(ctx) -> dict:
         "jumlah_section": r["jumlah_section"],
         "jumlah_langkah_step": r["jumlah_langkah_step"],
         "step_layak": r["step_layak"],
+        "jumlah_baris_register": r["jumlah_baris_register"],
         "fault_ka_msb": r["fault_ka"].get("MSB"),
         "temuan": r["temuan"],
     }
