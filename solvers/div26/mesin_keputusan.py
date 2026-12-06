@@ -28,6 +28,11 @@ Jenis operasi:
   ``startswith`` | ``contains``. Dipakai untuk kalimat sisip (``require``)
   dan blanko yang berdiri sendiri sebagai satu paragraf.
 - ``del_para`` — hapus SATU paragraf yang cocok dengan ``match``.
+- ``del_empty`` — hapus SEMUA paragraf yang teksnya kosong (dipakai
+  sesudah ``replace`` dengan ``new`` kosong yang mengosongkan paragraf
+  duplikat identik — mesin tidak bisa membedakan salinan identik, jadi
+  salinan yang dikosongkan dibersihkan di akhir, bukan dibiarkan jadi
+  baris kosong di docx).
 - ``assert_clean`` — gagal bila masih ada bracket (rekursif, lihat
   :mod:`bracket`) atau blanko ``_____`` di paragraf mana pun. Sapuan akhir
   sebelum docx dibangun.
@@ -107,6 +112,10 @@ def apply_keputusan(
             i = _find_one(paras, op["match"], tag)
             del paras[i]
             log.append(f"{tag}: hapus paragraf {i}")
+        elif kind == "del_empty":
+            n = len(paras)
+            paras = [(k, t) for k, t in paras if t.strip() != ""]
+            log.append(f"{tag}: hapus {n - len(paras)} paragraf kosong")
         elif kind == "assert_clean":
             left: list[str] = []
             for _, t in paras:

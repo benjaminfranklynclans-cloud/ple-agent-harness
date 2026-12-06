@@ -73,6 +73,17 @@ def test_keputusan_set_para_gagal_bila_bukan_satu():
              "new": "b", "tag": "s"}]})
 
 
+def test_keputusan_del_empty_hanya_kosong():
+    """del_empty (baru gelombang 19, 26 20 00): hapus semua paragraf kosong,
+    jangan sentuh paragraf berisi — termasuk yang hanya spasi."""
+    paras = [("txt", "a"), ("li", ""), ("txt", "   "), ("txt", "b"), ("li", "")]
+    out, log = apply_keputusan(paras, {"operations": [
+        {"op": "del_empty", "tag": "e"}]})
+    assert out == [("txt", "a"), ("txt", "b")]
+    assert "3" in log[0]
+
+
+
 def test_render_260573_jumlah_paragraf():
     from solvers.div26.paths import default_grading_root
 
