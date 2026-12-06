@@ -174,28 +174,21 @@ def adapter_g1(ctx) -> dict:
 
 # ------------------------------------------------------------- G2 sebagian
 def adapter_g2(ctx) -> dict:
-    from solvers.g2_eor.register import baca_register
-    from solvers.g2_eor.tarif import baca_tarif_xlsx
+    from solvers.g2_eor.kerangka import bangun_kerangka
     akar, seed, tmp = ctx["akar"], ctx["info"]["seed"], ctx["tmp"]
     sd = _seed_dir(akar, seed)
     if sd is None:
         raise FileNotFoundError(f"folder seed {seed} tidak ditemukan")
     proyek = sd / "project" if (sd / "project").is_dir() else sd
-    register = baca_register(proyek)
-    tarif_path = next(proyek.rglob("production_rate_schedule.xlsx"), None)
-    tarif = baca_tarif_xlsx(tarif_path) if tarif_path else {}
-    angka = {"jumlah_komentar_register": len(register) if hasattr(register, "__len__") else None,
-             "jumlah_baris_tarif": len(tarif) if hasattr(tarif, "__len__") else None}
-    zp = _zip_dari(tmp, "submission.zip", {
-        "register.json": json.dumps(register, default=str, indent=1)[:2_000_000],
-        "design_basis.md": _md_angka("Register EOR (solver G2)", angka),
-    })
+    hasil = bangun_kerangka(proyek)
+    zp = _zip_dari(tmp, "submission.zip", hasil["files"])
     rt = ctx["info"]["deliverable"][0]
-    return {"berkas": [(rt, zp)], "angka_kunci": angka,
-            "gerbang_izin": GERBANG["G2"], "status": "sebagian",
-            "galat": "optimasi biaya per paket (KonteksPaket di tes) butuh konteks "
-                     "keputusan per paket yang dirakit manual di tes; zip hanya "
-                     "memuat register hasil cerna solver"}
+    return {"berkas": [(rt, zp)], "angka_kunci": hasil["angka"],
+            "gerbang_izin": GERBANG["G2"], "status": "tertulis",
+            "galat": "kerangka deterministik gelombang 13: 7 berkas; PRIMARY_VIEW, "
+                     "closure graf callout, dan pilihan optimizer atas 8 komentar "
+                     "preferensial adalah jatah model di runtime "
+                     "(lihat design_basis.md)"}
 
 
 # ------------------------------------------------------------- G4 sebagian (fill)
