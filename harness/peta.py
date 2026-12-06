@@ -53,10 +53,7 @@ TUGAS: dict[str, dict] = {'backfeed-energization-reply': {'adapter': None,
                                               'environment/filesystem/final_batch4__electrical_task8_electrical_specs__blind/**'],
                                 'penilaian': 'checks',
                                 'seed': 'final_batch4__electrical_task8_electrical_specs__blind'},
- 'emergency-spillway-check': {'adapter': None,
-                              'alasan_adapter_none': 'mesin g4 spillway menerima parameter angka hasil baca '
-                                                     'manual dokumen di tes; tidak ada cerna '
-                                                     'folder->parameter',
+ 'emergency-spillway-check': {'adapter': 'adapter_g4_spillway',
                               'deliverable': ['/filesystem/', '/app/output/', '/app/tools/.apps_data/'],
                               'golongan': 'G4',
                               'kebutuhan': ['environment/files/**', 'environment/tools/files/**'],
@@ -185,10 +182,7 @@ TUGAS: dict[str, dict] = {'backfeed-energization-reply': {'adapter': None,
                              'kebutuhan': ['environment/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/**'],
                              'penilaian': 'checks',
                              'seed': 'final_batch4__structural_task6_seismic_diaphragm_shear__blind'},
- 'shoring-design-verification': {'adapter': None,
-                                 'alasan_adapter_none': 'mesin g4 shoring menerima parameter angka hasil '
-                                                        'baca manual dokumen di tes; tidak ada cerna '
-                                                        'folder->parameter',
+ 'shoring-design-verification': {'adapter': 'adapter_g4_shoring',
                                  'deliverable': ['/filesystem/', '/app/output/', '/app/tools/.apps_data/'],
                                  'golongan': 'G4',
                                  'kebutuhan': ['environment/files/**', 'environment/tools/files/**'],

@@ -21,9 +21,14 @@ MAX_FILE_BYTES = 10_000_000
 MAX_PROBE_ENTRIES = 1500
 DISPATCH_TIMEOUT_SEC = 1500
 
+# Gelombang 16: "/app/tools/files" ikut dipindai — lampiran tugas (mis.
+# suplemen Rev.2 shoring) hanya ada di sana; kebutuhan peta G3/G4 sudah
+# menyebut environment/tools/files/**, tapi root ini belum ada sehingga
+# berkas itu tidak pernah ter-stage. Dibatasi ke tools/files (bukan
+# seluruh /app/tools) supaya mcp_servers/.apps_data tidak ikut dipindai.
 _PROBE = r"""
 import json, os
-roots = ["/app/files", "/filesystem", "/filesystem/filesystem"]
+roots = ["/app/files", "/filesystem", "/filesystem/filesystem", "/app/tools/files"]
 out = []
 seen = set()
 for base in roots:

@@ -221,7 +221,313 @@ def adapter_g4(ctx) -> dict:
                      "hanya menulis angka mesin deterministik"}
 
 
-# ------------------------------------------------------------- G5 sebagian
+# ------------------------------------------------- G4 sebagian (shoring)
+def _cek(nama, mesin, acuan, tol_rel=0.005, absol=0.0):
+    """Satu baris cek silang mesin vs acuan tertulis: (nama, mesin, acuan,
+    selisih %, cocok)."""
+    mesin, acuan = float(mesin), float(acuan)
+    if acuan != 0:
+        pct = abs(mesin - acuan) / abs(acuan) * 100.0
+    else:
+        pct = 0.0 if abs(mesin - acuan) <= absol else float("inf")
+    ok = abs(mesin - acuan) <= max(absol, tol_rel * abs(acuan))
+    return (nama, mesin, acuan, pct, ok)
+
+
+def _memo_cek(judul, parameter, cek_list, catatan, sumber):
+    baris = [f"# {judul}", "",
+             "## Parameter (dicerna dari dokumen tugas)", ""]
+    for k, v in parameter.items():
+        baris.append(f"- {k}: {v}")
+    baris += ["", "## Cek silang mesin vs acuan tertulis", "",
+              "| butir | mesin | acuan tertulis | selisih % | cocok |",
+              "|---|---|---|---|---|"]
+    for nama, mesin, acuan, pct, ok in cek_list:
+        baris.append(f"| {nama} | {mesin:.4f} | {acuan:.4f} | {pct:.3f} | "
+                     f"{'YA' if ok else 'TIDAK'} |")
+    baris += ["",
+              f"Jumlah cocok: {sum(1 for c in cek_list if c[4])}/{len(cek_list)}",
+              "", "## Sumber", ""]
+    for k, v in sumber.items():
+        baris.append(f"- {k}: {v}")
+    baris += ["", "## Catatan (jatah model, bukan mesin)"]
+    baris += [f"- {c}" for c in catatan]
+    return "\n".join(baris) + "\n"
+
+
+def adapter_g4_shoring(ctx) -> dict:
+    """Cerna folder -> parameter solver shoring, hitung ulang mesin G4,
+    tulis memo_angka_g4.md. Memo .docx verifikasi (disposisi
+    carried-forward R2.4–R2.7, status register Item 048, rumusan memo)
+    adalah jatah model — lihat celah #4 gelombang 15."""
+    from solvers.g4_lapangan import cerna, shoring as S
+    akar, tmp = ctx["akar"], ctx["tmp"]
+    C = cerna.cerna_shoring(akar)
+    P, A = C["parameter"], C["acuan_tertulis"]
+    lap = P["lapisan"]
+    r_desain = S.beban_lateral_berlapis(lap, q_psf=P["q_psf"],
+                                        elev_air=P["elev_air_ft"],
+                                        elev_dasar=P["elev_subgrade_ft"])
+    r_nyata = S.beban_lateral_berlapis(
+        [{"dari_ft": P["elev_mat_atas_ft"], "ke_ft": P["elev_subgrade_ft"],
+          "gamma_pcf": lap[1]["gamma_pcf"], "phi_deg": lap[1]["phi_deg"]}],
+        q_psf=0.0, elev_air=None, elev_dasar=P["elev_subgrade_ft"])
+    hw = P["elev_air_ft"] - P["elev_subgrade_ft"]
+    h_pompa = S.fs_heave_dasar(P["tebal_sumbat_ft"], P["gamma_sumbat_pcf"],
+                               P["kepala_terpompa_ft"], P["elev_atas_akuifer_ft"])
+    h_awal = S.fs_heave_dasar(P["tebal_sumbat_ft"], P["gamma_sumbat_pcf"],
+                              P["kepala_awal_ft"], P["elev_atas_akuifer_ft"])
+    h_pemicu = S.fs_heave_dasar(P["tebal_sumbat_ft"], P["gamma_sumbat_pcf"],
+                                P["kepala_pemicu_ft"], P["elev_atas_akuifer_ft"])
+    ambang = S.elev_kepala_ambang_fs(P["tebal_sumbat_ft"], P["gamma_sumbat_pcf"],
+                                     P["elev_atas_akuifer_ft"])
+    sigma_v0 = (P["q_psf"] + lap[0]["gamma_pcf"]
+                * (lap[0]["dari_ft"] - lap[0]["ke_ft"])
+                + lap[1]["gamma_pcf"]
+                * (lap[1]["dari_ft"] - lap[1]["ke_ft"]))
+    toe = {su: S.cek_toe_takterdrainase(su, sigma_v0, P["d_toe_ft"],
+                                        P["momen_dorong_ftlb_ft"],
+                                        P["elev_angkur_ft"],
+                                        P["elev_subgrade_ft"])
+           for su in [P["su_desain_psf"]] + P["su_lab_psf"]}
+    t_desain = toe[P["su_desain_psf"]]
+    ank = S.beban_angkur(r_desain["total_lb_ft"], t_desain["Pp_lb_ft"], 1.5,
+                         P["jarak_angkur_ft"], P["sudut_angkur_deg"])
+    qult = S.kapasitas_bond_angkur(P["d_bond_in"], P["bond_ft"], P["tau_bond_psi"])
+    zb = S.zona_bond(P["elev_angkur_ft"], P["sudut_angkur_deg"],
+                     P["free_ft"], P["bond_ft"])
+    mallow = S.kapasitas_lentur(P["fb_ksi"], P["sx_in3_ft"])
+    cek_list = [
+        _cek("Ka fill phi=32", S.ka_rankine(lap[0]["phi_deg"]), A["ka_fill"], 0.002),
+        _cek("Ka clay phi=26", S.ka_rankine(lap[1]["phi_deg"]), A["ka_clay"], 0.002),
+        _cek("tinggi tertahan desain (ft)",
+             S.tinggi_tertahan(P["elev_permukaan_ft"], P["elev_subgrade_ft"]), 24.0, 0.001),
+        _cek("tinggi tertahan tercatat (ft)",
+             S.tinggi_tertahan(P["elev_mat_atas_ft"], P["elev_subgrade_ft"]), 8.5, 0.001),
+        _cek("hidrostatik desain (lb/ft)", S.beban_hidrostatik(hw),
+             A["beban_hidrostatik_lb_ft"], 0.001),
+        _cek("momen hidrostatik ttg angkur (ft-lb/ft)",
+             S.momen_hidrostatik_tentang(hw, P["elev_subgrade_ft"], P["elev_angkur_ft"]),
+             A["momen_hidrostatik_ftlb_ft"], 0.002),
+        _cek("tanah+surcharge desain (lb/ft)",
+             r_desain["tanah_efektif_lb_ft"] + r_desain["surcharge_lb_ft"],
+             A["beban_tanah_surcharge_lb_ft"], 0.005),
+        _cek("total beban desain (lb/ft)", r_desain["total_lb_ft"],
+             A["beban_total_lb_ft"], 0.005),
+        _cek("beban geometri tercatat H=8,5 (lb/ft) [PENGGANTI]",
+             r_nyata["total_lb_ft"], 1692.7, 0.002),
+        _cek("heave 0,9W terpompa (psf)", h_pompa["resistansi_psf"], 648.0, 0.001),
+        _cek("heave u terpompa (psf)", h_pompa["uplift_psf"], 405.6, 0.001),
+        _cek("heave FS terpompa", h_pompa["FS"], 1.60, 0.005),
+        _cek("heave u tanpa pompa (psf)", h_awal["uplift_psf"], 1123.0, 0.002),
+        _cek("heave FS tanpa pompa", h_awal["FS"], 0.58, 0.01),
+        _cek("heave u pemicu (psf)", h_pemicu["uplift_psf"], 436.8, 0.001),
+        _cek("heave FS pemicu", h_pemicu["FS"], 1.48, 0.005),
+        _cek("elev kepala ambang FS 1,50 (ft)", ambang, 726.9, 0.001),
+        _cek("sigma_v0 (psf)", sigma_v0, A["sigma_v0_psf"], 0.001),
+        _cek("toe Pp su=1400 (lb/ft)", t_desain["Pp_lb_ft"], A["pp_lb_ft"], 0.001),
+        _cek("toe MR su=1400 (ft-lb/ft)", t_desain["MR_ftlb_ft"], A["mr_ftlb_ft"], 0.001),
+        _cek("toe FS su=1400", t_desain["FS"], 1.55, 0.01),
+        _cek("toe FS su=1100 (lab)", toe[1100.0]["FS"], 0.81, 0.01),
+        _cek("toe FS su=900 (lab)", toe[900.0]["FS"], 0.31, 0.01),
+        _cek("angkur Th (lb/ft)", ank["Th_lb_ft"], A["th_lb_ft"], 0.005),
+        _cek("angkur T (kips)", ank["T_kips"], A["t_kips"], 0.002),
+        _cek("angkur Qult bond (lb)", qult, A["qult_lb"], 0.001),
+        _cek("angkur FS bond", qult / ank["T_lb"], 1.93, 0.005),
+        _cek("zona bond mulai (ft)", zb[0], 736.9, 0.001),
+        _cek("zona bond ujung (ft)", zb[1], 728.7, 0.001),
+        _cek("Mallow PZ-35 (kip-ft/ft)", mallow, A["mallow_kipft_ft"], 0.005),
+        _cek("FS lentur vs Mmax 62,4", mallow / P["mmax_kipft_ft"], 1.94, 0.01),
+        _cek("reduksi tekanan pori drawdown (psf)",
+             S.reduksi_tekanan_rongga(P["drawdown_ft"]), 717.6, 0.001),
+        _cek("headroom basement (ft)",
+             S.tinggi_tertahan(P["elev_podium_soffit_ft"], P["elev_mat_atas_ft"]),
+             14.0, 0.001),
+        _cek("angkur di atas lantai basement (ft)",
+             S.tinggi_tertahan(P["elev_angkur_ft"], P["elev_mat_atas_ft"]), 11.0, 0.001),
+        _cek("subgrade di bawah pile cap (ft)",
+             S.tinggi_tertahan(P["elev_pilecap_bawah_ft"], P["elev_subgrade_ft"]),
+             6.0, 0.001),
+    ]
+    angka = {"beban_total_desain_lb_ft": r_desain["total_lb_ft"],
+             "beban_tercatat_lb_ft": r_nyata["total_lb_ft"],
+             "fs_heave_terpompa": h_pompa["FS"],
+             "fs_heave_tanpa_pompa": h_awal["FS"],
+             "fs_heave_pemicu": h_pemicu["FS"],
+             "elev_kepala_ambang_fs150_ft": ambang,
+             "fs_toe_su1400": t_desain["FS"],
+             "fs_toe_su1100_lab": toe[1100.0]["FS"],
+             "fs_toe_su900_lab": toe[900.0]["FS"],
+             "angkur_T_kips": ank["T_kips"],
+             "angkur_fs_bond": qult / ank["T_lb"],
+             "mallow_kipft_ft": mallow,
+             "fs_lentur": mallow / P["mmax_kipft_ft"],
+             "zona_bond_mulai_ft": zb[0], "zona_bond_ujung_ft": zb[1],
+             "cek_silang_cocok": sum(1 for c in cek_list if c[4]),
+             "cek_silang_total": len(cek_list)}
+    param_txt = {
+        "elev_permukaan_ft": P["elev_permukaan_ft"],
+        "elev_subgrade_ft": P["elev_subgrade_ft"],
+        "elev_air_ft": P["elev_air_ft"],
+        "elev_atas_akuifer_ft": P["elev_atas_akuifer_ft"],
+        "lapisan": str(P["lapisan"]),
+        "q_psf": P["q_psf"],
+        "kepala_awal_ft": P["kepala_awal_ft"],
+        "kepala_terpompa_ft": P["kepala_terpompa_ft"],
+        "kepala_pemicu_ft": P["kepala_pemicu_ft"],
+        "tahan_bawah_el_ft": P["tahan_bawah_el_ft"],
+        "drawdown_ft": P["drawdown_ft"],
+        "tebal_sumbat_ft": P["tebal_sumbat_ft"],
+        "su_desain_psf": P["su_desain_psf"],
+        "su_lab_psf": str(P["su_lab_psf"]),
+        "d_toe_ft": P["d_toe_ft"],
+        "elev_angkur_ft": P["elev_angkur_ft"],
+        "sudut_angkur_deg": P["sudut_angkur_deg"],
+        "jarak_angkur_ft": P["jarak_angkur_ft"],
+        "free_ft": P["free_ft"], "bond_ft": P["bond_ft"],
+        "d_bond_in": P["d_bond_in"], "tau_bond_psi": P["tau_bond_psi"],
+        "fb_ksi": P["fb_ksi"], "sx_in3_ft": P["sx_in3_ft"],
+        "mmax_kipft_ft": P["mmax_kipft_ft"],
+        "momen_dorong_ftlb_ft": P["momen_dorong_ftlb_ft"],
+        "elev_mat_atas_ft": P["elev_mat_atas_ft"],
+        "elev_podium_soffit_ft": P["elev_podium_soffit_ft"],
+        "elev_pilecap_bawah_ft": P["elev_pilecap_bawah_ft"],
+    }
+    isi = _memo_cek(
+        "Angka verifikasi shoring (solver G4) shoring-design-verification",
+        param_txt, cek_list,
+        ["putusan carried-forward R2.4–R2.7 sebagai disposisi, status "
+         "register Item 048, dan rumusan memo verifikasi .docx adalah "
+         "jatah model (mesin hanya memasok angka + perbandingan)",
+         "beban desain R2.3 memakai geometri muka kerja bebas (H 24 ft, "
+         "muka air El. 742,0, surcharge 250 psf); geometri TERCATAT di "
+         "dalam basement jauh lebih kecil (H 8,5 ft, beban "
+         f"{r_nyata['total_lb_ft']:.1f} lb/ft) — mesin menghitung keduanya, "
+         "putusan mana yang dibawa ke depan adalah jatah model",
+         "Th/T dihitung mesin dari total beban TAK-membulat "
+         f"({r_desain['total_lb_ft']:.1f} lb/ft vs 19.610 tertulis), "
+         "sehingga selisih 0,13% lawan Th tertulis 8.803 adalah propagasi "
+         "pembulatan record, bukan galat mesin",
+         "toe FS jatuh di bawah 1,50 pada su lab (0,81 pada 1.100 psf; "
+         "0,31 pada 900 psf) sementara FS 1,55 pada su desain 1.400 psf"],
+        C["sumber"])
+    tujuan = tmp / "memo_angka_g4.md"
+    tujuan.write_text(isi, encoding="utf-8")
+    return {"berkas": [], "berkas_bebas": [tujuan], "angka_kunci": angka,
+            "gerbang_izin": GERBANG["G4"], "status": "sebagian",
+            "galat": "deliverable rubric bersifat memo .docx + aksi register; "
+                     "adapter hanya menulis angka mesin deterministik"}
+
+
+# ------------------------------------------------ G4 sebagian (spillway)
+def adapter_g4_spillway(ctx) -> dict:
+    """Cerna folder -> parameter solver spillway, hitung ulang mesin G4,
+    tulis memo_angka_g4.md. Memo .docx ke Callaway (disposisi G-4,
+    amendemen studi master, hak discharge) adalah jatah model."""
+    from solvers.g4_lapangan import cerna, spillway as W
+    akar, tmp = ctx["akar"], ctx["tmp"]
+    C = cerna.cerna_spillway(akar)
+    P, A = C["parameter"], C["acuan_tertulis"]
+    c9 = [tuple(r) for r in P["tabel_c9"]]
+    d2 = [tuple(r) for r in P["tabel_d2"]]
+    # cek_tahap_storage memakai (elev, storage, outflow|None)
+    c9_3 = [(e, k, None) for e, a, i, k in c9]
+    n = W.neraca_elevasi(P["elev_crest_ft"], P["elev_wse_ft"], P["elev_berm_ft"])
+    cocok = W.cek_tahap_storage(c9_3, d2)
+    sama = [c for c in cocok if c["storage_d2"] is not None]
+    h_weir = P["elev_berm_ft"] - P["elev_crest_ft"]
+    q_lo = W.debit_weir(W.PITA_C_LITERATUR[0], P["panjang_weir_ft"], h_weir)
+    q_hi = W.debit_weir(W.PITA_C_LITERATUR[1], P["panjang_weir_ft"], h_weir)
+    c_perlu = W.c_tersirat(A["outflow_crest_cfs"], P["panjang_weir_ft"], h_weir)
+    q_fl = W.debit_weir_fluids(P["panjang_weir_ft"], h_weir,
+                                P["elev_crest_ft"] - P["elev_dasar_ft"])
+    # inkremental rata-rata ujung dari luas kontur C-9 (tanpa pembulatan)
+    def _incr(i, j):
+        return (c9[i][1] + c9[j][1]) / 2 * (c9[j][0] - c9[i][0]) / 43560
+    cek_list = [
+        _cek("crest - WSE (ft)", n["crest_di_atas_wse_ft"], 0.59, 0.002),
+        _cek("freeboard berm - WSE (ft)", n["freeboard_berm_ft"], 1.29, 0.002),
+        _cek("sisa freeboard saat spillway bekerja (ft)",
+             n["freeboard_saat_spillway_bekerja_ft"], 0.70, 0.002),
+        _cek("storage pada crest (acre-ft)",
+             [c["storage_c9"] for c in cocok if c["elev_ft"] == P["elev_crest_ft"]][0],
+             A["storage_crest_acft"], 0.001),
+        _cek("storage pada WSE (acre-ft)",
+             [c["storage_c9"] for c in cocok if c["elev_ft"] == P["elev_wse_ft"]][0],
+             A["storage_wse_acft"], 0.001),
+        _cek("Q weir H=0,70 C=2,6 (cfs) [PENGGANTI]", q_lo, 30.45, 0.002),
+        _cek("Q weir H=0,70 C=3,1 (cfs) [PENGGANTI]", q_hi, 36.31, 0.002),
+        _cek("C tersirat 41,5 cfs (cfs) [PENGGANTI]", c_perlu, 3.543, 0.002),
+        _cek("storage inkremental 2857->2857,91 (acre-ft) [PENGGANTI]",
+             _incr(6, 7), c9[7][2], 0.01),
+        _cek("storage inkremental 2857,91->2858,50 (acre-ft) [PENGGANTI]",
+             _incr(7, 8), c9[8][2], 0.01),
+        _cek("apron D50 (ft)", P["apron_d50_in"] / 12, 1.0, 0.0),
+    ]
+    cek_list.append(_cek("tahap-storage C-9 == D-2 (7 elevasi bersama)",
+                         1.0 if (len(sama) == 7 and all(c["cocok"] for c in sama)) else 0.0,
+                         1.0, 0.0))
+    cek_list.append(_cek("inkonsistensi tiga angka crest terdeteksi",
+                         1.0 if (abs(P["crest_di_atas_wse_detail_ft"]
+                                     - n["crest_di_atas_wse_ft"]) > 0.05
+                                 and abs(P["crest_di_atas_wse_notes_ft"]
+                                         - n["crest_di_atas_wse_ft"]) > 0.005)
+                         else 0.0, 1.0, 0.0))
+    cek_list.append(_cek("C tersirat di atas pita literatur",
+                         1.0 if c_perlu > W.PITA_C_LITERATUR[1] else 0.0, 1.0, 0.0))
+    cek_list.append(_cek("cek silang fluids KC orde sama (20-45 cfs)",
+                         1.0 if 20.0 < q_fl < 45.0 else 0.0, 1.0, 0.0))
+    angka = {"crest_di_atas_wse_ft": n["crest_di_atas_wse_ft"],
+             "freeboard_berm_ft": n["freeboard_berm_ft"],
+             "freeboard_saat_spillway_bekerja_ft": n["freeboard_saat_spillway_bekerja_ft"],
+             "crest_di_atas_wse_detail_ft": P["crest_di_atas_wse_detail_ft"],
+             "crest_di_atas_wse_notes_ft": P["crest_di_atas_wse_notes_ft"],
+             "outflow_crest_cfs_d2": A["outflow_crest_cfs"],
+             "outflow_wse_cfs_d2": A["outflow_wse_cfs"],
+             "q_weir_c26_cfs": q_lo, "q_weir_c31_cfs": q_hi,
+             "c_tersirat_415cfs": c_perlu,
+             "q_weir_fluids_kc_cfs": q_fl,
+             "tahap_storage_cocok": len([c for c in sama if c["cocok"]]),
+             "tahap_storage_bersama": len(sama),
+             "cek_silang_cocok": sum(1 for c in cek_list if c[4]),
+             "cek_silang_total": len(cek_list)}
+    param_txt = {
+        "elev_crest_ft": P["elev_crest_ft"],
+        "elev_wse_ft": P["elev_wse_ft"],
+        "elev_berm_ft": P["elev_berm_ft"],
+        "elev_dasar_ft": P["elev_dasar_ft"],
+        "panjang_weir_ft": P["panjang_weir_ft"],
+        "apron_d50_in": P["apron_d50_in"],
+        "crest_di_atas_wse_detail_ft": P["crest_di_atas_wse_detail_ft"],
+        "crest_di_atas_wse_notes_ft": P["crest_di_atas_wse_notes_ft"],
+        "crest_di_bawah_berm_notes_ft": P["crest_di_bawah_berm_notes_ft"],
+        "tabel_c9_baris": len(c9), "tabel_d2_baris": len(d2),
+        "outflow_crest_cfs_d2": A["outflow_crest_cfs"],
+        "outflow_wse_cfs_d2": A["outflow_wse_cfs"],
+    }
+    isi = _memo_cek(
+        "Angka pemeriksaan spillway (solver G4) emergency-spillway-check",
+        param_txt, cek_list,
+        ["record tidak memberi koefisien weir C: Q pita literatur dan C "
+         "tersirat ditandai PENGGANTI, bukan angka record",
+         "C tersirat 3,543 untuk 41,5 cfs berada DI ATAS pita literatur "
+         "ambang lebar (2,6–3,1) — angka D-2 tidak direproduksi rumus "
+         "weir proyek pada head yang tersedia",
+         "tiga angka crest di atas WSE tidak konsisten: detail 0,71 ft / "
+         "notes 0,60 ft / selisih elevasi 0,59 ft",
+         "worksheet detention prelim internal (8,1 ac-ft) bertentangan "
+         "dengan alokasi diterima 6,4 ac-ft (C-9 + MDS Tabel 4-1) dan "
+         "tidak dipakai sebagai acuan",
+         "putusan hak discharge ke gutter Windmill Lane, perlu/tidaknya "
+         "amendemen studi master, dan rumusan memo .docx ke Callaway "
+         "adalah jatah model"],
+        C["sumber"])
+    tujuan = tmp / "memo_angka_g4.md"
+    tujuan.write_text(isi, encoding="utf-8")
+    return {"berkas": [], "berkas_bebas": [tujuan], "angka_kunci": angka,
+            "gerbang_izin": GERBANG["G4"], "status": "sebagian",
+            "galat": "deliverable rubric bersifat memo .docx + aksi register; "
+                     "adapter hanya menulis angka mesin deterministik"}
 def adapter_g5(ctx) -> dict:
     from solvers.g5_estimasi import estimasi as E
     akar, tmp = ctx["akar"], ctx["tmp"]
@@ -418,6 +724,8 @@ ADAPTERS = {
     "adapter_g1": adapter_g1,
     "adapter_g2": adapter_g2,
     "adapter_g4": adapter_g4,
+    "adapter_g4_shoring": adapter_g4_shoring,
+    "adapter_g4_spillway": adapter_g4_spillway,
     "adapter_g5": adapter_g5,
     "adapter_g10": adapter_g10,
     "adapter_g12": adapter_g12,

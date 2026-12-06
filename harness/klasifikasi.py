@@ -107,13 +107,13 @@ KATA_KUNCI: dict[str, tuple[str, ...]] = {
 # (d) kata kunci KHUSUS-TUGAS per golongan -> tugas_id.
 # Dipakai lapis (d) sesudah lapis (c) memilih golongan (gelombang 15).
 # HANYA tugas BER-ADAPTER di peta yang ada di sini. Tugas tanpa adapter
-# (G7 landscape-sheet-revision, G4 shoring-design-verification &
-# emergency-spillway-check, G10 backfeed-energization-reply /
+# (G7 landscape-sheet-revision, G10 backfeed-energization-reply /
 # permission-to-operate-memo / pre-application-capacity-response /
 # solar-witness-test-package) SENGAJA tidak ada — tugas_id mereka tetap
 # None supaya presolve fallback, bukan dispatch paksa. Frasa dipilih dari
 # instruction.md tiap tugas dan dicek tidak bertabrakan dengan instruction
-# tugas lain se-golongan.
+# tugas lain se-golongan (gelombang 16: G4 kini lengkap — fill 5/5,
+# shoring 4/4, spillway 4/4, silang 0 di semua pasangan).
 KATA_KUNCI_TUGAS: dict[str, dict[str, tuple[str, ...]]] = {
     "G3": {
         "footing-settlement-verification": ("item 051", "block c",
@@ -123,6 +123,10 @@ KATA_KUNCI_TUGAS: dict[str, dict[str, tuple[str, ...]]] = {
         "fill-compaction-acceptance": ("item 054", "fill compaction",
                                        "field density", "slab-on-grade",
                                        "31 20 00"),
+        "shoring-design-verification": ("item 048", "kesterline", "block b",
+                                        "thelbridge_verification_memo_item048"),
+        "emergency-spillway-check": ("g-4", "c-9", "callaway",
+                                     "emergency spillway"),
     },
     "G5": {
         "engineers-estimate-check": ("dsr_ph3_engineers_estimate",
