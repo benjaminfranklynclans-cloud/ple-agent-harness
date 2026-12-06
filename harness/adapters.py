@@ -372,9 +372,11 @@ from .adapters_g1 import adapter_g1_baru
 from .adapters_g12 import adapter_g12_baru
 from .adapters_g3 import adapter_g3
 from .adapters_g8 import adapter_g8
+from .adapters_frame import adapter_frame
 from .adapters_g9 import adapter_div26_baru, adapter_g9
 
 ADAPTERS = {
+    "adapter_frame": adapter_frame,
     "adapter_g1_baru": adapter_g1_baru,
     "adapter_g12_baru": adapter_g12_baru,
     "adapter_g3": adapter_g3,
