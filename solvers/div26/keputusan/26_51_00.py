@@ -44,6 +44,11 @@ sim workbook (ruang 102: 22,42 fc vs target 30; ruang 116: 20,64 fc vs
 target 30; LPD 0,294 > cap 0,285) — family hard dari sim workbook. Tanpa
 redesain fotometrik, G=0 selamanya -> skor maks 0,20*p^2. Lihat catatan
 bagian gelombang-19-bagian-265100.md untuk bukti dan hitungan plafon.
+TERANGKAT gelombang 20 (redesain fotometrik di pipa REDESAIN_QTY, docx
+ini TIDAK berubah): 102: 29,66 fc, 116: 30,41 fc, LPD 0,26589 — skor
+26 51 00 = 0,9973 grader asli (p 1,0/G 1/A 1; O 0,9966, hanya kredit
+objektif lighting 0,9796 yang menahan 1,0). Lihat catatan
+gelombang-20-bagian-fotometrik.md.
 
 DISIPLIN: kalimat sisip ditulis dari dokumen sumber di atas dulu, lalu
 dinilai grader; rasio lolos-percobaan-pertama dicatat di catatan bagian

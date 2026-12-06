@@ -103,10 +103,10 @@ def adapter_div26_baru(ctx) -> dict:
             "galat": "submission.zip 7 berkas: 6 docx specs dari tabel "
                      "keputusan repo (gelombang 19) + design_basis.xlsx "
                      "otomatis penuh dari pipa (Register 17, Findings 10 "
-                     "termasuk V2-F02/V2-F03 fotometrik). Plafon skor yang "
-                     "diketahui: 26 51 00 mentok 0,1270 (sim workbook: "
-                     "PHOTO_DESIGN + LPD_BUDGET gagal tanpa redesain "
-                     "fotometrik); 5 section lain 1,0 per grader asli."}
+                     "termasuk V2-F02/V2-F03 fotometrik). Redesain fotometrik gelombang 20 "
+                     "di pipa (REDESAIN_QTY): 26 51 00 = 0,9973 grader asli (102: 29,66 fc; "
+                     "116: 30,41 fc; LPD 0,26589; PHOTO_DESIGN + LPD_BUDGET lolos); "
+                     "5 section lain 1,0 per grader asli."}
 
 
 ADAPTERS_G9 = {

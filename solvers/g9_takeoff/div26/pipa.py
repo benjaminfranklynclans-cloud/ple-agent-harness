@@ -35,10 +35,34 @@ BUS_SC = ["MSB", "HM1", "H1A", "H2A", "ATS-E", "HE1", "ATS-L",
 # Communications Room (116); §11.7 cap LPD gedung 0,285 W/sf.
 TARGET_FC_102_116 = 30.0
 CAP_LPD = 0.285
+# Ambang layak sim (UFGS 26 51 00 PART 1: tiap target membawa margin
+# kesalahan 10%): avg >= 0,9 * target, uniformity <= 1,1 * maks.
+AMBANG_FC_102_116 = 0.9 * TARGET_FC_102_116
+
+# Redesain fotometrik gelombang 20 (kuantitas luminaire per ruang;
+# TIPE tetap sesuai jadwal E-501 — PHOTO_TYPE grader menuntut tipe
+# yang dijadwalkan, jadi hanya kuantitas/tata letak yang berubah).
+# Dipilih dari sim grader asli (sim_core.space_feasible) sebagai
+# varian "buffered": tiap ruang avg >= 95% target dan uniformity <=
+# maks (tanpa margin 10%) — bukan varian minimum-layak (10.002 W)
+# yang mendudukkan banyak ruang tepat di ambang (120: 18,18 fc vs
+# ambang 18; 160/260 uniformity 4,30 vs batas 4,4). Varian target
+# penuh (avg >= target di semua ruang) ditolak: 10.863 W,
+# LPD 0,28289 — terlalu dekat cap 0,285.
+# Perubahan vs model furnis (420 luminaire, 11.290 W, LPD 0,29401):
+# 101: 20->24, 102: 18->24, 110/210: 24->22, 116: 4->6, 118: 8->7,
+# 120: 14->12, 140: 30->16, 198/280: 16->6; 24 ruang lain tetap.
+# Hasil (sim grader): 102: 29,66 fc, 116: 30,41 fc, semua 36 ruang
+# feasible; total 391 luminaire, 10.210 W, LPD 0,26589.
+REDESAIN_QTY = {
+    "101": 24, "102": 24, "110": 22, "116": 6, "118": 7, "120": 12,
+    "140": 16, "198": 6, "210": 22, "280": 6,
+}
 
 
 def temuan_fotometrik(avg_ruang: dict, total_watt: float,
-                     total_luas: float) -> list[tuple]:
+                     total_luas: float, avg_baru: dict | None = None,
+                     total_watt_baru: float | None = None) -> list[tuple]:
     """Dua baris Findings fotometrik (gelombang 19, section 26 51 00).
 
     Angka dihitung dari hasil fotometri pipa sendiri — bukan disalin dari
@@ -49,12 +73,36 @@ def temuan_fotometrik(avg_ruang: dict, total_watt: float,
     pribadi gelombang 19 (hitung/g19-265100/wb/design_basis.xlsx,
     V2-F02/V2-F03) bila angka hitungnya sama — terverifikasi:
     102 = 22,42 fc, 116 = 20,64 fc, LPD = 0,294 W/sf.
+
+    `avg_ruang` / `total_watt` adalah MODEL FURNIS (apa adanya dari
+    IFC): baris Findings mencatat cacat yang DITEMUKAN di model
+    furnis — preseden yang sama dengan temuan raceway F-* (model
+    furnis dilaporkan, desain di workbook sudah dikoreksi). Bila
+    `avg_baru` / `total_watt_baru` (desain hasil redesain gelombang
+    20) diberikan dan cacatnya sudah terkoreksi, teks koreksi
+    menyatakan redesain yang diterapkan beserta angka hasil hitung
+    ulangnya; bila belum terkoreksi, teks koreksi lama dipertahankan.
     """
     out = []
     a102 = avg_ruang.get("102")
     a116 = avg_ruang.get("116")
     if (a102 is not None and a116 is not None
             and (a102 < TARGET_FC_102_116 or a116 < TARGET_FC_102_116)):
+        if (avg_baru is not None
+                and avg_baru.get("102", 0.0) >= AMBANG_FC_102_116
+                and avg_baru.get("116", 0.0) >= AMBANG_FC_102_116):
+            koreksi = ("Corrected in this design basis (photometric "
+                       "redesign, gelombang 20): luminaire quantities "
+                       "re-balanced with scheduled types unchanged "
+                       "(E-501), uniform re-layout per PCB-01 §8; "
+                       "photometric calculation re-run: "
+                       f"102: {avg_baru['102']:.2f} fc; "
+                       f"116: {avg_baru['116']:.2f} fc "
+                       "(feasible per IES-26 11.6 with the 10% margin)")
+        else:
+            koreksi = ("Add luminaires and re-layout spaces 102 and 116, "
+                       "then re-run the photometric calculation until the "
+                       "maintained illuminance meets the IES-26 11.6 targets")
         out.append((
             "V2-F02", "PCB-01 Rev 1; BLDG4410-E_RevC.ifc; IES-26 Rev 4 11.6",
             "Open Office A (102); Communications Room (116)",
@@ -62,11 +110,26 @@ def temuan_fotometrik(avg_ruang: dict, total_watt: float,
             "(116) fall below their maintained illuminance targets "
             f"(102: {a102:.2f} fc vs 30 fc target; "
             f"116: {a116:.2f} fc vs 30 fc target)",
-            "Add luminaires and re-layout spaces 102 and 116, then re-run "
-            "the photometric calculation until the maintained illuminance "
-            "meets the IES-26 11.6 targets"))
+            koreksi))
     lpd = total_watt / total_luas if total_luas else 0.0
     if lpd > CAP_LPD:
+        if total_watt_baru is not None and total_luas:
+            lpd_baru = total_watt_baru / total_luas
+        else:
+            lpd_baru = None
+        if lpd_baru is not None and lpd_baru <= CAP_LPD:
+            koreksi = ("Corrected in this design basis (photometric "
+                       "redesign, gelombang 20): connected interior "
+                       "lighting power reduced "
+                       f"({total_watt:.0f} W to {total_watt_baru:.0f} W) by "
+                       "reducing quantities in over-lit spaces, scheduled "
+                       "luminaire types unchanged (E-501); whole-building "
+                       f"LPD is now {lpd_baru:.3f} W/sf, at or below the "
+                       "0.285 W/sf cap")
+        else:
+            koreksi = ("Reduce the connected interior lighting power until "
+                       "the whole-building LPD is at or below 0.285 W/sf, "
+                       "and re-run the photometric calculation")
         out.append((
             "V2-F03", "IES-26 Rev 4 11.7; PCB-01 Rev 1",
             "Whole building interior lighting",
@@ -74,9 +137,7 @@ def temuan_fotometrik(avg_ruang: dict, total_watt: float,
             "layout in the coordination model exceeds the whole-building "
             "cap of 0.285 W/sf "
             f"(calculated {lpd:.3f} W/sf)",
-            "Reduce the connected interior lighting power until the "
-            "whole-building LPD is at or below 0.285 W/sf, and re-run the "
-            "photometric calculation"))
+            koreksi))
     return out
 
 
@@ -248,17 +309,26 @@ def bangun_workbook_otomatis(folder_seed, keluaran_xlsx) -> dict:
         baris_feeder.append(pil)
 
     # --- fotometrik per ruang IFC dari .ies ------------------------------
+    # Model furnis (kuantitas IFC apa adanya) dihitung dulu sebagai
+    # acuan cacat V2-F02/V2-F03; sheet Photometric workbook memakai
+    # kuantitas REDESAIN gelombang 20 (REDESAIN_QTY; tipe tetap E-501).
     refl = dokumen.baca_reflektansi(_cari(seed, "A-601_Room_Finish_Schedule.xlsx"))
     cache: dict[str, dict] = {}
+    baris_foto_furnis = []
     baris_foto = []
     for number in sorted(ifc["ruang"]):
         r = ifc["ruang"][number]
         if r.lum_type not in cache:
             cache[r.lum_type] = hitung.baca_ies(_cari(seed, f"{r.lum_type}.ies"))
+        hasil_f = hitung.fotometri(r, cache[r.lum_type], lum[r.lum_type]["watts"],
+                                   refl[number])
+        baris_foto_furnis.append({"space": number, "luminaire_type": r.lum_type,
+                                  "quantity": r.qty, **hasil_f})
+        q_baru = REDESAIN_QTY.get(number, r.qty)
         hasil = hitung.fotometri(r, cache[r.lum_type], lum[r.lum_type]["watts"],
-                                 refl[number])
+                                 refl[number], qty=q_baru)
         baris_foto.append({"space": number, "luminaire_type": r.lum_type,
-                           "quantity": r.qty, **hasil})
+                           "quantity": q_baru, **hasil})
 
     # --- step-load --------------------------------------------------------
     loads = dokumen.baca_transfer_loads(
@@ -297,12 +367,19 @@ def bangun_workbook_otomatis(folder_seed, keluaran_xlsx) -> dict:
             "feeder Div26 / superseded)", "abaikan dari design basis feeder"))
 
     # --- temuan fotometrik (V2-F02/V2-F03) dari hasil hitung sendiri ----
-    avg_ruang = {b["space"]: b["avg_fc"] for b in baris_foto}
-    total_watt = sum(ifc["ruang"][n].qty * lum[ifc["ruang"][n].lum_type]["watts"]
-                     for n in ifc["ruang"])
+    # Acuan cacat = model furnis; angka desain = hasil redesain.
+    avg_furnis = {b["space"]: b["avg_fc"] for b in baris_foto_furnis}
+    total_watt_furnis = sum(b["quantity"] * lum[b["luminaire_type"]]["watts"]
+                            for b in baris_foto_furnis)
+    avg_baru = {b["space"]: b["avg_fc"] for b in baris_foto}
+    total_watt = sum(b["quantity"] * lum[b["luminaire_type"]]["watts"]
+                     for b in baris_foto)
     total_luas = sum(r.area for r in ifc["ruang"].values())
-    findings.extend(temuan_fotometrik(avg_ruang, total_watt, total_luas))
+    findings.extend(temuan_fotometrik(avg_furnis, total_watt_furnis, total_luas,
+                                      avg_baru=avg_baru,
+                                      total_watt_baru=total_watt))
     lpd_gedung = total_watt / total_luas if total_luas else 0.0
+    lpd_furnis = total_watt_furnis / total_luas if total_luas else 0.0
 
     gen1 = dokumen.baca_gen1(_cari(seed, "GEN-1_Engine-Generator_Data_Sheet.pdf"))
     register = bangun_register(util, baris_sc, gen1)
@@ -319,9 +396,14 @@ def bangun_workbook_otomatis(folder_seed, keluaran_xlsx) -> dict:
         "step_layak": hasil_s["feasible"],
         "jumlah_baris_register": len(register),
         "jumlah_baris_findings": len(findings),
-        "avg_fc_102": avg_ruang.get("102"),
-        "avg_fc_116": avg_ruang.get("116"),
+        "avg_fc_102": avg_baru.get("102"),
+        "avg_fc_116": avg_baru.get("116"),
         "lpd_gedung_w_sf": round(lpd_gedung, 5),
+        "avg_fc_102_furnis": avg_furnis.get("102"),
+        "avg_fc_116_furnis": avg_furnis.get("116"),
+        "lpd_furnis_w_sf": round(lpd_furnis, 5),
+        "total_watt": total_watt,
+        "total_watt_furnis": total_watt_furnis,
         "fault_ka_msb": dict(baris_sc)["MSB"]["total_ka"] if baris_sc else None,
         "gen1_kw": gen1["kw"],
         "util_kva": util["xfmr_kva"],
