@@ -28,6 +28,10 @@ Jenis operasi:
   ``startswith`` | ``contains``. Dipakai untuk kalimat sisip (``require``)
   dan blanko yang berdiri sendiri sebagai satu paragraf.
 - ``del_para`` — hapus SATU paragraf yang cocok dengan ``match``.
+- ``occurrence`` (opsional, di ``match`` ``set_para``/``del_para``) —
+  bila teksnya identik di beberapa paragraf dan hanya satu salinan yang
+  dituju, pilih salinan ke-``occurrence`` (0-based, urutan paragraf saat
+  ini). Tanpa ini, ``match`` yang cocok >1 selalu gagal.
 - ``del_empty`` — hapus SEMUA paragraf yang teksnya kosong (dipakai
   sesudah ``replace`` dengan ``new`` kosong yang mengosongkan paragraf
   duplikat identik — mesin tidak bisa membedakan salinan identik, jadi
@@ -69,6 +73,17 @@ def _match(text: str, spec: dict) -> bool:
 
 def _find_one(paras: list, spec: dict, tag: str) -> int:
     hits = [i for i, (_, t) in enumerate(paras) if _match(t, spec)]
+    occ = spec.get("occurrence")
+    if occ is not None:
+        # Hapus/ubah salinan ke-occ dari paragraf yang teksnya identik
+        # (mis. butir uji yang sama di uji pabrik dan uji lapangan):
+        # urutan salinan mengikuti urutan paragraf saat ini.
+        if not isinstance(occ, int) or not 0 <= occ < len(hits):
+            raise KeputusanError(
+                f"EDIT GAGAL [{tag}]: salinan ke-{occ} tidak ada "
+                f"({len(hits)} paragraf cocok, match={spec!r})"
+            )
+        return hits[occ]
     if len(hits) != 1:
         raise KeputusanError(
             f"EDIT GAGAL [{tag}]: paragraf cocok {len(hits)}, harap 1 (match={spec!r})"

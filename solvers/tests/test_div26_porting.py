@@ -83,6 +83,26 @@ def test_keputusan_del_empty_hanya_kosong():
     assert "3" in log[0]
 
 
+def test_keputusan_occurrence_pilih_salinan():
+    """occurrence (baru gelombang 19, 26 32 15): del_para/set_para boleh
+    menunjuk salinan ke-N dari paragraf yang teksnya identik (butir uji
+    yang sama di uji pabrik dan uji lapangan); tanpa occurrence tetap
+    gagal bila cocok >1."""
+    paras = [("li", "X"), ("txt", "tengah"), ("li", "X"), ("li", "X")]
+    out, _ = apply_keputusan(paras, {"operations": [
+        {"op": "del_para", "match": {"kind": "exact", "text": "X",
+                                     "occurrence": 1}, "tag": "d"}]})
+    assert out == [("li", "X"), ("txt", "tengah"), ("li", "X")]
+    with pytest.raises(KeputusanError):
+        apply_keputusan(paras, {"operations": [
+            {"op": "del_para", "match": {"kind": "exact", "text": "X"},
+             "tag": "d"}]})
+    with pytest.raises(KeputusanError):
+        apply_keputusan(paras, {"operations": [
+            {"op": "del_para", "match": {"kind": "exact", "text": "X",
+                                         "occurrence": 3}, "tag": "d"}]})
+
+
 
 def test_render_260573_jumlah_paragraf():
     from solvers.div26.paths import default_grading_root
