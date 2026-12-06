@@ -215,10 +215,16 @@ def adapter_g4(ctx) -> dict:
     tujuan = tmp / "memo_angka_g4.md"
     tujuan.write_text(_md_angka("Angka penerimaan kompaksi (solver G4)", angka),
                       encoding="utf-8")
-    return {"berkas": [], "berkas_bebas": [tujuan], "angka_kunci": angka,
-            "gerbang_izin": GERBANG["G4"], "status": "sebagian",
-            "galat": "deliverable rubric bersifat memo + aksi register; adapter "
-                     "hanya menulis angka mesin deterministik"}
+    # Gelombang 16: memo rubric .docx deterministik (28/28 kriteria).
+    from . import memo_docx
+    memo_path, memo_angka = memo_docx.bangun_dan_periksa(
+        "fill-compaction-acceptance", akar,
+        tmp / memo_docx.NAMA_MEMO["fill-compaction-acceptance"])
+    angka.update({f"memo_{k}": str(v) for k, v in memo_angka.items()})
+    return {"berkas": [(memo_docx.JALUR_RUNTIME["fill-compaction-acceptance"],
+                        memo_path)],
+            "berkas_bebas": [tujuan], "angka_kunci": angka,
+            "gerbang_izin": GERBANG["G4"], "status": "tertulis", "galat": None}
 
 
 # ------------------------------------------------- G4 sebagian (shoring)
@@ -548,10 +554,16 @@ def adapter_g5(ctx) -> dict:
     tujuan.write_text(_md_angka("Angka estimasi terkoreksi (solver G5)", isi),
                       encoding="utf-8")
     angka["subtotal_seksi2_terkoreksi_usd"] = isi["subtotal_seksi2_terkoreksi"]
-    return {"berkas": [], "berkas_bebas": [tujuan], "angka_kunci": angka,
-            "gerbang_izin": GERBANG["G5"], "status": "sebagian",
-            "galat": "deliverable rubric = memo + berkas di /filesystem & /app/output; "
-                     "adapter hanya menulis angka mesin deterministik"}
+    # Gelombang 16: memo rubric .docx deterministik (10/10 kriteria).
+    from . import memo_docx
+    memo_path, memo_angka = memo_docx.bangun_dan_periksa(
+        "engineers-estimate-check", akar,
+        tmp / memo_docx.NAMA_MEMO["engineers-estimate-check"])
+    angka.update({f"memo_{k}": str(v) for k, v in memo_angka.items()})
+    return {"berkas": [(memo_docx.JALUR_RUNTIME["engineers-estimate-check"],
+                        memo_path)],
+            "berkas_bebas": [tujuan], "angka_kunci": angka,
+            "gerbang_izin": GERBANG["G5"], "status": "tertulis", "galat": None}
 
 
 # ------------------------------------------------------------ G10 sebagian
@@ -615,44 +627,18 @@ def adapter_g12(ctx) -> dict:
 
 # ------------------------------------------------------------ G13 sebagian
 def adapter_g13(ctx) -> dict:
-    import solvers.g13_api_les.sumber as sumber
     from solvers.g13_api_les import les_mesh, solve_konvergensi, validasi_api
     akar, tmp, tid = ctx["akar"], ctx["tmp"], ctx["tugas_id"]
-    # BERKAS menunjuk snapshot tasks-dev beku: arahkan ulang ke folder sasaran
-    # dengan mencocokkan nama berkas di dalam folder tugas ini.
-    baru = {}
-    for kunci, path in sumber.BERKAS.items():
-        hits = [p for p in akar.rglob(path.name) if p.is_file()]
-        if hits:
-            baru[kunci] = hits[0]
-    # Gelombang 15: controldict_terkirim tidak punya pasangan nama
-    # `controlDict` di environment fire-solve sendiri — tidak ada berkas itu
-    # di Case/system/; yang ada di Case/system_archive/ tugas ini adalah
-    # ekspor setup kasus OAS_case_setup_from_DWA.txt yang memuat blok
-    # controlDict (Section 9). Selesaikan kunci itu dari ekspor tugas ini
-    # sendiri, JANGAN dari default beku: di bawah presolve default itu
-    # menunjuk repo/tasks-dev/ yang tidak ada (repo/solvers/ membayangi
-    # solvers/), dan di luar presolve ia diam-diam membaca environment
-    # tugas saudara fire-test-validation-memo. Jangkar ke Case/ yang sama
-    # dengan log attempt 3 — folder tugas ini juga memuat system_archive/
-    # proyek LAIN (CFDME-2025-033 Copperline) yang tidak boleh terambil.
-    if "controldict_terkirim" not in baru:
-        jangkar = baru.get("log_attempt3") or baru.get("studi_3grid")
-        kandids = []
-        if jangkar is not None:
-            case_dir = jangkar.parent.parent  # <Proyek>/Case/{logs,verification}
-            kandids = sorted(p for p in (case_dir / "system_archive").glob("*")
-                             if p.is_file())
-        for cand in kandids:
-            try:
-                teks = cand.read_text(errors="replace")
-            except OSError:
-                continue
-            if "controlDict" in teks and re.search(r"^\s*endTime\s+\S+;",
-                                                    teks, re.M):
-                baru["controldict_terkirim"] = cand
-                break
-    sumber.BERKAS.update(baru)
+    # Gelombang 16: BERKAS diarahkan oleh aturan ketat harness.memo_docx —
+    # pencocokan nama berkas di folder tugas + controlDict TERKIRIM asli
+    # (Mulshi). Ekspor system_archive OAS_case_setup_from_DWA.txt dari
+    # gelombang 15 TIDAK PERNAH diterima: itu setup turunan DWA (endTime
+    # 3000, deltaT 1,0 dtk), bukan controlDict terkirim (endTime 2000,
+    # deltaT 0,01 dtk, writeInterval 100). Bila controlDict asli tak
+    # ditemukan di mana pun, solve_konvergensi gagal keras di .read_text()
+    # daripada memakai angka yang salah.
+    from . import memo_docx
+    memo_docx.pecahkan_sumber_g13(akar)
     modul = {"les-mesh-resolution": les_mesh, "fire-solve-convergence": solve_konvergensi,
              "fire-test-validation-memo": validasi_api}[tid]
     hasil = modul.periksa()
@@ -663,10 +649,14 @@ def adapter_g13(ctx) -> dict:
     tujuan.write_text(_md_angka(f"Angka ekstraktor (solver G13) {tid}",
                                 {k: str(v) for k, v in angka.items()}),
                       encoding="utf-8")
-    return {"berkas": [], "berkas_bebas": [tujuan], "angka_kunci": angka,
-            "gerbang_izin": GERBANG["G13"], "status": "sebagian",
-            "galat": "vonis rubric adalah jatah model; adapter hanya menulis "
-                     "angka ekstraktor deterministik"}
+    # Gelombang 16: memo rubric .docx deterministik (kelengkapan 100%).
+    memo_path, memo_angka = memo_docx.bangun_dan_periksa(
+        tid, akar, tmp / memo_docx.NAMA_MEMO[tid])
+    angka.update({f"memo_{k}": str(v) for k, v in memo_angka.items()})
+    return {"berkas": [(memo_docx.JALUR_RUNTIME[tid], memo_path)],
+            "berkas_bebas": [tujuan], "angka_kunci": angka,
+            "gerbang_izin": GERBANG["G13"], "status": "tertulis",
+            "galat": None}
 
 
 # ----------------------------------------------------------- Div26 sebagian

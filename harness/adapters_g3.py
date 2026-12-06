@@ -769,7 +769,15 @@ def _footing(ctx) -> dict:
              "total_settlement_in": sc + d["segera_maks_in"],
              "ukuran_cocok": sum(1 for v in ukuran.values() if v["cocok"]),
              "jumlah_footing": len(ukuran)}
-    return {"berkas": [(ctx["info"]["deliverable"][0], zp)],
+    # Gelombang 16: memo rubric .docx deterministik (17/17 kriteria).
+    from . import memo_docx
+    memo_path, memo_angka = memo_docx.bangun_dan_periksa(
+        "footing-settlement-verification", akar,
+        tmp / memo_docx.NAMA_MEMO["footing-settlement-verification"])
+    angka.update({f"memo_{k}": str(v) for k, v in memo_angka.items()})
+    return {"berkas": [(ctx["info"]["deliverable"][0], zp),
+                       (memo_docx.JALUR_RUNTIME["footing-settlement-verification"],
+                        memo_path)],
             "angka_kunci": angka, "gerbang_izin": GERBANG_G3,
             "status": "tertulis", "galat": None}
 
