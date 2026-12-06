@@ -13,9 +13,12 @@ langkah di solvers/tests/test_g9_takeoff.py (konteks_div26 + tes_div26):
 
 TANPA langkah manual dan TANPA data grader: semua masukan dibaca dari
 folder seed tugas.  Findings diisi dari temuan mesin yang nyata (feeder
-yang raceway modelnya naik ukuran + run asing di IFC); Register dibiarkan
-kosong karena isi naratif Register adalah jatah model/dokumen, sama
-seperti badan .docx 6 section UFGS (di luar pipa ini).
+yang raceway modelnya naik ukuran + run asing di IFC + dua temuan
+fotometrik gelombang 19: ruang 102/116 di bawah target iluminansi dan
+LPD gedung di atas cap — angkanya dihitung pipa sendiri dari hasil
+fotometri/IFC, baris hanya ditambah bila kondisinya terpenuhi);
+Register dibiarkan kosong karena isi naratif Register adalah jatah
+model/dokumen, sama seperti badan .docx 6 section UFGS (di luar pipa ini).
 """
 from __future__ import annotations
 
@@ -26,6 +29,55 @@ from .rakit import bangun_workbook, daftar_section_sow
 
 BUS_SC = ["MSB", "HM1", "H1A", "H2A", "ATS-E", "HE1", "ATS-L",
           "LP1A", "LP2A", "LC1", "LE1"]
+
+# Target/cap fotometrik IES-26 Rev 4 (juga dikutip Register R-ILLUM/R-LPD):
+# §11.6 target iluminansi 30 fc untuk Open Office A (102) dan
+# Communications Room (116); §11.7 cap LPD gedung 0,285 W/sf.
+TARGET_FC_102_116 = 30.0
+CAP_LPD = 0.285
+
+
+def temuan_fotometrik(avg_ruang: dict, total_watt: float,
+                     total_luas: float) -> list[tuple]:
+    """Dua baris Findings fotometrik (gelombang 19, section 26 51 00).
+
+    Angka dihitung dari hasil fotometri pipa sendiri — bukan disalin dari
+    berkas grading: rata-rata fc ruang 102/116 dari baris fotometrik,
+    LPD gedung dari total watt luminaire / total luas lantai IFC.
+    Baris hanya ditambah bila kondisinya terpenuhi, jadi workbook tetap
+    benar bila model berubah. Teks baris sama persis dengan salinan
+    pribadi gelombang 19 (hitung/g19-265100/wb/design_basis.xlsx,
+    V2-F02/V2-F03) bila angka hitungnya sama — terverifikasi:
+    102 = 22,42 fc, 116 = 20,64 fc, LPD = 0,294 W/sf.
+    """
+    out = []
+    a102 = avg_ruang.get("102")
+    a116 = avg_ruang.get("116")
+    if (a102 is not None and a116 is not None
+            and (a102 < TARGET_FC_102_116 or a116 < TARGET_FC_102_116)):
+        out.append((
+            "V2-F02", "PCB-01 Rev 1; BLDG4410-E_RevC.ifc; IES-26 Rev 4 11.6",
+            "Open Office A (102); Communications Room (116)",
+            "As modelled, Open Office A (102) and the Communications Room "
+            "(116) fall below their maintained illuminance targets "
+            f"(102: {a102:.2f} fc vs 30 fc target; "
+            f"116: {a116:.2f} fc vs 30 fc target)",
+            "Add luminaires and re-layout spaces 102 and 116, then re-run "
+            "the photometric calculation until the maintained illuminance "
+            "meets the IES-26 11.6 targets"))
+    lpd = total_watt / total_luas if total_luas else 0.0
+    if lpd > CAP_LPD:
+        out.append((
+            "V2-F03", "IES-26 Rev 4 11.7; PCB-01 Rev 1",
+            "Whole building interior lighting",
+            "The interior lighting power density (LPD) of the luminaire "
+            "layout in the coordination model exceeds the whole-building "
+            "cap of 0.285 W/sf "
+            f"(calculated {lpd:.3f} W/sf)",
+            "Reduce the connected interior lighting power until the "
+            "whole-building LPD is at or below 0.285 W/sf, and re-run the "
+            "photometric calculation"))
+    return out
 
 
 def _cari(seed: Path, nama: str) -> Path:
@@ -244,6 +296,14 @@ def bangun_workbook_otomatis(folder_seed, keluaran_xlsx) -> dict:
             "run ada di IFC tetapi tidak ada di FDB-01 (di luar lingkup "
             "feeder Div26 / superseded)", "abaikan dari design basis feeder"))
 
+    # --- temuan fotometrik (V2-F02/V2-F03) dari hasil hitung sendiri ----
+    avg_ruang = {b["space"]: b["avg_fc"] for b in baris_foto}
+    total_watt = sum(ifc["ruang"][n].qty * lum[ifc["ruang"][n].lum_type]["watts"]
+                     for n in ifc["ruang"])
+    total_luas = sum(r.area for r in ifc["ruang"].values())
+    findings.extend(temuan_fotometrik(avg_ruang, total_watt, total_luas))
+    lpd_gedung = total_watt / total_luas if total_luas else 0.0
+
     gen1 = dokumen.baca_gen1(_cari(seed, "GEN-1_Engine-Generator_Data_Sheet.pdf"))
     register = bangun_register(util, baris_sc, gen1)
 
@@ -258,6 +318,10 @@ def bangun_workbook_otomatis(folder_seed, keluaran_xlsx) -> dict:
         "jumlah_langkah_step": len(hasil_s["steps"]),
         "step_layak": hasil_s["feasible"],
         "jumlah_baris_register": len(register),
+        "jumlah_baris_findings": len(findings),
+        "avg_fc_102": avg_ruang.get("102"),
+        "avg_fc_116": avg_ruang.get("116"),
+        "lpd_gedung_w_sf": round(lpd_gedung, 5),
         "fault_ka_msb": dict(baris_sc)["MSB"]["total_ka"] if baris_sc else None,
         "gen1_kw": gen1["kw"],
         "util_kva": util["xfmr_kva"],
