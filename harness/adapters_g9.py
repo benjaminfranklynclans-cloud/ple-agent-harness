@@ -14,9 +14,12 @@ keputusan integrasi koordinator, dicatat di catatan gelombang 7-C.
   (kesenjangan eksplisit di angka_kunci + galat).
 - adapter_div26_baru(ctx): division-26-specifications -> submission.zip
   berisi design_basis.xlsx dari pipa otomatis
-  (solvers.g9_takeoff.div26.pipa.bangun_workbook_otomatis), menggantikan
-  adapter_div26 lama yang raise RuntimeError di tengah.  Badan .docx
-  6 section UFGS tetap jatah model (dicatat di galat).
+  (solvers.g9_takeoff.div26.pipa.bangun_workbook_otomatis) + 6 badan .docx
+  section UFGS dari tabel keputusan repo (solvers.div26.bangun_docx,
+  keputusan/ gelombang 19 — 26 05 73, 26 20 00, 26 24 13, 26 32 15,
+  26 36 23, 26 51 00), di-zip sebagai specs/<section>.docx +
+  design_basis.xlsx (7 berkas, via build_submission_zip).  Menggantikan
+  adapter_div26 lama yang raise RuntimeError di tengah.
 """
 from __future__ import annotations
 
@@ -63,7 +66,12 @@ def adapter_g9(ctx) -> dict:
                      "(toleransi qty = 0)"}
 
 
+DIV26_SECTIONS = ("26 05 73", "26 20 00", "26 24 13",
+                  "26 32 15", "26 36 23", "26 51 00")
+
+
 def adapter_div26_baru(ctx) -> dict:
+    from solvers.div26.bangun_docx import bangun_docx, build_submission_zip
     from solvers.g9_takeoff.div26.pipa import bangun_workbook_otomatis
     akar, seed, tmp = ctx["akar"], ctx["info"]["seed"], ctx["tmp"]
     sd = _seed_dir(akar, seed)
@@ -71,26 +79,34 @@ def adapter_div26_baru(ctx) -> dict:
         raise FileNotFoundError(f"folder seed {seed} tidak ditemukan")
     xlsx = tmp / "design_basis.xlsx"
     r = bangun_workbook_otomatis(sd, xlsx)
-    zp = tmp / "submission.zip"
-    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-        z.write(xlsx, arcname="design_basis.xlsx")
+    docx_dir = tmp / "docx"
+    docx_paths = [bangun_docx(sec, out_dir=docx_dir)
+                  for sec in DIV26_SECTIONS]
+    zp = build_submission_zip(docx_paths, xlsx, tmp / "submission.zip")
     angka = {
         "jumlah_feeder": r["jumlah_feeder"],
         "jumlah_ruang": r["jumlah_ruang"],
         "jumlah_bus_sc": r["jumlah_bus_sc"],
         "jumlah_section": r["jumlah_section"],
+        "jumlah_docx": len(docx_paths),
+        "docx_section": list(DIV26_SECTIONS),
         "jumlah_langkah_step": r["jumlah_langkah_step"],
         "step_layak": r["step_layak"],
         "jumlah_baris_register": r["jumlah_baris_register"],
+        "jumlah_baris_findings": r["jumlah_baris_findings"],
         "fault_ka_msb": r["fault_ka"].get("MSB"),
         "temuan": r["temuan"],
     }
     rt = ctx["info"]["deliverable"][0]
     return {"berkas": [(rt, zp)], "angka_kunci": angka,
-            "gerbang_izin": GERBANG["G8"], "status": "sebagian",
-            "galat": "design_basis.xlsx otomatis penuh dari pipa; badan "
-                     ".docx 6 section UFGS (specs) tetap jatah model, "
-                     "tidak dibangun adapter ini"}
+            "gerbang_izin": GERBANG["G8"], "status": "tertulis",
+            "galat": "submission.zip 7 berkas: 6 docx specs dari tabel "
+                     "keputusan repo (gelombang 19) + design_basis.xlsx "
+                     "otomatis penuh dari pipa (Register 17, Findings 10 "
+                     "termasuk V2-F02/V2-F03 fotometrik). Plafon skor yang "
+                     "diketahui: 26 51 00 mentok 0,1270 (sim workbook: "
+                     "PHOTO_DESIGN + LPD_BUDGET gagal tanpa redesain "
+                     "fotometrik); 5 section lain 1,0 per grader asli."}
 
 
 ADAPTERS_G9 = {
