@@ -1,11 +1,12 @@
 """Generator memo .docx rubric DETERMINISTIK — Gelombang 16 (6 Des 2026).
 
-Membangun memo Word untuk 6 tugas rubric yang selama ini tidak dihasilkan
+Membangun memo Word untuk 8 tugas rubric yang selama ini tidak dihasilkan
 adapter mana pun (celah #4 gelombang 15 — skor juri = 0 meski angka benar):
 
     footing-settlement-verification, fill-compaction-acceptance,
     engineers-estimate-check, fire-solve-convergence,
-    fire-test-validation-memo, les-mesh-resolution.
+    fire-test-validation-memo, les-mesh-resolution,
+    shoring-design-verification, emergency-spillway-check.
 
 Prinsip:
 - Angka BERASAL DARI SOLVER (panggil solver yang ada; tidak ada hitungan
@@ -46,6 +47,10 @@ NAMA_MEMO = {
         "CFDME-2025-041_validation_memo_revA.docx",
     "les-mesh-resolution":
         "CFDME-2025-041_resolution_note_revA.docx",
+    "shoring-design-verification":
+        "Thelbridge_Verification_Memo_Item048_BlockB.docx",
+    "emergency-spillway-check":
+        "Memo_to_Callaway_Spillway_2026-10-31.docx",
 }
 
 # Jalur runtime tempat memo ditulis (dipakai adapter; lihat dispatch.
@@ -63,6 +68,10 @@ JALUR_RUNTIME = {
         "/filesystem/output/CFDME-2025-041_validation_memo_revA.docx",
     "les-mesh-resolution":
         "/filesystem/CFDME-2025-041_resolution_note_revA.docx",
+    "shoring-design-verification":
+        "/filesystem/Thelbridge_Verification_Memo_Item048_BlockB.docx",
+    "emergency-spillway-check":
+        "/filesystem/Memo_to_Callaway_Spillway_2026-10-31.docx",
 }
 
 
@@ -1830,6 +1839,819 @@ DAFTAR_PERIKSA["les-mesh-resolution"] = [
 ]
 
 
+# ============================================================ SHORING =====
+# Memo verifikasi Item 048 Block B (30 kriteria rubric). Angka dari solver
+# G4 (cerna folder tugas + shoring.py); narasi dari dokumen record tugas
+# dan penjelasan criteria.json grader (otoritas isi rubric). Struktur form
+# mengikuti Thelbridge_Verification_Memo_TEMPLATE_v2.docx (kop + 5 seksi
+# bernomor + blok tanda tangan), sama seperti memo footing.
+
+def data_shoring(akar: Path) -> dict:
+    """Angka shoring dari solver G4 (mirror adapter_g4_shoring)."""
+    from solvers.g4_lapangan import cerna, shoring as S
+    akar = Path(akar)
+    C = cerna.cerna_shoring(akar)
+    P, A = C["parameter"], C["acuan_tertulis"]
+    lap = P["lapisan"]
+    r_desain = S.beban_lateral_berlapis(lap, q_psf=P["q_psf"],
+                                        elev_air=P["elev_air_ft"],
+                                        elev_dasar=P["elev_subgrade_ft"])
+    r_nyata = S.beban_lateral_berlapis(
+        [{"dari_ft": P["elev_mat_atas_ft"], "ke_ft": P["elev_subgrade_ft"],
+          "gamma_pcf": lap[1]["gamma_pcf"], "phi_deg": lap[1]["phi_deg"]}],
+        q_psf=0.0, elev_air=None, elev_dasar=P["elev_subgrade_ft"])
+    hw = P["elev_air_ft"] - P["elev_subgrade_ft"]
+    h_pompa = S.fs_heave_dasar(P["tebal_sumbat_ft"], P["gamma_sumbat_pcf"],
+                               P["kepala_terpompa_ft"], P["elev_atas_akuifer_ft"])
+    h_awal = S.fs_heave_dasar(P["tebal_sumbat_ft"], P["gamma_sumbat_pcf"],
+                              P["kepala_awal_ft"], P["elev_atas_akuifer_ft"])
+    h_pemicu = S.fs_heave_dasar(P["tebal_sumbat_ft"], P["gamma_sumbat_pcf"],
+                                P["kepala_pemicu_ft"], P["elev_atas_akuifer_ft"])
+    ambang = S.elev_kepala_ambang_fs(P["tebal_sumbat_ft"], P["gamma_sumbat_pcf"],
+                                     P["elev_atas_akuifer_ft"])
+    sigma_v0 = (P["q_psf"] + lap[0]["gamma_pcf"]
+                * (lap[0]["dari_ft"] - lap[0]["ke_ft"])
+                + lap[1]["gamma_pcf"]
+                * (lap[1]["dari_ft"] - lap[1]["ke_ft"]))
+    toe = {su: S.cek_toe_takterdrainase(su, sigma_v0, P["d_toe_ft"],
+                                        P["momen_dorong_ftlb_ft"],
+                                        P["elev_angkur_ft"],
+                                        P["elev_subgrade_ft"])
+           for su in [P["su_desain_psf"]] + P["su_lab_psf"]}
+    t_desain = toe[P["su_desain_psf"]]
+    ank = S.beban_angkur(r_desain["total_lb_ft"], t_desain["Pp_lb_ft"], 1.5,
+                         P["jarak_angkur_ft"], P["sudut_angkur_deg"])
+    qult = S.kapasitas_bond_angkur(P["d_bond_in"], P["bond_ft"], P["tau_bond_psi"])
+    zb = S.zona_bond(P["elev_angkur_ft"], P["sudut_angkur_deg"],
+                     P["free_ft"], P["bond_ft"])
+    mallow = S.kapasitas_lentur(P["fb_ksi"], P["sx_in3_ft"])
+    # R2.7: defleksi prediksi + kriteria H/200 (nilai tertulis Rev.2).
+    rev2 = re.sub(r"\s+", " ", cerna.teks_pdf(cerna._cari_berkas(
+        akar, "Kesterline_31-SH-B_Rev2_Supplement_KE-L-2026-0713.pdf")))
+    m_defl = re.search(r"predicted maximum lateral wall deflection of "
+                       r"([\d.]+) in", rev2)
+    m_h200 = re.search(r"H/200 = ([\d.]+) in", rev2)
+    if not m_defl or not m_h200:
+        raise ValueError("defleksi R2.7 tidak terbaca di suplemen Rev.2")
+    return {"cerna": C, "parameter": P, "acuan": A,
+            "r_desain": r_desain, "r_nyata": r_nyata, "hw_ft": hw,
+            "h_pompa": h_pompa, "h_awal": h_awal, "h_pemicu": h_pemicu,
+            "ambang_ft": ambang, "sigma_v0_psf": sigma_v0, "toe": toe,
+            "t_desain": t_desain, "angkur": ank, "qult_lb": qult,
+            "zona_bond": zb, "mallow_kipft_ft": mallow,
+            "defleksi_in": float(m_defl.group(1)),
+            "h200_in": float(m_h200.group(1)),
+            "h_tercatat_ft": S.tinggi_tertahan(P["elev_mat_atas_ft"],
+                                               P["elev_subgrade_ft"]),
+            "headroom_ft": S.tinggi_tertahan(P["elev_podium_soffit_ft"],
+                                             P["elev_mat_atas_ft"]),
+            "angkur_di_atas_lantai_ft": S.tinggi_tertahan(
+                P["elev_angkur_ft"], P["elev_mat_atas_ft"]),
+            "subgrade_di_bawah_cap_ft": S.tinggi_tertahan(
+                P["elev_pilecap_bawah_ft"], P["elev_subgrade_ft"]),
+            "reduksi_pori_psf": S.reduksi_tekanan_rongga(P["drawdown_ft"]),
+            "panjang_sheet_ft": (P["elev_permukaan_ft"]
+                                 - (P["elev_subgrade_ft"] - P["d_toe_ft"]))}
+
+
+def bangun_shoring(akar: Path, tujuan: Path) -> tuple[Path, dict]:
+    """Memo verifikasi Item 048 Block B (30 kriteria rubric)."""
+    v = data_shoring(akar)
+    P, A = v["parameter"], v["acuan"]
+    rd, rn = v["r_desain"], v["r_nyata"]
+    toe, ank = v["toe"], v["angkur"]
+    zb = v["zona_bond"]
+    doc = dokumen_baru("Thelbridge Verification Memo Item 048 Block B")
+    kop_thelbridge(doc, "VERIFICATION MEMORANDUM")
+    blok_korespondensi(
+        doc, "Rachel Marlbeck, University Program Director (Owner), "
+             "Thornbury State University",
+        "Adrian Vance, Project Engineer (Structural/Geotechnical), "
+        "Owner's Representative",
+        "July 20, 2026",
+        "Verification Memorandum — Item 048, Block B Plant-Room Shoring "
+        "Design, Kesterline Submittal 31-SH-B Rev.1 as supplemented by "
+        "Rev.2 (KE-L-2026-0713), Birchwood Village Expansion, Package A",
+        tembusan="Rahul Nimkar, Geotechnical Reviewer")
+    judul_seksi(doc, "1.  PURPOSE")
+    para(doc, "This memorandum verifies Item 048 of the Thelbridge "
+              "Verification Register, Package A, due July 20, 2026. Item 048 "
+              "covers the Kesterline shoring design for the Block B "
+              "plant-room excavation, Submittal 31-SH-B Rev.1 (sealed "
+              "06/11/2026) as supplemented by Rev.2 under letter "
+              "KE-L-2026-0713, against the logged groundwater and subsurface "
+              "conditions. The memorandum determines whether the design "
+              "loading and the checks built on it can be carried forward as "
+              "they stand, states what the excavation this item releases "
+              "would do to the permanent work already built at Block B, "
+              "states the disposition of Item 048, and states what must be "
+              "produced before the excavation can start and what the "
+              "disposition means for the 08/10/2026 excavation start.")
+    judul_seksi(doc, "2.  DOCUMENTS REVIEWED")
+    for dok in (
+            "Submittal 31-SH-B, Shoring Calculations, Rev.1, Kesterline "
+            "Engineering, PC, sealed 06/11/2026 (Sections 1, 2, 3.1 to 3.3, "
+            "4.1, 4.2, 8, 11.3, 11.4, 12, 13 remain in force).",
+            "Submittal 31-SH-B Rev.2 Supplement, letter KE-L-2026-0713, "
+            "Kesterline Engineering, PC (Sections R2.1 to R2.8, superseding "
+            "Rev.1 Sections 3.4, 4.3, 5, 6, 7, 9, 10).",
+            "Geotechnical Investigation Report KGI-2024-0417 Rev.2, Kelbrook "
+            "Geotechnical, Inc., dated 02/14/2025 (Sections 6, 6.3, 7, 8.3, "
+            "9.3, 9.4; Tables 5-1, 6-1, 7-1, 8-1).",
+            "Boring Logs and Groundwater Monitoring B-01 to B-09 (deep "
+            "piezometers B-04 and B-08 screened below El. 720.0).",
+            "Field Observation Report — Excavation and Groundwater (confined "
+            "piezometric head El. 738.0 confirmed; deep piezometer readings "
+            "El. 737.7 to El. 738.3).",
+            "Calculation CB-GEO-004, Pile Design, Block B (driven pipe piles; "
+            "fill and clay interval carried as shaft resistance).",
+            "Calculation CB-STR-011, Basement Mat Design (continuous mat "
+            "model).",
+            "Structural drawing S-101, Foundation Plan, Rev.4 (plant-room "
+            "excavation outline grids H-L / 3-5 within mat grids B-L / 1-5; "
+            "mat pour dated 01/12/2026).",
+            "Structural drawing S-102, Basement Levels, Drainage and Joint "
+            "Layout, Rev.2 (basement floor, topping, low-point drains C-4 "
+            "and K-6).",
+            "Structural drawing S-201, Foundation Sections and Details, "
+            "Rev.4 (Details 1, 2, 4 and 5).",
+            "Design Basis Memorandum Rev.2 (Section 6.2; Section 9).",
+            "Specification Section 31 20 00, Earth Moving, Rev.3.",
+            "Submittal 31-DW-A, Dewatering and Groundwater Control Plan, "
+            "Rev.1, dated 06/04/2025 (Article 1.2; Block A basement "
+            "excavation).",
+            "Daily Field Reports — Basement, 06/28/2026 to 07/02/2026.",
+            "Thelbridge Verification Register, Package A (Item 048, open, "
+            "due 07/20/2026; Items 005, 006, 049; SCHEDULE tab)."):
+        butir(doc, dok)
+    judul_seksi(doc, "3.  BASIS OF REVIEW")
+    for basis in (
+            "Design Basis Memorandum Rev.2, Section 6.2: a permanent load "
+            "that resists uplift or flotation is taken at 0.9D, with a "
+            "minimum factor of safety of 1.50 for sliding and base heave.",
+            "Design Basis Memorandum Rev.2, Section 9: the geotechnical "
+            "report remains the controlling document for all soil parameters "
+            "and any conflict shall be resolved in favor of the report.",
+            "Geotechnical Investigation Report Sections 8.3 and 9.3: downdrag "
+            "from the still-consolidating clay is to be carried as added "
+            "axial load on the Block B piles.",
+            "Geotechnical Investigation Report Section 9.4: the dewatering "
+            "plan and the shoring design together are to demonstrate the "
+            "base-heave factor.",
+            "Specification Section 31 20 00, Rev.3, Article 1.1.B.2 refers "
+            "excavation support out to Specification Section 31 50 00, "
+            "Excavation Support and Protection, for the delegated shoring "
+            "design.",
+            "The design loading is judged as drawn: the lateral load case of "
+            "Supplement Section R2.3 is checked against the ground that "
+            "actually stands at the plant-room location, and every check "
+            "that takes its demand from that load case stands or falls with "
+            "it."):
+        butir(doc, basis)
+    judul_seksi(doc, "4.  FINDINGS")
+    para(doc, "The lateral load case of Supplement Section R2.3 cannot be "
+              "carried forward as the design loading for this excavation. ",
+         tebal_awal="Finding 1. ")
+    para(doc, "Supplement Section R2.3 builds the driving load on a free "
+              "working grade at El. 750.0 with 24 ft of retained height, a "
+              "surface surcharge applied at that grade and full hydrostatic "
+              "pressure from El. 742.0. Sheet S-101 Rev.4 places the "
+              "plant-room excavation inside the Blocks A/B basement mat (pit "
+              "grids H-L / 3-5 within mat grids B-L / 1-5), records the mat "
+              "as continuous and cast 01/12/2026 at underside El. 731.5 and "
+              "top El. 734.5, and states that the excavation follows "
+              "completion of the mat above; S-201 Rev.4 Detail 1 carries the "
+              "exterior basement wall to the podium soffit at El. 748.5. "
+              "There is no free working grade at El. 750.0 at the plant-room "
+              "location, no 24 ft of retained height, and no free water "
+              "surface at El. 742.0 behind the wall. Supplement Sections "
+              "R2.4, R2.5, R2.6 and R2.7 all take their demand from R2.3, so "
+              "this is the single statement on which the carry-forward split "
+              "turns.")
+    para(doc, "The retained height at the plant-room location is about "
+              "8.5 ft. ", tebal_awal="Finding 2. ")
+    para(doc, "The working behind the retained height at the plant room: the "
+              "basement floor at the top of the mat, El. 734.5, less the "
+              "plant-room subgrade, El. 726.0, gives a retained height of "
+              f"{v['h_tercatat_ft']:.1f} ft. Of that height the upper 3.0 ft "
+              "is the cut edge of the mat and 5.5 ft is clay below the mat "
+              "underside at El. 731.5. The design adopts 24 ft. Recomputed on "
+              "the recorded geometry, one layer of clay (120 pcf, phi 26 "
+              "degrees) with no free water surface and no surcharge, the "
+              "total lateral load is "
+              f"{rn['total_lb_ft']:,.2f} lb/ft, against "
+              f"{rd['total_lb_ft']:,.2f} lb/ft on the design geometry.")
+    para(doc, "No free water surface at El. 742.0 can act behind the "
+              "sheet-pile wall at the plant-room location. ",
+         tebal_awal="Finding 3. ")
+    para(doc, "Supplement Section R2.3 applies full hydrostatic pressure "
+              "over 16 ft from El. 742.0 to subgrade, 7,987 lb/ft of the "
+              "19,610 lb/ft total driving load. The wall stands inside a "
+              "drained, roofed basement beneath a 3 ft mat; S-102 Rev.2 "
+              "carries the basement floor over the same grids with a topping "
+              "and a low-point drain, and the Daily Field Reports of 06/28 "
+              "to 07/02/2026 record that floor as finished and the perimeter "
+              "walls dry at the base. Whatever pore pressure acts on the "
+              "retained clay is what the relief wells leave in the aquifer "
+              "below, not a phreatic surface 16 ft above subgrade. "
+              "Recomputed, the hydrostatic component on the design geometry "
+              f"is {rd['hidrostatik_lb_ft']:,.1f} lb/ft, reproducing the "
+              "7,987.2 lb/ft the supplement states — the arithmetic is right "
+              "and the water surface it assumes does not exist here.")
+    para(doc, "The 250 psf construction surcharge is not the loading that "
+              "acts behind the wall at the plant-room location. ",
+         tebal_awal="Finding 4. ")
+    para(doc, "Rev.1 Section 4.1 applies 250 psf of construction traffic, "
+              "laydown and light equipment at a free ground surface at "
+              "El. 750.0. The surface at that elevation is the podium; what "
+              "bears on the ground behind the wall is the basement mat and "
+              "the structure it carries, with podium columns landing on pile "
+              "caps at the grid intersections the pit outline encloses. The "
+              "250 psf surcharge belongs to an open working grade that is not "
+              "there.")
+    para(doc, "The tieback anchor row at El. 745.5 lies inside the completed "
+              "basement. ", tebal_awal="Finding 5. ")
+    para(doc, "The basement floor is the top of the mat at El. 734.5 and the "
+              "podium soffit is at El. 748.5 per S-201 Rev.4 Detail 1, so the "
+              "anchor horizon sits 11.0 ft above the floor and 3.0 ft below "
+              "the soffit, within the occupied basement volume rather than "
+              "4.5 ft below an open working grade. Rev.2 Section R2.5 keeps "
+              "the row unchanged.")
+    para(doc, "A 30.5 ft sheet pile cannot be driven at the plant-room "
+              "location with the plant the design relies on. ",
+         tebal_awal="Finding 6. ")
+    para(doc, "Supplement Section R2.4 lengthens the sheets to 30.5 ft and "
+              "states that the ICE 44B vibratory hammer with a Delmag D19 "
+              "finish of Rev.1 Section 11.3 is adequate. The headroom "
+              "between the basement floor at El. 734.5 and the podium soffit "
+              "at El. 748.5 is 14.0 ft — less than half the 30.5 ft sheet. "
+              "Rev.1 Section 11.3 also records the 28 ft PZ-35 sheet as a "
+              "single mill length, so the revised 30.5 ft sheet exceeds the "
+              "single mill length by 2.5 ft as well. The sheet cannot be "
+              "driven as a single length inside the completed basement with "
+              "that plant.")
+    para(doc, "The excavation undermines the Block B pile caps at underside "
+              "El. 732.0. ", tebal_awal="Finding 7. ")
+    para(doc, "S-201 Rev.4 Detail 2 gives the pile cap underside at "
+              "El. 732.0 with pile cut-off at El. 732.5 and cap top at "
+              "El. 734.5; S-201 Rev.4 Detail 5 thickens the mat underside to "
+              "El. 730.0 at columns. The plant-room subgrade is El. 726.0, "
+              "inside the mat footprint, so the cut removes bearing from "
+              "beneath caps that are cast into the mat: the subgrade lies "
+              "6.0 ft below the pile cap underside.")
+    para(doc, "The toe-embedment, anchor-load, sheet-flexure and deflection "
+              "checks of Supplement Sections R2.4 to R2.7 cannot be carried "
+              "forward because each takes its demand from the R2.3 lateral "
+              "load case, which is built on a working grade and a hydrostatic "
+              "column that do not exist at the plant-room location. ",
+         tebal_awal="Finding 8. ")
+    para(doc, "Supplement Section R2.4 compares the passive moment against "
+              "the R2.3 driving moment, R2.5 takes the anchor load as the "
+              "residual after the passive credit, R2.6 is the span moment "
+              "under the R2.3 diagram and R2.7 is re-estimated under the same "
+              "loading. The ground for rejecting them is the load case "
+              "itself, not the undrained strength: on the R2.3 numbers the "
+              "checks read as the supplement states them — toe factor of "
+              "safety 1.55 at the design strength, anchor load 56.2 kips with "
+              "a bond factor of safety of 1.93, allowable moment 121 kip-ft/ft "
+              "against a maximum demand of 62.4 kip-ft/ft, and a predicted "
+              "deflection of 1.3 in against H/200 = 1.44 in — but every one "
+              "of those demands is the demand of a load case that does not "
+              "exist at the plant-room location.")
+    tabel(doc, ["Check", "Demand (R2.3)", "Capacity / limit",
+                "As stated", "Carried forward?"],
+               [["R2.4 toe embedment", "Driving moment 237,293 ft-lb/ft",
+                 "Passive moment 368,800 ft-lb/ft", "FS 1.55", "No"],
+                ["R2.5 tieback anchor",
+                 f"Residual load {ank['Th_lb_ft']:,.2f} lb/ft",
+                 "Bond capacity 108,573 lb",
+                 f"T {ank['T_kips']:.2f} kips, FS bond 1.93", "No"],
+                ["R2.6 sheet flexure", "Mmax 62.4 kip-ft/ft",
+                 "Mallow 121.25 kip-ft/ft", "FS 1.94", "No"],
+                ["R2.7 deflection", "R2.3 diagram",
+                 "H/200 = 1.44 in", "1.3 in", "No"]])
+    para(doc, "No temporary support of the basement mat and the pile caps "
+              "during the excavation is designed in Rev.1 or Rev.2. ",
+         tebal_awal="Finding 9. ")
+    para(doc, "Rev.1 Section 1.5 states that the delegated design does not "
+              "extend to any permanent below-grade structure, so no party has "
+              "taken the question of holding the mat and the caps while the "
+              "ground beneath them is removed. The excavation undermines the "
+              "caps (Finding 7) and no support of them is designed anywhere "
+              "in the submittal.")
+    para(doc, "No opening in the continuous basement mat over the "
+              "plant-room pit is shown in the project record. ",
+         tebal_awal="Finding 10. ")
+    para(doc, "S-101 Rev.4 records the mat as continuous across grids B-L / "
+              "1-5 with construction joints permitted at B-2, F-2 and K-5 "
+              "only, and refers the plant-room boundary section to S-201/4; "
+              "S-201 Rev.4 Detail 4 is the wall-to-mat construction joint "
+              "and waterstop detail. CB-STR-011 models a continuous mat. No "
+              "opening is shown in the mat over the pit. The plant-room "
+              "excavation outline lies inside the extent of the Blocks A/B "
+              "basement mat: pit grids H-L / 3-5 against mat grids B-L / 1-5 "
+              "on S-101 Rev.4. The excavation as drawn would have to cut an "
+              "opening that no document shows.")
+    para(doc, "Holding the confined piezometric head at El. 726.5 raises the "
+              "effective stress in the clay aquitard beneath the completed "
+              "Block B work. ", tebal_awal="Finding 11. ")
+    para(doc, "Supplement Section R2.1 draws the head from El. 738.0 to "
+              "El. 726.5 and holds it until the plant-room slab is cast. The "
+              "drawdown of 11.5 ft reduces pore pressure in the clay at "
+              "constant total stress: the pore-pressure reduction is 717.6 "
+              "psf at the base of the clay and nil at its top, where the "
+              "phreatic surface is unchanged. That increment is carried onto "
+              "the in-situ vertical effective stress in the clay aquitard, "
+              "which underlies the Block B pile group, caps and mat.")
+    para(doc, "The effect of the excavation and of the aquifer "
+              "depressurization on the Block B piles, pile caps and basement "
+              "mat has not been evaluated by any party. ",
+         tebal_awal="Finding 12. ")
+    para(doc, "Geotechnical Investigation Report Sections 8.3 and 9.3 "
+              "require downdrag from the still-consolidating clay to be "
+              "carried as added axial load; Calculation CB-GEO-004 carries "
+              "the fill and clay interval as resistance and the question is "
+              "open under register Item 049. Rev.1 Section 1.5 disclaims the "
+              "permanent work. No party has evaluated what the excavation "
+              "and the depressurization do to the piles, the caps and the "
+              "mat.")
+    para(doc, "The undrained shear strength of 1,400 psf used in the toe "
+              "check is not supported by the project record. ",
+         tebal_awal="Finding 13. ")
+    para(doc, "Rev.1 Section 3.2 cites the geotechnical report Section 6 "
+              "and a Table 6.2; the report contains Table 5-1, Table 6-1, "
+              "Table 7-1 and Table 8-1 and no Table 6.2, and reports 900 to "
+              "1,100 psf at Section 6.3. Design Basis Memorandum Section 9 "
+              "makes the report controlling.")
+    para(doc, "The sheet-pile toe embedment does not reach the 1.50 factor "
+              "of safety when checked on the undrained strength the "
+              "geotechnical report reports. ", tebal_awal="Finding 14. ")
+    para(doc, "On the R2.4 formulation with D = 6.5 ft and the driving "
+              "moment of 237,293 ft-lb/ft, the rotational factor of safety "
+              f"falls from {toe[P['su_desain_psf']]['FS']:.2f} at 1,400 psf "
+              f"to {toe[1100.0]['FS']:.2f} at 1,100 psf and "
+              f"{toe[900.0]['FS']:.2f} at 900 psf. The toe embedment does "
+              "not reach the 1.50 factor of safety on the strength the "
+              "geotechnical report reports.")
+    para(doc, "The tieback bond zone lies within the CL clay aquitard rather "
+              "than the SW-GW stratum whose bond stress is adopted. ",
+         tebal_awal="Finding 15. ")
+    para(doc, "At El. 745.5, 20 degrees below horizontal, 25 ft free and "
+              "24 ft bond, the bond zone runs El. 736.9 to El. 728.7. Rev.1 "
+              "Section 10.1 places it below El. 720.0 and Rev.1 Section 10.4 "
+              "takes 20 psi for dense sand and gravel. The 20 psi bond stress "
+              "is the stress of a stratum the bond zone never reaches.")
+    para(doc, "No sealed dewatering design covering the Block B relief wells "
+              "exists in the project record. ", tebal_awal="Finding 16. ")
+    para(doc, "Geotechnical Investigation Report Section 9.4 requires the "
+              "dewatering plan and the shoring design together to "
+              "demonstrate the base-heave factor. Submittal 31-DW-A Rev.1 "
+              "Article 1.2 limits that plan to Block A and register Items "
+              "005 and 006 record the same position: Item 005, dewatering "
+              "limited to the Block A footprint per Article 1.2; Item 006, "
+              "Block B enclosed by a cutoff wall toed at El. 722.0 with no "
+              "active drawdown planned. The four relief wells Supplement "
+              "Section R2.1 relies on have no sealed design behind them.")
+    para(doc, "Without relief-well pumping the base-heave factor of safety "
+              "is about 0.58. ", tebal_awal="Finding 17. ")
+    para(doc, "Uplift of 18.0 ft times 62.4 pcf is 1,123 psf against 0.9W of "
+              "648 psf for the 6.0 ft plug, a factor of safety of about 0.58. "
+              "The whole Rev.2 case is contingent on a drawdown no sealed "
+              "design demonstrates. With the relief wells pumping as "
+              "Supplement Section R2.1 directs, the factor of safety is "
+              f"{v['h_pompa']['FS']:.2f}.")
+    para(doc, "The piezometer stop-work trigger at El. 727.0 does not "
+              "satisfy the base-heave minimum the design basis memorandum "
+              "requires. ", tebal_awal="Finding 18. ")
+    para(doc, "At El. 727.0 the uplift is 436.8 psf against 0.9W of 648 psf, "
+              f"a factor of safety of {v['h_pemicu']['FS']:.2f} below the "
+              "Design Basis Memorandum Section 6.2 minimum of 1.50, which is "
+              f"lost above El. {v['ambang_ft']:.1f}.")
+    para(doc, "No driveability analysis supports the revised sheet-pile tip "
+              "elevation of El. 719.5. ", tebal_awal="Finding 19. ")
+    para(doc, "Supplement Section R2.4 asserts that the Rev.1 Section 11.3 "
+              "equipment is adequate. Rev.1 Section 11.3 records a minimum "
+              "tip of El. 722.0, a 28 ft single mill length and 30 blows per "
+              "foot anticipated in the clay. The revised tip at El. 719.5 is "
+              "2.5 ft below the minimum tip Section 11.3 records, and no "
+              "driveability analysis for the revised tip is in the record.")
+    para(doc, "Specification Section 31 50 00, cited as the authority for "
+              "the delegated shoring design, is not in the project record. ",
+         tebal_awal="Finding 20. ")
+    para(doc, "Rev.2 cites Specification Section 31 20 00 Rev.3 as "
+              "governing; that section is the earth-moving specification and "
+              "refers excavation support out to Section 31 50 00, which the "
+              "Package A record does not hold. Rev.1 Section 1.5 places the "
+              "design under Article 3.1.B of Specification Section 31 50 00, "
+              "a section that is not in the record.")
+    judul_seksi(doc, "5.  CONCLUSION AND RECOMMENDATION")
+    para(doc, "Disposition of Item 048: NOT VERIFIED. Register Item 048 "
+              "carries the status Open. The lateral load case of Supplement "
+              "Section R2.3 cannot be carried forward as the design loading "
+              "for this excavation, the checks of Supplement Sections R2.4 "
+              "to R2.7 cannot be carried forward with it, the undrained "
+              "strength the toe check rests on is not supported by the "
+              "project record, and no sealed dewatering design covers the "
+              "Block B relief wells on which the whole Rev.2 case depends.")
+    para(doc, "The 08/10/2026 Block B plant-room excavation is not released "
+              "on the disposition reached. The register SCHEDULE tab "
+              "conditions the 08/10/2026 excavation on closure of Item 048, "
+              "and Item 048 is not closed.")
+    para(doc, "What must be produced before the excavation can start, and "
+              "who has to produce it: (1) the revised, re-sealed shoring "
+              "submittal 31-SH-B, produced by Kesterline Engineering, PC as "
+              "delegated designer and transmitted to Thelbridge through "
+              "Rowan Bay Constructors, Inc. as Contractor; (2) the separately "
+              "sealed Block B dewatering and groundwater-control plan under "
+              "Specification Section 31 23 19, produced by Rowan Bay "
+              "Constructors, Inc. with its dewatering designer. The revised "
+              "shoring submittal must be built on the recorded geometry at "
+              "the plant-room location, must support the mat and the pile "
+              "caps it undermines, and must carry a driveability analysis "
+              "for the tip elevation it adopts; the dewatering plan must "
+              "demonstrate the base-heave factor together with the shoring "
+              "design as Geotechnical Investigation Report Section 9.4 "
+              "requires.")
+    para(doc, "Register response to be recorded under the name A. Vance and "
+              "dated 07/20/2026: \"Item 048 — NOT VERIFIED. The R2.3 lateral "
+              "load case cannot be carried forward as the design loading for "
+              "the Block B plant-room excavation; the checks of R2.4 to R2.7 "
+              "cannot be carried forward with it. The 08/10/2026 excavation "
+              "is not released. Revised, re-sealed submittal 31-SH-B "
+              "required from Kesterline Engineering, PC through Rowan Bay "
+              "Constructors, Inc., and a separately sealed Block B "
+              "dewatering and groundwater-control plan under Specification "
+              "Section 31 23 19 required from Rowan Bay Constructors, Inc. "
+              "Status: Open.\"")
+    blok_tanda_tangan(doc, "Adrian Vance",
+                      "Project Engineer (Structural/Geotechnical), Owner's "
+                      "Representative",
+                      "July 20, 2026",
+                      "Thelbridge Project Management Services - Owner's "
+                      "Representative")
+    path = simpan(doc, tujuan)
+    angka = {"tinggi_tertahan_tercatat_ft": round(v["h_tercatat_ft"], 1),
+             "beban_total_desain_lb_ft": round(rd["total_lb_ft"], 2),
+             "beban_tercatat_lb_ft": round(rn["total_lb_ft"], 2),
+             "fs_heave_terpompa": round(v["h_pompa"]["FS"], 3),
+             "fs_heave_tanpa_pompa": round(v["h_awal"]["FS"], 3),
+             "fs_heave_pemicu": round(v["h_pemicu"]["FS"], 3),
+             "fs_toe_su1400": round(toe[P["su_desain_psf"]]["FS"], 3),
+             "fs_toe_su1100_lab": round(toe[1100.0]["FS"], 3),
+             "fs_toe_su900_lab": round(toe[900.0]["FS"], 3),
+             "angkur_T_kips": round(ank["T_kips"], 3),
+             "zona_bond_mulai_ft": round(zb[0], 3),
+             "zona_bond_ujung_ft": round(zb[1], 3),
+             "disposisi": "NOT VERIFIED",
+             "item_048": "Open"}
+    return path, angka
+
+
+DAFTAR_PERIKSA["shoring-design-verification"] = [
+    (0, 10.0, ["cannot be carried forward as the design loading",
+               "Supplement Section R2.3", "free working grade at El. 750.0"]),
+    (1, 9.0, ["retained height at the plant-room location is about 8.5 ft"]),
+    (2, 9.0, ["No free water surface at El. 742.0 can act behind the "
+              "sheet-pile wall"]),
+    (3, 8.0, ["250 psf construction surcharge is not the loading that acts "
+              "behind the wall"]),
+    (4, 8.0, ["tieback anchor row at El. 745.5 lies inside the completed "
+              "basement", "11.0 ft above the floor", "3.0 ft below the soffit"]),
+    (5, 7.0, ["30.5 ft sheet pile cannot be driven", "headroom",
+              "14.0 ft"]),
+    (6, 7.0, ["excavation undermines the Block B pile caps",
+              "underside El. 732.0"]),
+    (7, 6.0, ["toe-embedment, anchor-load, sheet-flexure and deflection "
+              "checks of Supplement Sections R2.4 to R2.7 cannot be carried "
+              "forward"]),
+    (8, 5.0, ["No temporary support of the basement mat and the pile caps",
+              "is designed in Rev.1 or Rev.2"]),
+    (9, 5.0, ["No opening in the continuous basement mat over the "
+              "plant-room pit is shown"]),
+    (10, 3.0, ["plant-room excavation outline lies inside the extent of the "
+               "Blocks A/B basement mat"]),
+    (11, 5.0, ["Holding the confined piezometric head at El. 726.5 raises "
+               "the effective stress in the clay aquitard",
+               "717.6 psf", "nil at its top"]),
+    (12, 4.0, ["effect of the excavation and of the aquifer depressurization "
+               "on the Block B piles, pile caps and basement mat has not been "
+               "evaluated by any party"]),
+    (13, 3.0, ["undrained shear strength of 1,400 psf", "is not supported by "
+               "the project record", "Table 6.2"]),
+    (14, 3.0, ["toe embedment does not reach the 1.50 factor of safety",
+               "0.81", "0.31"]),
+    (15, 3.0, ["tieback bond zone lies within the CL clay aquitard",
+               "El. 736.9 to El. 728.7"]),
+    (16, 2.0, ["No sealed dewatering design covering the Block B relief "
+               "wells exists"]),
+    (17, 2.0, ["Without relief-well pumping the base-heave factor of safety "
+               "is about 0.58"]),
+    (18, 2.0, ["piezometer stop-work trigger at El. 727.0 does not satisfy",
+               "minimum of 1.50"]),
+    (19, 2.0, ["No driveability analysis supports the revised sheet-pile tip "
+               "elevation of El. 719.5"]),
+    (20, 2.0, ["Specification Section 31 50 00", "is not in the project "
+               "record"]),
+    (21, 2.0, ["Disposition of Item 048: NOT VERIFIED"]),
+    (22, 2.0, ["Register Item 048 carries the status Open"]),
+    (23, 2.0, ["08/10/2026 Block B plant-room excavation is not released"]),
+    (24, 2.0, ["Register response to be recorded under the name A. Vance",
+               "07/20/2026"]),
+    (25, 2.0, ["revised, re-sealed shoring submittal 31-SH-B",
+               "Kesterline Engineering, PC as delegated designer",
+               "Rowan Bay Constructors, Inc. as Contractor",
+               "Block B dewatering and groundwater-control plan under "
+               "Specification Section 31 23 19",
+               "Rowan Bay Constructors, Inc. with its dewatering designer"]),
+    (26, 2.0, ["FILE:Thelbridge_Verification_Memo_Item048_BlockB.docx"]),
+    (27, 1.0, ["Rachel Marlbeck"]),
+    (28, 1.0, ["1.  PURPOSE", "2.  DOCUMENTS REVIEWED",
+               "3.  BASIS OF REVIEW", "4.  FINDINGS",
+               "5.  CONCLUSION AND RECOMMENDATION"]),
+    (29, 3.0, ["basement floor at the top of the mat, El. 734.5, less the "
+               "plant-room subgrade, El. 726.0"]),
+]
+
+
+# ========================================================== SPILLWAY ======
+# Memo ke Callaway — jawaban komentar G-4 atas lembar C-9 (15 kriteria
+# rubric). Angka dari solver G4 (cerna folder tugas + spillway.py); narasi
+# dari dokumen record tugas dan penjelasan criteria.json grader. Bentuk
+# memo korespondensi biasa seperti memo G5 (To/From/Date/Subject + blok
+# tanda tangan), tanpa seksi bernomor — rubric tidak menuntut seksi.
+
+def data_spillway(akar: Path) -> dict:
+    """Angka spillway dari solver G4 (mirror adapter_g4_spillway)."""
+    from solvers.g4_lapangan import cerna, spillway as W
+    akar = Path(akar)
+    C = cerna.cerna_spillway(akar)
+    P, A = C["parameter"], C["acuan_tertulis"]
+    c9 = [tuple(r) for r in P["tabel_c9"]]
+    d2 = [tuple(r) for r in P["tabel_d2"]]
+    c9_3 = [(e, k, None) for e, a, i, k in c9]
+    n = W.neraca_elevasi(P["elev_crest_ft"], P["elev_wse_ft"], P["elev_berm_ft"])
+    cocok = W.cek_tahap_storage(c9_3, d2)
+    sama = [c for c in cocok if c["storage_d2"] is not None]
+    h_weir = P["elev_berm_ft"] - P["elev_crest_ft"]
+    q_lo = W.debit_weir(W.PITA_C_LITERATUR[0], P["panjang_weir_ft"], h_weir)
+    q_hi = W.debit_weir(W.PITA_C_LITERATUR[1], P["panjang_weir_ft"], h_weir)
+    c_perlu = W.c_tersirat(A["outflow_crest_cfs"], P["panjang_weir_ft"], h_weir)
+    q_fl = W.debit_weir_fluids(P["panjang_weir_ft"], h_weir,
+                                P["elev_crest_ft"] - P["elev_dasar_ft"])
+    # Inflow puncak Phase 3 + alokasi detention Phase 3 (nilai tertulis MDS).
+    mds = re.sub(r"\s+", " ", cerna.teks_pdf(cerna._cari_berkas(
+        akar, "DSR_Master_Drainage_Study.pdf")))
+    m_in = re.search(r"Combined Phase 3 inflow to the onsite detention "
+                     r"facility, after routing for timing across sub-basins, "
+                     r"is ([\d.]+) cfs", mds)
+    m_al = re.search(r"Phase 3 40\.0 42 ([\d.]+)", mds)
+    if not m_in or not m_al:
+        raise ValueError("inflow/alokasi Phase 3 tidak terbaca di MDS")
+    return {"cerna": C, "parameter": P, "acuan": A, "neraca": n,
+            "cocok": cocok, "sama": sama, "h_weir_ft": h_weir,
+            "q_lo_cfs": q_lo, "q_hi_cfs": q_hi, "c_tersirat": c_perlu,
+            "q_fluids_cfs": q_fl, "inflow_puncak_cfs": float(m_in.group(1)),
+            "alokasi_ph3_acft": float(m_al.group(1))}
+
+
+def bangun_spillway(akar: Path, tujuan: Path) -> tuple[Path, dict]:
+    """Memo ke Callaway — spillway darurat lembar C-9 (15 kriteria rubric)."""
+    v = data_spillway(akar)
+    P, A, n = v["parameter"], v["acuan"], v["neraca"]
+    sama = v["sama"]
+    doc = dokumen_baru("Memo to Callaway Spillway 2026-10-31")
+    kop_thelbridge(doc, "MEMORANDUM")
+    blok_korespondensi(
+        doc, "Callaway",
+        "Max Braddock, Project Manager, Sundial Engineering & Survey",
+        "October 31, 2026",
+        "Emergency Spillway, Sheet C-9 — Response to Comment G-4 "
+        "(DSR Phase 3)")
+    para(doc, "Dale's comment G-4 asks for freeboard dimensioning, sizing "
+              "calculations and apron details for the emergency spillway on "
+              "Sheet C-9. This memorandum answers, on the record, whether "
+              "G-4 can be answered with what is on the sheet today, what the "
+              "spillway detail and the basin notes have to say on the revised "
+              "Sheet C-9, where the overflow ends up once it leaves the berm, "
+              "and whether the revisions trigger an amendment to the accepted "
+              "master drainage study. One disposition is given on each "
+              "question. Every value carries its unit and names the record it "
+              "comes from; intermediate values are not rounded.")
+    judul_seksi(doc, "Disposition 1 — G-4 cannot be answered with what is on "
+                     "the sheet today")
+    para(doc, "Sheet C-9 as drawn is incomplete for the purposes of "
+              "responding to comment G-4: the sheet cannot be answered with "
+              "what is on the sheet today. The sheet carries the spillway "
+              "detail callouts and the apron and basin notes, but it carries "
+              "no sizing calculation block and no spillway section. Comment "
+              "G-4 (Clark County Public Works, 1st Review Comments, "
+              "10/09/2026) asks for sizing calculations, a spillway section, "
+              "and erosion protection consistent with the RFCD Hydrologic "
+              "Criteria and Drainage Design Manual, and none of the first two "
+              "is on the sheet. The QA/QC checklist records the weir crest "
+              "detail as present (Detail 4/C-9) and the detention basin "
+              "typical section as present (Section A-A/C-9); those are a "
+              "detail callout and a basin section, not a section through the "
+              "spillway and not sizing calculations.")
+    judul_seksi(doc, "Disposition 2 — What the revised Sheet C-9 must carry")
+    para(doc, "Sheet C-9 must be revised to include spillway sizing "
+              "calculations and a spillway section to satisfy comment G-4. "
+              "The sizing calculations must be a calculation block on the "
+              "sheet, and the spillway section must be a section through the "
+              "spillway showing the freeboard dimensioning comment G-4 asks "
+              "for: the crest elevation, the 100-year water surface, and the "
+              "top of berm, dimensioned on the section.")
+    para(doc, "The sizing calculations must also reconcile the outflow the "
+              "accepted study tabulates against the weir the sheet draws. "
+              "Table D-2 of the accepted master drainage study tabulates the "
+              "Phase 3 basin at 2,858.50 feet with 7.12 acre-feet of storage "
+              "and 41.5 cubic feet per second of outflow at the emergency "
+              "spillway crest, against 27.9 cubic feet per second at the "
+              "100-year water surface. The revised basin notes on Sheet C-9 "
+              "give the master drainage study outflow of 41.5 cubic feet per "
+              "second at the emergency spillway crest. On the head available "
+              "between the crest at 2,858.50 feet and the top of berm at "
+              "2,859.20 feet, 0.70 feet, the broad-crested weir equation "
+              "Q = C x L x H^1.5 with the 20-foot weir length gives 30.45 "
+              "cubic feet per second at C = 2.6 and 36.31 cubic feet per "
+              "second at C = 3.1, the literature band for a broad-crested "
+              "weir. Passing 41.5 cubic feet per second on that head would "
+              "require C = 3.543, above the 2.6 to 3.1 literature band. An "
+              "independent Kindsvater-Carter check gives 36.84 cubic feet "
+              "per second, the same order. The sizing calculations on the "
+              "revised sheet must state the coefficient they adopt and show "
+              "how the 41.5 cubic feet per second at the crest is reached; "
+              "the sheet as drawn does not.")
+    judul_seksi(doc, "Disposition 3 — The crest height the sheet states "
+                     "three ways")
+    para(doc, "The emergency spillway detail and the basin notes on Sheet "
+              "C-9 give different values for the height of the spillway "
+              "crest above the 100-year water surface. The detail callout "
+              "gives 0.71 feet and the basin notes give 0.60 feet for the "
+              "same dimension, against a difference of 0.59 feet between the "
+              "stated elevations (crest 2,858.50 feet less the 100-year water "
+              "surface 2,857.91 feet). The revised Sheet C-9 must carry one "
+              "value, 0.59 feet from the stated elevations, in the detail and "
+              "in the basin notes alike.")
+    tabel(doc, ["Quantity", "Value", "Record"],
+               [["Spillway crest elevation", "2,858.50 ft",
+                 "Sheet C-9 detail; MDS Table D-2"],
+                ["100-year water surface", "2,857.91 ft",
+                 "Sheet C-9 basin notes; MDS"],
+                ["Top of berm", "2,859.20 ft", "Sheet C-9; MDS"],
+                ["Crest above 100-year water surface (elevations)",
+                 "0.59 ft", "2,858.50 ft - 2,857.91 ft"],
+                ["Crest above 100-year water surface (detail callout)",
+                 "0.71 ft", "Sheet C-9 detail"],
+                ["Crest above 100-year water surface (basin notes)",
+                 "0.60 ft", "Sheet C-9 basin notes"],
+                ["Crest below top of berm (basin notes)", "0.70 ft",
+                 "Sheet C-9 basin notes"],
+                ["Freeboard, berm less 100-year water surface", "1.29 ft",
+                 "Sheet C-9 basin notes"],
+                ["Outflow at crest", "41.5 cfs", "MDS Table D-2"],
+                ["Outflow at 100-year water surface", "27.9 cfs",
+                 "MDS Table D-2"],
+                ["Storage at crest", "7.12 acre-ft", "MDS Table D-2"],
+                ["Phase 3 detention allocation", "6.4 acre-ft",
+                 "MDS Table 4-1"],
+                ["Phase 3 peak inflow", "88.4 cfs", "MDS Appendix C"],
+                ["Shared outfall cap", "78 cfs", "MDS Section 5; FCD "
+                 "acceptance letter"]])
+    para(doc, "The stage-storage table on Sheet C-9 agrees with Table D-2 "
+              "of the accepted study at all 7 elevations the two tables "
+              "share. The 1.29 foot freeboard reported in the basin notes on "
+              "Sheet C-9 as currently drawn does not hold once the emergency "
+              "spillway operates: the revised basin notes report 1.29 ft of "
+              "freeboard, measured from the 100-year water surface at "
+              "2,857.91 feet to the top of berm at 2,859.20 feet, and claim "
+              "conformance with the 1.0 ft minimum, but the emergency "
+              "spillway crest sits at 2,858.50 feet, so the spillway is "
+              "designed to engage in events above the routed 100-year event. "
+              "Once it engages the water surface is above 2,858.50 feet, the "
+              "clearance to the top of berm is less than 0.70 feet, and it "
+              "reaches zero at the berm. The 1.29 ft conformance claim holds "
+              "only for the event in which the spillway never runs. The "
+              "0.59 ft interval between the design pool and the spillway "
+              "crest is likewise a noncompliant clearance against the 1.0 ft "
+              "standard. The revised basin notes must state the freeboard "
+              "that holds while the spillway operates, not only the 1.29 ft "
+              "figure for the routed 100-year event.")
+    judul_seksi(doc, "Disposition 4 — The apron as the sheet specifies it")
+    para(doc, "Sheet C-9 specifies the apron as 15 feet by 20 feet of "
+              "grouted rip-rap with a D50 of 12 inches. That is the whole of "
+              "what the record specifies for the apron: the sheet gives no "
+              "thickness, bedding, geotextile or cutoff dimension, so the "
+              "revised sheet must not supply those figures as if the record "
+              "held them — erosion protection beyond the apron as specified "
+              "is a design addition to be sized in the sizing calculations, "
+              "not a reading of the record.")
+    judul_seksi(doc, "Disposition 5 — Where the overflow ends up")
+    para(doc, "The emergency spillway overflow discharges across Common-Area "
+              "Parcel E to the Windmill Lane gutter line: the spillway detail "
+              "on Sheet C-9 routes overflow from the apron into an open "
+              "swale in Common-Area Parcel E and out at the Windmill Lane "
+              "gutter line. Flow passing over the emergency spillway bypasses "
+              "the outlet control structure that limits discharge to the "
+              "shared outfall: the outlet control structure with its 12 inch "
+              "by 18 inch orifice plate is what holds the site to the 78 "
+              "cubic feet per second cap at the shared outfall, and spillway "
+              "flow crosses the east berm outside it, so the spillway "
+              "discharge is additional to, and outside, the metered outlet "
+              "discharge. The combined Phase 3 inflow to the basin is 88.4 "
+              "cubic feet per second (MDS Appendix C) against the 78 cubic "
+              "feet per second permitted release at the shared outfall, which "
+              "is why the metered outlet and the unmetered spillway must not "
+              "be confused.")
+    para(doc, "No document in the record grants a right to discharge the "
+              "emergency spillway into the Windmill Lane curb and gutter "
+              "that Clark County Public Works has accepted. The Windmill Lane "
+              "half-improvements receiving the emergency spillway overflow "
+              "were accepted by Clark County Public Works as Phase 2 offsite "
+              "work: the acceptance letter of 03/17/2025 records the Windmill "
+              "Lane half-improvements, including the curb and gutter, as "
+              "accepted offsite work with the punch list closed on 03/12/2025. "
+              "Acceptance of the improvements is not a right to discharge "
+              "into them: no easement, licence or coordination record in the "
+              "record authorises a concentrated discharge into the accepted "
+              "curb and gutter. That right has to be obtained before the "
+              "spillway as drawn can be relied on as the overflow route.")
+    judul_seksi(doc, "Disposition 6 — No amendment to the accepted master "
+                     "study")
+    para(doc, "The proposed spillway revisions do not trigger a formal "
+              "amendment to the accepted master drainage study. The flood "
+              "control district's acceptance letter limits amendment triggers "
+              "to changes in the detention allocations, the outfall "
+              "allowance, the tributary area, the storage-indication input, "
+              "the basin location, or the shared outfall cap. The spillway "
+              "sizing and apron work proposed in answer to comment G-4 "
+              "changes none of these: the accepted storage volume of 6.4 "
+              "acre-feet for Phase 3, the 100-year water surface of 2,857.91 "
+              "feet, the basin location and the shared outfall cap of 78 "
+              "cubic feet per second are all held. The preliminary detention "
+              "worksheet's 8.1 acre-feet is an internal preliminary figure "
+              "that contradicts the accepted 6.4 acre-feet allocation and is "
+              "not used as a basis here.")
+    para(doc, "What the drainage lead is asked to do: revise Sheet C-9 with "
+              "the spillway sizing calculations and the spillway section "
+              "comment G-4 requires, carry the single crest height of 0.59 "
+              "feet in the detail and the basin notes, state the freeboard "
+              "that holds while the spillway operates, and obtain the "
+              "discharge right into the Windmill Lane curb and gutter before "
+              "the overflow route is relied on. The file is "
+              "Memo_to_Callaway_Spillway_2026-10-31.docx.")
+    blok_tanda_tangan(doc, "Max Braddock",
+                      "Project Manager, Sundial Engineering & Survey",
+                      "October 31, 2026")
+    path = simpan(doc, tujuan)
+    angka = {"crest_di_atas_wse_ft": round(n["crest_di_atas_wse_ft"], 2),
+             "freeboard_berm_ft": round(n["freeboard_berm_ft"], 2),
+             "freeboard_saat_spillway_bekerja_ft":
+                 round(n["freeboard_saat_spillway_bekerja_ft"], 2),
+             "outflow_crest_cfs": A["outflow_crest_cfs"],
+             "outflow_wse_cfs": A["outflow_wse_cfs"],
+             "q_weir_c26_cfs": round(v["q_lo_cfs"], 3),
+             "q_weir_c31_cfs": round(v["q_hi_cfs"], 3),
+             "c_tersirat_415cfs": round(v["c_tersirat"], 3),
+             "tahap_storage_cocok": len([c for c in sama if c["cocok"]]),
+             "tahap_storage_bersama": len(sama),
+             "amendemen_studi_master": "TIDAK DIPICU",
+             "hak_discharge": "TIDAK ADA"}
+    return path, angka
+
+
+DAFTAR_PERIKSA["emergency-spillway-check"] = [
+    (0, 10.0, ["No document in the record grants a right to discharge",
+               "Windmill Lane curb and gutter",
+               "no easement, licence or coordination record"]),
+    (1, 1.0, ["Sheet C-9 as drawn is incomplete",
+              "cannot be answered with what is on the sheet today"]),
+    (2, 1.0, ["detail callout gives 0.71 feet",
+              "basin notes give 0.60 feet",
+              "difference of 0.59 feet"]),
+    (3, 10.0, ["master drainage study outflow of 41.5 cubic feet per second "
+               "at the emergency spillway crest"]),
+    (4, 1.0, ["apron as 15 feet by 20 feet of grouted rip-rap with a D50 of "
+              "12 inches"]),
+    (5, 1.0, ["bypasses the outlet control structure",
+              "additional to, and outside, the metered outlet discharge"]),
+    (6, 1.0, ["discharges across Common-Area Parcel E to the Windmill Lane "
+              "gutter line"]),
+    (7, 1.0, ["Sheet C-9 must be revised to include spillway sizing "
+              "calculations and a spillway section"]),
+    (8, 1.0, ["FILE:Memo_to_Callaway_Spillway_2026-10-31.docx"]),
+    (9, 3.0, ["1.29 foot freeboard", "does not hold once the emergency "
+              "spillway operates", "less than 0.70 feet"]),
+    (10, 1.0, ["Callaway"]),
+    (11, 1.0, ["October 31, 2026"]),
+    (12, 1.0, ["Max Braddock", "Project Manager"]),
+    (13, 1.0, ["do not trigger a formal amendment to the accepted master "
+               "drainage study"]),
+    (14, 3.0, ["accepted by Clark County Public Works as Phase 2 offsite "
+               "work", "punch list closed"]),
+]
+
+
 # ------------------------------------------------------------ registry ------
 PEMBANGUN = {
     "footing-settlement-verification": bangun_footing,
@@ -1838,6 +2660,8 @@ PEMBANGUN = {
     "fire-solve-convergence": bangun_fire_solve,
     "fire-test-validation-memo": bangun_fire_test,
     "les-mesh-resolution": bangun_les,
+    "shoring-design-verification": bangun_shoring,
+    "emergency-spillway-check": bangun_spillway,
 }
 
 

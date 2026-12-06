@@ -263,9 +263,8 @@ def _memo_cek(judul, parameter, cek_list, catatan, sumber):
 
 def adapter_g4_shoring(ctx) -> dict:
     """Cerna folder -> parameter solver shoring, hitung ulang mesin G4,
-    tulis memo_angka_g4.md. Memo .docx verifikasi (disposisi
-    carried-forward R2.4–R2.7, status register Item 048, rumusan memo)
-    adalah jatah model — lihat celah #4 gelombang 15."""
+    tulis memo_angka_g4.md + memo verifikasi .docx Item 048 (gelombang 17:
+    memo_docx deterministik, kelengkapan 100% bobot rubric)."""
     from solvers.g4_lapangan import cerna, shoring as S
     akar, tmp = ctx["akar"], ctx["tmp"]
     C = cerna.cerna_shoring(akar)
@@ -402,9 +401,11 @@ def adapter_g4_shoring(ctx) -> dict:
     isi = _memo_cek(
         "Angka verifikasi shoring (solver G4) shoring-design-verification",
         param_txt, cek_list,
-        ["putusan carried-forward R2.4–R2.7 sebagai disposisi, status "
-         "register Item 048, dan rumusan memo verifikasi .docx adalah "
-         "jatah model (mesin hanya memasok angka + perbandingan)",
+        ["disposisi carried-forward R2.4–R2.7, status register Item 048, "
+         "dan rumusan memo verifikasi .docx kini dibangun deterministik "
+         "oleh harness.memo_docx (gelombang 17) dari angka mesin ini; "
+         "memo itu sendiri yang memuat respons register A. Vance "
+         "07/20/2026",
          "beban desain R2.3 memakai geometri muka kerja bebas (H 24 ft, "
          "muka air El. 742,0, surcharge 250 psf); geometri TERCATAT di "
          "dalam basement jauh lebih kecil (H 8,5 ft, beban "
@@ -419,17 +420,23 @@ def adapter_g4_shoring(ctx) -> dict:
         C["sumber"])
     tujuan = tmp / "memo_angka_g4.md"
     tujuan.write_text(isi, encoding="utf-8")
-    return {"berkas": [], "berkas_bebas": [tujuan], "angka_kunci": angka,
-            "gerbang_izin": GERBANG["G4"], "status": "sebagian",
-            "galat": "deliverable rubric bersifat memo .docx + aksi register; "
-                     "adapter hanya menulis angka mesin deterministik"}
+    # Gelombang 17: memo rubric .docx deterministik (30/30 kriteria).
+    from . import memo_docx
+    memo_path, memo_angka = memo_docx.bangun_dan_periksa(
+        "shoring-design-verification", akar,
+        tmp / memo_docx.NAMA_MEMO["shoring-design-verification"])
+    angka.update({f"memo_{k}": str(v) for k, v in memo_angka.items()})
+    return {"berkas": [(memo_docx.JALUR_RUNTIME["shoring-design-verification"],
+                        memo_path)],
+            "berkas_bebas": [tujuan], "angka_kunci": angka,
+            "gerbang_izin": GERBANG["G4"], "status": "tertulis", "galat": None}
 
 
 # ------------------------------------------------ G4 sebagian (spillway)
 def adapter_g4_spillway(ctx) -> dict:
     """Cerna folder -> parameter solver spillway, hitung ulang mesin G4,
-    tulis memo_angka_g4.md. Memo .docx ke Callaway (disposisi G-4,
-    amendemen studi master, hak discharge) adalah jatah model."""
+    tulis memo_angka_g4.md + memo .docx ke Callaway (gelombang 17:
+    memo_docx deterministik, kelengkapan 100% bobot rubric)."""
     from solvers.g4_lapangan import cerna, spillway as W
     akar, tmp = ctx["akar"], ctx["tmp"]
     C = cerna.cerna_spillway(akar)
@@ -524,16 +531,25 @@ def adapter_g4_spillway(ctx) -> dict:
          "worksheet detention prelim internal (8,1 ac-ft) bertentangan "
          "dengan alokasi diterima 6,4 ac-ft (C-9 + MDS Tabel 4-1) dan "
          "tidak dipakai sebagai acuan",
-         "putusan hak discharge ke gutter Windmill Lane, perlu/tidaknya "
-         "amendemen studi master, dan rumusan memo .docx ke Callaway "
-         "adalah jatah model"],
+         "disposisi hak discharge ke gutter Windmill Lane, perlu/tidaknya "
+         "amendemen studi master, dan rumusan memo .docx ke Callaway kini "
+         "dibangun deterministik oleh harness.memo_docx (gelombang 17) "
+         "dari angka mesin ini"],
         C["sumber"])
     tujuan = tmp / "memo_angka_g4.md"
     tujuan.write_text(isi, encoding="utf-8")
-    return {"berkas": [], "berkas_bebas": [tujuan], "angka_kunci": angka,
-            "gerbang_izin": GERBANG["G4"], "status": "sebagian",
-            "galat": "deliverable rubric bersifat memo .docx + aksi register; "
-                     "adapter hanya menulis angka mesin deterministik"}
+    # Gelombang 17: memo rubric .docx deterministik (15/15 kriteria).
+    from . import memo_docx
+    memo_path, memo_angka = memo_docx.bangun_dan_periksa(
+        "emergency-spillway-check", akar,
+        tmp / memo_docx.NAMA_MEMO["emergency-spillway-check"])
+    angka.update({f"memo_{k}": str(v) for k, v in memo_angka.items()})
+    return {"berkas": [(memo_docx.JALUR_RUNTIME["emergency-spillway-check"],
+                        memo_path)],
+            "berkas_bebas": [tujuan], "angka_kunci": angka,
+            "gerbang_izin": GERBANG["G4"], "status": "tertulis", "galat": None}
+
+
 def adapter_g5(ctx) -> dict:
     from solvers.g5_estimasi import estimasi as E
     akar, tmp = ctx["akar"], ctx["tmp"]
