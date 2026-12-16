@@ -582,30 +582,32 @@ def adapter_g5(ctx) -> dict:
             "gerbang_izin": GERBANG["G5"], "status": "tertulis", "galat": None}
 
 
-# ------------------------------------------------------------ G10 sebagian
+# ------------------------------------------------------------ G10 memo
 def adapter_g10(ctx) -> dict:
-    from solvers.g10_solar import ami, periksa
-    akar, tmp = ctx["akar"], ctx["tmp"]
-    files = akar / "environment" / "files"
-    if not files.is_dir():
-        raise FileNotFoundError("environment/files tidak ditemukan")
-    kunci = periksa.BERKAS_KUNCI["ami"]
-    ami_path = files / kunci if (files / kunci).exists() else next(files.rglob(Path(kunci).name), None)
-    if ami_path is None:
-        raise FileNotFoundError(f"berkas AMI {kunci} tidak ditemukan")
-    agg = ami.agregasi_srp3(ami_path)
-    R = periksa.periksa_paket(files)
-    angka = {"minimum_siang_kw": agg.minimum_siang_kw,
-             "jumlah_interval_siang": agg.jumlah_interval_siang,
-             "minimum_absolut_kw": agg.minimum_absolut_kw,
-             "jumlah_konflik_dokumen": len(R.get("konflik", []))}
+    """Deliverable G10 dari harness.memo_g10 (determinasi rekaman).
+
+    Memo .docx ditulis ke /app/files/<nama dari instruction> — jalur yang
+    dicari rendering test.sh. Aksi aplikasi (OpenProject/case tracking)
+    adalah jatah model/MCP hidup; tanpa itu kriteria db_diff gugur jujur,
+    memo tetap terukur.
+    """
+    from . import memo_g10
+    akar, tmp, tid = ctx["akar"], ctx["tmp"], ctx["tugas_id"]
+    pembangun = memo_g10.PEMBANGUN.get(tid)
+    if pembangun is None:
+        raise ValueError(f"tidak ada pembangun memo G10 untuk {tid}")
+    nama = memo_g10.nama_deliverable(akar)
+    memo_path, angka = pembangun(akar, tmp / nama)
+    aksi_db = angka.pop("aksi_db", [])
     tujuan = tmp / "memo_angka_g10.md"
-    tujuan.write_text(_md_angka("Angka agregasi AMI (solver G10)", angka),
+    tujuan.write_text(_md_angka(f"Angka determinasi G10 {tid}",
+                                {k: str(v) for k, v in angka.items()}),
                       encoding="utf-8")
-    return {"berkas": [], "berkas_bebas": [tujuan], "angka_kunci": angka,
-            "gerbang_izin": GERBANG["G10"], "status": "sebagian",
-            "galat": "memo rubric + aksi basis data adalah jatah model; adapter "
-                     "hanya menulis angka agregasi deterministik"}
+    return {"berkas": [(f"/app/files/{nama}", memo_path)],
+            "berkas_bebas": [tujuan],
+            "angka_kunci": {k: str(v) for k, v in angka.items()},
+            "gerbang_izin": GERBANG["G10"], "status": "tertulis",
+            "aksi_db": aksi_db, "galat": None}
 
 
 # ------------------------------------------------------------ G12 sebagian

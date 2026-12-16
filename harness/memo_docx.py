@@ -1073,6 +1073,15 @@ def pecahkan_controldict_terkirim(akar: Path) -> Path | None:
     for p in akar.rglob("controlDict"):
         if "CFDME-2025-041" in str(p) and "Case/system" in str(p):
             return p
+    # Tata letak eval natif Kaggle: tugas-tugas bersaudara di tasks/<id>/,
+    # snapshot fire-test adalah saudara akar (bukan tasks-dev/tasks/...).
+    for saudara in sorted(akar.parent.glob("*/environment/*/")):
+        cand = saudara / rel
+        if cand.is_file():
+            return cand
+    for p in akar.parent.rglob("controlDict"):
+        if "CFDME-2025-041" in str(p) and "Case/system" in str(p):
+            return p
     default = sumber.BERKAS["controldict_terkirim"]
     if Path(default).is_file():
         return Path(default)

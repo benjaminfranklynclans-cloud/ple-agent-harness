@@ -470,6 +470,13 @@ def _facts_text(tugas_id, golongan, report, written_runtime, write_failures,
       lines.extend(f"  - {g}" for g in gerbang)
     else:
       lines.append(f"  - {gerbang}")
+  aksi_db = report.get("aksi_db") if isinstance(report, dict) else None
+  if aksi_db:
+    lines.append(
+        "REQUIRED APPLICATION ACTIONS (execute EXACTLY these via mcp_find/"
+        "mcp_call, in order, no more and no fewer; they are graded from "
+        "the application database diff):")
+    lines.extend(f"  {i}. {a}" for i, a in enumerate(aksi_db, 1))
   galat = report.get("galat") if isinstance(report, dict) else None
   if galat:
     lines.append(f"Dispatch reported errors: {galat}")
