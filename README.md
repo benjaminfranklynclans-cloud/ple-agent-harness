@@ -1,47 +1,57 @@
-# local-model: the custom harness on a model you serve (local runs only)
+# ple-agent-harness — thick calculator, thin model
 
-Runs the reference harness from [`custom-openai`](../custom-openai/) (`serve.py`
-and `taskbridge.py`) against `gpt-oss-120b` served from your own GPUs, so you
-can try your own model on the dev set. It is for local runs only: the
-competition accepts only `google-cloud/<id>` models, so `kit check` never
-reports this entry ready to submit. The helper configs in `host/` run on your
-GPU host, not inside the serve container.
+An agent harness for **Physical-Engineering's Last Exam** built on one
+idea: engineering answers should be *computed*, not guessed. Deterministic
+solvers do the engineering; the language model is a thin translator that
+is only called when a solver's own verifier fails.
 
-| File | Purpose |
-|---|---|
-| `submission.yaml` | Configures `model_api: openai-compatible/gpt-oss-120b`, placeholder `model_base_url: https://llm.example.org/v1`, and token limits tuned for `gpt-oss`'s 131,072-token context window |
-| `local.env.example` | A template for the `local.env` your local runs pass with `--env-file` (`MODEL_API_KEY`); keep the filled-in copy outside your entry |
-| `host/Caddyfile` | Caddy auth gate: forwards `/v1/...` requests bearing `MODEL_API_KEY` to the local model server and returns `401` to everything else |
-| `host/cloudflared.yml` | Cloudflare Tunnel configuration for a gate on another machine behind NAT |
+## Architecture
 
-## Setup steps
+- **Classification first.** Each task is classified deterministically
+  (29/29 on the public dev set) and routed to a family adapter.
+- **Deterministic solvers** (`solvers/`, `harness/adapters*.py`) extract
+  the task's inputs, run the actual engineering calculation (structural,
+  civil, electrical, mechanical), and cross-check the result two or three
+  independent ways before anything is written.
+- **Fail-closed memos.** Rubric memo tasks are written from solver numbers
+  only, behind an anti-fabrication gate: a number that did not come out of
+  a solver does not go into the memo. Application actions are never faked.
+- **Escalation gate** (`harness/gerbang_unggul.py`). The model
+  (`google-cloud/gemini-4-neon`, declared in `submission.yaml`) is called
+  only when a solver verifier fails, with output capped at 1,024 tokens
+  and every token recorded in a cost ledger. A preflight check guards the
+  hard-constraint score cap, and a perturbation test guards against
+  hard-coded answers.
+- **No adapter, no invention.** A task family without an adapter produces
+  an honest inconclusive memo citing what could not be determined, instead
+  of a confident fabrication.
 
-Copy this folder into a standalone Git repository outside this clone (see [Quick start](../../README.md#quick-start)):
+## Measured results (verified, with their limits stated)
 
-1. Start your model server and auth gate:
+- **Takeoff task: 0.972921** on the Kaggle evaluation machine
+  (242 devices extracted; above the 0.969898 gold reference).
+- **Rubric tasks: 0.983 mean over 12 of 13** scored by a *local* judge
+  (Qwen3-30B-A3B) — indicative only; the official judge is stricter.
+  One task (solar-witness) is not natively measurable in our local setup
+  and is reported as such, never fabricated.
+- **Token ledger: zero** across all 13 rubric tasks in the latest
+  re-measurement — the escalation gate needed no model call, so measured
+  model cost per task was nil.
 
-   ```bash
-   # Terminal 1: start vLLM on localhost
-   vllm serve openai/gpt-oss-120b --served-model-name gpt-oss-120b --host 127.0.0.1 --port 8000 \
-     --enable-auto-tool-choice --tool-call-parser openai --reasoning-parser openai_gptoss
-   ```
+## Running
 
-   ```bash
-   # Terminal 2 (inside your copied entry directory): generate the key, save it for --env-file, start Caddy
-   export MODEL_API_KEY=$(openssl rand -hex 24)
-   echo "MODEL_API_KEY=$MODEL_API_KEY" >> <competition repository>/local.env
-   caddy run --config host/Caddyfile
-   ```
+This entry follows the competition kit layout: `submission.yaml`
+declares the model, install, and serve commands; `serve.py` is the
+harness server. Validate and evaluate with the kit from the competition
+repository root:
 
-2. Validate and run the dev set from the root of the competition repository, pointing the run at the gate:
+```bash
+uv run python -m kit check ../ple-agent-harness
+uv run python eval/run.py ../ple-agent-harness --env-file local.env
+```
 
-   ```bash
-   uv run python -m kit check ../my-harness --env-file local.env --model-base-url http://localhost:8090/v1
-   uv run python eval/run.py ../my-harness --env-file local.env --model-base-url http://localhost:8090/v1
-   ```
+The second command produces the committed `artifacts/` dev-set outputs.
 
-See [`docs/local-models.md`](../../docs/local-models.md) for SGLang,
-`llama.cpp`, and Ollama setups, and for a model server on another machine. To
-use a different model, set the name after `openai-compatible/` to match
-`/v1/models` and adjust `MAX_OUTPUT_TOKENS` and `COMPACT_AT_TOKENS` for its
-context window.
+## License
+
+Apache-2.0 (see `LICENSE`).
