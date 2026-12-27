@@ -1,0 +1,1 @@
+Pumping target: Hold confined piezometric head at or below El. 726.5 throughout excavation and substructure construction (drawdown of 738.0 -
